@@ -1,0 +1,325 @@
+{
+ "airsquat": {
+  "name": "Bodyweight squat",
+  "eq": "Bodyweight",
+  "cat": "Legs",
+  "mus": {
+   "quads": 1.0,
+   "glutes": 0.85,
+   "hams": 0.4,
+   "calves": 0.3,
+   "abs": 0.3
+  },
+  "cue": "Arms forward for balance, sit the hips back and down below the knees, stand up tall.",
+  "mistake": "Heels lifting",
+  "fix": "Keep the whole foot down and sit the hips back"
+ },
+ "slbridge": {
+  "name": "Single-leg glute bridge",
+  "eq": "Bodyweight",
+  "cat": "Core",
+  "mus": {
+   "glutes": 1.0,
+   "hams": 0.8,
+   "erectors": 0.4,
+   "abs": 0.4
+  },
+  "cue": "One foot flat, the other leg straight, drive through the heel and lift the hips level."
+ },
+ "crunch": {
+  "name": "Crunch",
+  "eq": "Bodyweight",
+  "cat": "Core",
+  "mus": {
+   "abs": 1.0
+  },
+  "cue": "Knees bent, hands lightly at the head, curl the shoulder blades off the floor, lower slowly.",
+  "mistake": "Pulling on the neck",
+  "fix": "Hands light, curl the ribs, not the head"
+ },
+ "reversecrunch": {
+  "name": "Reverse crunch",
+  "eq": "Bodyweight",
+  "cat": "Core",
+  "mus": {
+   "abs": 1.0
+  },
+  "cue": "Lie flat with knees bent at 90 degrees, curl the hips off the floor toward your chest, lower slowly."
+ },
+ "legraise": {
+  "name": "Lying leg raise",
+  "eq": "Bodyweight",
+  "cat": "Core",
+  "mus": {
+   "abs": 1.0,
+   "quads": 0.4
+  },
+  "cue": "Lower back pressed down, raise straight legs to vertical, lower them slowly without touching the floor.",
+  "mistake": "Lower back arching",
+  "fix": "Press the lower back into the floor, lower only as far as you can keep it there"
+ },
+ "deadbug": {
+  "name": "Dead bug",
+  "eq": "Bodyweight",
+  "cat": "Core",
+  "mus": {
+   "abs": 1.0,
+   "quads": 0.3
+  },
+  "cue": "Arms up, knees over hips, slowly reach one arm overhead and the opposite leg long, keeping the back flat."
+ },
+ "plank": {
+  "name": "Forearm plank",
+  "eq": "Bodyweight",
+  "cat": "Core",
+  "mus": {
+   "abs": 1.0,
+   "delts": 0.5,
+   "glutes": 0.5,
+   "quads": 0.4,
+   "pecs": 0.3
+  },
+  "cue": "Elbows under the shoulders, body in one straight line, squeeze glutes and abs and breathe. Each rep is one slow breath.",
+  "mistake": "Hips sagging",
+  "fix": "Squeeze glutes and abs to hold a straight line"
+ },
+ "climber": {
+  "name": "Mountain climber",
+  "eq": "Bodyweight",
+  "cat": "Cardio",
+  "mus": {
+   "abs": 0.9,
+   "quads": 0.7,
+   "delts": 0.6,
+   "pecs": 0.4,
+   "glutes": 0.4
+  },
+  "cue": "From a high plank, drive one knee toward the chest, switch fast, keep the hips level and shoulders over the hands.",
+  "mistake": "Hips too high",
+  "fix": "Keep the hips level with the shoulders"
+ },
+ "superman": {
+  "name": "Superman",
+  "eq": "Bodyweight",
+  "cat": "Back",
+  "mus": {
+   "erectors": 1.0,
+   "glutes": 0.7,
+   "hams": 0.5,
+   "delts": 0.3
+  },
+  "cue": "Lie face down, lift the chest, arms and legs off the floor together, hold a second, lower with control."
+ },
+ "birddog": {
+  "name": "Bird dog",
+  "eq": "Bodyweight",
+  "cat": "Back",
+  "mus": {
+   "erectors": 0.9,
+   "glutes": 0.8,
+   "abs": 0.7,
+   "delts": 0.5,
+   "hams": 0.4
+  },
+  "cue": "On hands and knees, reach one arm forward and the opposite leg back until both are level, hips square."
+ },
+ "donkeykick": {
+  "name": "Donkey kick",
+  "eq": "Bodyweight",
+  "cat": "Core",
+  "mus": {
+   "glutes": 1.0,
+   "hams": 0.6,
+   "abs": 0.4
+  },
+  "cue": "On hands and knees, keep the knee bent and press the foot up toward the ceiling, squeeze the glute, lower."
+ },
+ "invrow": {
+  "name": "Inverted row",
+  "eq": "Bar",
+  "cat": "Back",
+  "mus": {
+   "lats": 1.0,
+   "traps": 0.8,
+   "biceps": 0.6,
+   "delts": 0.5,
+   "abs": 0.5,
+   "glutes": 0.3
+  },
+  "cue": "Hang under a low bar with the body straight, pull your chest to the bar, lower until the arms are straight."
+ },
+ "kneepush": {
+  "name": "Knee push-up",
+  "eq": "Bodyweight",
+  "cat": "Chest",
+  "mus": {
+   "pecs": 1.0,
+   "triceps": 0.8,
+   "delts": 0.65,
+   "abs": 0.4
+  },
+  "cue": "Knees down, hips in line with the shoulders, lower the chest between the hands, press back up.",
+  "mistake": "Hips piking up",
+  "fix": "Keep a straight line from knees to shoulders"
+ },
+ "pikepush": {
+  "name": "Pike push-up",
+  "eq": "Bodyweight",
+  "cat": "Shoulders",
+  "mus": {
+   "delts": 1.0,
+   "triceps": 0.85,
+   "traps": 0.5,
+   "pecs": 0.4,
+   "abs": 0.3
+  },
+  "cue": "Hips high in an upside-down V, bend the elbows to lower the top of the head toward the floor, press back up."
+ },
+ "armcircles": {
+  "name": "Arm circles",
+  "eq": "Bodyweight",
+  "cat": "Shoulders",
+  "mus": {
+   "delts": 1.0,
+   "traps": 0.4
+  },
+  "cue": "Arms long, draw big slow circles forward, then switch direction. Keep the ribs down."
+ },
+ "bwlunge": {
+  "name": "Lunge",
+  "eq": "Bodyweight",
+  "cat": "Legs",
+  "mus": {
+   "quads": 1.0,
+   "glutes": 0.85,
+   "hams": 0.4,
+   "calves": 0.4,
+   "abs": 0.3
+  },
+  "cue": "Hands on hips, step into a long stance, drop the back knee toward the floor, push back up through the front heel.",
+  "mistake": "Front knee caving",
+  "fix": "Push the front knee out over the middle toes"
+ },
+ "bwgoodmorning": {
+  "name": "Bodyweight good morning",
+  "eq": "Bodyweight",
+  "cat": "Legs",
+  "mus": {
+   "hams": 1.0,
+   "erectors": 0.85,
+   "glutes": 0.75
+  },
+  "cue": "Hands behind the head, soft knees, push the hips back until you feel the hamstrings, then stand tall."
+ },
+ "slcalf": {
+  "name": "Single-leg calf raise",
+  "eq": "Bodyweight",
+  "cat": "Legs",
+  "mus": {
+   "calves": 1.0,
+   "abs": 0.2
+  },
+  "cue": "Stand on one foot, hold a wall for balance if you need it, rise as high as you can, lower slowly."
+ },
+ "bearcrawl": {
+  "name": "Bear crawl",
+  "eq": "Bodyweight",
+  "cat": "Full body",
+  "mus": {
+   "abs": 0.9,
+   "delts": 0.8,
+   "quads": 0.7,
+   "triceps": 0.4,
+   "glutes": 0.4
+  },
+  "cue": "On hands and toes with knees hovering just off the floor, crawl forward moving opposite hand and foot together, back flat."
+ },
+ "jog": {
+  "name": "Jog in place",
+  "eq": "Bodyweight",
+  "cat": "Cardio",
+  "mus": {
+   "calves": 0.8,
+   "quads": 0.6,
+   "hams": 0.5,
+   "abs": 0.3
+  },
+  "cue": "Light, quick steps on the balls of the feet, relaxed shoulders, arms swinging at your sides."
+ },
+ "hollow": {
+  "name": "Hollow body hold",
+  "eq": "Bodyweight",
+  "cat": "Core",
+  "mus": {
+   "abs": 1.0,
+   "quads": 0.4,
+   "delts": 0.3
+  },
+  "cue": "Lower back pressed down, shoulders and legs lifted, arms reaching past the head. Each rep is one slow breath.",
+  "mistake": "Lower back lifting",
+  "fix": "Press the lower back into the floor; raise legs higher if needed"
+ },
+ "cobra": {
+  "name": "Cobra",
+  "eq": "Bodyweight",
+  "cat": "Back",
+  "mus": {
+   "erectors": 1.0,
+   "glutes": 0.4,
+   "abs": 0.2
+  },
+  "cue": "Lie face down with hands under the shoulders, press the chest up while the hips stay down, lower slowly.",
+  "mistake": "Shrugging the shoulders",
+  "fix": "Draw the shoulders down away from the ears"
+ },
+ "swimmers": {
+  "name": "Swimmers",
+  "eq": "Bodyweight",
+  "cat": "Back",
+  "mus": {
+   "erectors": 1.0,
+   "glutes": 0.7,
+   "delts": 0.5,
+   "hams": 0.4
+  },
+  "cue": "Lie face down with chest, arms and legs lifted, flutter opposite arm and leg up and down like swimming."
+ },
+ "standkick": {
+  "name": "Standing glute kickback",
+  "eq": "Bodyweight",
+  "cat": "Legs",
+  "mus": {
+   "glutes": 1.0,
+   "hams": 0.6,
+   "abs": 0.3
+  },
+  "cue": "Hands on hips, stand tall on one leg and press the other leg straight back, squeeze the glute, return without arching."
+ },
+ "pushup": {
+  "name": "Push-up",
+  "cat": "Upper body",
+  "mus": {
+   "pecs": 1,
+   "triceps": 0.85,
+   "delts": 0.7,
+   "abs": 0.55,
+   "quads": 0.2
+  },
+  "cue": "Hands under the shoulders, body in one straight line, lower the chest to the floor, then press the floor away.",
+  "mistake": "Hips sagging",
+  "fix": "Squeeze glutes and abs to hold a straight line"
+ },
+ "bridge": {
+  "name": "Glute bridge",
+  "cat": "Legs",
+  "mus": {
+   "glutes": 1,
+   "hams": 0.7,
+   "erectors": 0.4,
+   "abs": 0.3
+  },
+  "cue": "Feet flat, drive through the heels, squeeze the glutes hard at the top, keep the ribs down.",
+  "mistake": "Hips not fully up",
+  "fix": "Drive through the heels and squeeze glutes at the top"
+ }
+}

@@ -1,0 +1,604 @@
+import re
+"""Builds the MCKS Fitness Club website pages from one place.
+Edit SETTINGS below (or site.json) and run:  python3 build.py
+Every page shares the same header, footer and SEO tags."""
+import json, os, html
+
+SETTINGS = {
+    "base": "https://mcksfitnessclub.github.io/",          # the site's full address, ending with /
+    "store": "https://sorenmckensie.gumroad.com",
+    "youtube": "https://www.youtube.com/@MCKSFitnessClub",
+    "firebaseConfig": None,                                # filled in after Firebase is set up
+    "workerUrl": "",                                       # filled in after the Cloudflare worker is set up
+    "verify": "",                                          # Google Search Console verification tag content
+}
+if os.path.exists("site.json"):
+    SETTINGS.update(json.load(open("site.json")))
+B, S = SETTINGS["base"], SETTINGS["store"]
+L = lambda slug: f"{S}/l/{slug}"
+
+NAV = [("workout.html", "Free workout"), ("exercises.html", "Exercises"), ("tools.html", "Tools"), ("programs.html", "Programs"), ("workout-club.html", "Workout Club"), ("membership.html", "Membership")]
+
+_ic=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
+_T=[("index.html","Home",'<path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/>'),("workout.html","Workout",'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5"/>'),("exercises.html","Moves",'<circle cx="14.5" cy="4.5" r="2"/><path d="M5 10l4-2.5 4 1.5-2.5 5 4 2.5-1 5M10.5 14 7 16.5 4.5 21M13 9l2.5 3H19"/>'),("programs.html","Plans",'<path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3"/>'),("membership.html","Join",'<path d="M12 4l2.3 5 5.4.6-4 3.700 1.100 5.400L12 16l-4.800 2.700 1.100-5.400-4-3.700 5.400-.6z"/>')]
+TABS=lambda fn:'<nav class="tabs-b" aria-label="Quick links">'+"".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{_ic(p)}{t}</a>' for h,t,p in _T)+'</nav>'
+LK=lambda c="":f'<span class="lk {c}" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="sh" d="M11 21v-8a9 9 0 0 1 18 0v8" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="5" y="20" width="30" height="22" rx="6"/><circle class="kh" cx="20" cy="29" r="3.4"/><path class="kh" d="M18.4 30h3.2l1 7h-5.2z"/></svg></span>'
+CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=14"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
+DISCLAIMER = ("MCKS Fitness Club gives general fitness education for healthy adults. It is not medical, physiotherapy or "
+              "nutrition advice. Check with your doctor before you start, especially if you have a health condition or "
+              "injury, take medication, or are pregnant. Stop and get medical help if you feel chest pain, dizziness or "
+              "sharp pain. Results vary from person to person.")
+
+SEARCH='<meta name="claude:search" content="Website for MCKS Fitness Club, a home workout brand with an animated coach. Visitors watch an animated exercise demonstrator, pick moves, see muscles light up, browse printable workout programs and join a monthly membership through Gumroad.">'
+CLEAN = 'github.io' not in B  # Cloudflare drops .html from page addresses
+# the old github.io address sends visitors to the same page on the new address
+MOVED = '<script>if(/github\\.io$/.test(location.hostname))location.replace(' + json.dumps(B) + '+location.pathname.replace(/^\\/mcks-fitness-club\\/?/,"").replace(/(index)?\\.html$/,"")+location.search+location.hash)</script>' if CLEAN else ''
+def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
+    canon = B + ("" if fn == "index.html" else fn[:-5] if CLEAN else fn)
+    nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fn else ""}>{t}{LK("inl nl") if h == "workout-club.html" else ""}</a>' for h, t in NAV)
+    verify = f'<meta name="google-site-verification" content="{SETTINGS["verify"]}">' if SETTINGS["verify"] and fn == "index.html" else ""
+    robots = '<meta name="robots" content="noindex">' if noindex else ""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{MOVED}{'<base href="/">' if fn == "404.html" and CLEAN else ""}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(title)}</title>
+{SEARCH if fn=="index.html" else ""}
+<meta name="description" content="{html.escape(desc)}">
+<link rel="canonical" href="{canon}">
+{robots}{verify}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MCKS Fitness Club">
+<meta property="og:title" content="{html.escape(title)}">
+<meta property="og:description" content="{html.escape(desc)}">
+<meta property="og:url" content="{canon}">
+<meta property="og:image" content="{B}img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a3b3e">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/MCKSDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/max.css?v=14">
+{extra_head}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><img src="img/apple-touch-icon.png" alt="" width="40" height="40">MCKS Fitness Club</a>
+  <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">{nav}<a class="nav-in" href="members.html"{" aria-current=page" if fn == "members.html" else ""}>Sign in</a><a class="btn btn-lime" href="{L('kickstart')}">Free 3-day plan</a></nav>
+</div></header>
+<main id="main">
+{body}
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="cols">
+    <div><h2>MCKS Fitness Club</h2><p>Home workouts you can see before you do them, taught by Coach Max. No gym and no equipment needed.</p>
+      <p>Free tools: <a href="workout.html">workout builder</a>, <a href="exercises.html">exercise library</a>, <a href="tools.html">training tools</a>, <a href="learn.html">guides</a>. Also on <a href="{SETTINGS['youtube']}" rel="noopener">YouTube</a>.</p></div>
+    <div><h2>Train</h2><ul><li><a href="workout.html">Build a free workout</a></li><li><a href="exercises.html">Exercise library</a></li><li><a href="tools.html">Training tools</a></li><li><a href="{L('kickstart')}">Free 3-Day Kickstart</a></li><li><a href="programs.html">Programs</a></li><li><a href="workout-club.html">Workout Club</a></li><li><a href="membership.html">Membership</a></li><li><a href="members.html">Members area</a></li></ul></div>
+    <div><h2>Help</h2><ul><li><a href="learn.html">Training guides</a></li><li><a href="#" data-guide>How to use this page</a></li><li><a href="membership.html#questions">Questions</a></li><li><a href="legal.html">Privacy and health</a></li><li><a href="{S}">Gumroad store</a></li></ul></div>
+  </div>
+  <p class="legal">{DISCLAIMER} Payments, receipts and cancellations are handled by Gumroad. Photos on this site are illustrative. Muscle and bone models: BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>, adapted for our figure. &copy; 2026 MCKS Fitness Club.</p>
+</div></footer>
+{TABS(fn)}
+<script src="js/site.js?v=14" defer></script><script src="js/guide.js?v=14" data-img="img/" defer></script><script src="js/facts.js?v=14" defer></script><script src="js/maxbrain.js?v=14" defer></script><script type="module" src="js/max.js?v=14"></script>{CLUBJS(fn)}
+<script src="https://gumroad.com/js/gumroad.js" async></script>
+{scripts}
+</body>
+</html>
+"""
+
+def buy(slug, label, cls="btn btn-lime"):
+    return f'<a class="{cls} gumroad-button" href="{L(slug)}">{label}</a>'
+
+# ---------------------------------------------------------------- shared bits
+from articles import ARTICLES
+import shutil
+if os.path.isdir("../workout-sim/ui"):
+    for a, b in [("guide.css","css"),("guide.js","js"),("maxbrain.js","js"),("facts.js","js")]: shutil.copy(f"../workout-sim/ui/{a}", b)
+EX = json.loads(open("js/exercises.js").read().split("= ", 1)[1].rstrip().rstrip(";"))
+EXN = {e["id"]: e["name"] for e in EX}
+strip_items = "".join(f'<a class="strip-item" href="exercises.html#{e["id"]}"><img src="media/{e["id"]}.jpg" alt="" width="200" height="200" loading="lazy"><span>{e["name"]}</span></a>' for e in EX[:14]) * 2
+if SETTINGS["firebaseConfig"]:
+    signup_form = """<form class="signup" data-source="home" novalidate>
+  <label for="su-email">Your email</label>
+  <div class="su-row"><input id="su-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"><button class="btn btn-lime" type="submit">Send me workouts</button></div>
+  <label class="su-consent"><input type="checkbox" name="consent"> Email me the weekly workout. I can unsubscribe any time.</label>
+  <p class="su-msg" aria-live="polite"></p></form>"""
+    signup_js = f"""<script type="module">import {{ mountSignup }} from "./js/signup.js"; document.querySelectorAll("form.signup").forEach(f => mountSignup(f, {json.dumps(SETTINGS['firebaseConfig'])}));</script>"""
+else:
+    signup_form = f"""<p>The weekly email opens soon. Until then, the free 3-Day Kickstart gets you started and keeps you on the list for new plans.</p><p>{'<a class="btn btn-lime gumroad-button" href="' + S + '/l/kickstart">Get the free 3-day plan</a>'}</p>"""
+    signup_js = ""
+
+# ---------------------------------------------------------------- home
+MOVES = [("airsquat", "Squat", True), ("pushup", "Push-up", True), ("bwlunge", "Lunge", True),
+         ("plank", "Plank", False), ("bridge", "Glute bridge", False), ("birddog", "Bird dog", False)]
+chips = "".join(f'<button class="chip" type="button" data-move="{m}" data-xray="{int(x)}" aria-pressed="{str(i==0).lower()}">{n}</button>' for i, (m, n, x) in enumerate(MOVES))
+
+home = f"""
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>See every move before you do it.</h1>
+    <p class="lead">Every exercise in our plans is shown by an animated figure, so you know exactly where your hands, knees and back should be. Start free, train at home, no equipment.</p>
+    <div class="btns">{buy('kickstart','Get the free 3-day plan')}<button class="btn btn-line" type="button" data-ask="20 minute full body workout">Ask Max for a workout</button></div>
+  </div>
+  <figure class="stage" aria-label="Animated exercise demonstrator">
+    <video id="demo" src="media/airsquat.mp4" poster="media/airsquat.jpg" autoplay muted loop playsinline width="640" height="640"></video>
+    <img class="coach" src="img/max-point.webp" alt="" width="300" height="300">
+    <div class="stage-bar" role="group" aria-label="Choose a move">{chips}
+      <label class="xray"><input type="checkbox" id="xray"> Show muscles</label></div>
+    <figcaption class="stage-cap" id="cap">Squat: sit your hips back, knees over toes, chest up.</figcaption>
+  </figure>
+</div></section>
+
+
+<section class="strip" aria-label="Moves in the library"><div class="strip-track">{strip_items}</div></section>
+<section class="band"><div class="wrap">
+    <h2>Start free, no sign-up</h2>
+  <div class="tools four">
+    <a class="tool" href="workout.html"><span class="tool-ring" aria-hidden="true"><span>40</span></span><h3>Workout builder</h3><p>Choose 10, 20 or 30 minutes and a focus. Get a circuit with a guided timer and the move playing on screen.</p></a>
+    <a class="tool" href="exercises.html"><img src="media/bwlunge_xray.jpg" alt="" width="160" height="160" loading="lazy"><h3>Exercise library</h3><p>29 moves, each with the animated demonstration, the muscles it works and the most common mistake.</p></a>
+    <a class="tool" href="programs.html#find"><img src="img/max-think.webp" alt="" width="160" height="160" loading="lazy"><h3>Find your plan</h3><p>Answer three quick questions and we'll point you to the plan that fits where you are now.</p></a>
+    <a class="tool" href="tools.html"><img src="img/ph-dumbbells.webp" alt="" width="160" height="160" loading="lazy" style="object-fit:cover"><h3>Training tools</h3><p>An interval timer, one-rep max and plate loader, heart-rate zones and a protein guide.</p></a>
+  </div>
+</div></section>
+<section class="band band-dark on-dark"><div class="wrap split">
+  <div>
+    <h2>A new plan every month, so you never wonder what to do next.</h2>
+    <ul class="ticks">
+      <li>A new printable 4-week program and 30-day challenge each month</li>
+      <li>A personal 8-week plan that adjusts to how each session felt</li>
+      <li>My Training: progress, habits, lifts, meals, recipes and calendar reminders in one place</li>
+      <li>The full library of MCKS guides</li>
+      <li>Early access to new videos and a vote on new topics</li>
+      <li>All Access adds the MCKS Workout Club: 370+ animated demonstrations, 49 guided workouts with timers, and see-through muscles</li>
+    </ul>
+    <p>From <strong>$15.99 a month</strong>. Cancel any time on Gumroad.</p>
+    <div class="btns">{buy('qexvpe','Join the membership')}<a class="btn btn-line" href="membership.html">Compare plans</a></div>
+  </div>
+  <img class="coach-side" src="img/max-thumbs.webp" alt="Coach Max giving two thumbs up" width="420" height="420" loading="lazy">
+</div></section>
+
+<section class="band band-white"><div class="wrap">
+  <div class="lkhead" style="margin-top:0"><div><h2>Look inside before you join</h2><p>You can browse everything. Tap a lock to see which plan opens it.</p></div><a class="btn btn-line" href="workout-club.html">Look around the club</a></div>
+  <div data-locked="demos:6"></div>
+</div></section>
+<section class="band"><div class="wrap">
+  <h2>Plans you can buy once</h2>
+  <p>Prefer to buy a plan and keep it? Every program is a printable PDF with easier and harder options for each move.</p>
+  <div class="shop row">
+    <article class="item">{LK()}<img src="img/p-bundle.webp" alt="Animated figures doing a lunge, mountain climber and bridge" loading="lazy" width="800" height="600"><div class="body"><span class="tag">Best value</span><h3>Complete Home Training Bundle</h3><p>All four programs in one download.</p><p class="price">$39 <small>instead of $54</small></p>{buy('bundle','Buy the bundle')}</div></article>
+    <article class="item">{LK()}<img src="img/p-starter.webp" alt="Animated figures doing a push-up and a squat" loading="lazy" width="800" height="600"><div class="body"><h3>30-Day No-Equipment Starter Plan</h3><p>Three full-body workouts that build week by week.</p><p class="price">$9</p>{buy('starter-plan','Buy the starter plan')}</div></article>
+    <article class="item">{LK()}<img src="img/p-core.webp" alt="Animated figures doing a dead bug and a bird dog" loading="lazy" width="800" height="600"><div class="body"><h3>4-Week Core Strength Program</h3><p>A stronger core and better posture.</p><p class="price">$14</p>{buy('core-strength','Buy the core program')}</div></article>
+    <article class="item">{LK()}<img src="img/p-fatburn.webp" alt="Animated figures doing a mountain climber and a lunge" loading="lazy" width="800" height="600"><div class="body"><h3>6-Week Home Fat Burn Program</h3><p>Cardio and strength circuits for your living room.</p><p class="price">$19</p>{buy('fat-burn','Buy the fat burn program')}</div></article>
+  </div>
+  <p class="btns"><a class="btn btn-line" href="programs.html">See all programs</a></p>
+</div></section>
+
+
+<section class="band band-white"><div class="wrap">
+  <h2>Train where you live.</h2>
+  <p>No gym, no machines, no commute. A bit of floor and 20 minutes is enough for every plan we make, whatever your age or starting point. We teach general fitness based on established guidance such as the World Health Organization's activity guidelines, and we don't promise overnight results.</p>
+  <div class="photos">
+    <figure><img src="img/home-squat.webp" alt="A woman doing a bodyweight squat on a mat in her living room" loading="lazy" width="1125" height="633"><figcaption>The living room, before work</figcaption></figure>
+    <figure><img src="img/home-pushup.webp" alt="A man doing a push-up on a mat in his bedroom in the evening" loading="lazy" width="1125" height="633"><figcaption>The bedroom, after dinner</figcaption></figure>
+    <figure><img src="img/home-bridge.webp" alt="An older man doing a glute bridge on a mat by an open patio door" loading="lazy" width="1125" height="633"><figcaption>By the patio, at lunch</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="band band-teal on-dark" id="email"><div class="wrap split">
+  <div>
+    <h2>One workout a week, in your inbox.</h2>
+    <p>A short new workout, one form tip and one plain-English fact every week. Free, and you can unsubscribe any time.</p>
+  </div>
+  <div>{signup_form}</div>
+</div></section>
+"""
+
+demo_js = """<script>
+(function(){
+  var caps={airsquat:'Squat: sit your hips back, knees over toes, chest up.',pushup:'Push-up: hands under shoulders, body in one straight line.',bwlunge:'Lunge: step back, both knees to about 90 degrees, front knee over the ankle.',plank:'Plank: forearms down, squeeze your glutes, keep your hips level.',bridge:'Glute bridge: drive through your heels and lift until shoulders, hips and knees line up.',birddog:'Bird dog: reach the opposite arm and leg, keep your back flat.'};
+  var v=document.getElementById('demo'),x=document.getElementById('xray'),xl=x.parentNode,cap=document.getElementById('cap'),cur='airsquat',canX=true;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches; if(still){v.removeAttribute('autoplay');v.pause();}
+  function load(){var n=cur+(canX&&x.checked?'_xray':'');v.poster='media/'+n+'.jpg';v.src='media/'+n+'.mp4';if(!still)v.play().catch(function(){});cap.textContent=caps[cur]+(canX&&x.checked?' Working muscles glow.':'');}
+  document.querySelectorAll('.chip').forEach(function(b){b.addEventListener('click',function(){
+    document.querySelectorAll('.chip').forEach(function(c){c.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
+    cur=b.dataset.move;canX=b.dataset.xray==='1';xl.hidden=!canX;load();});});
+  x.addEventListener('change',load);
+})();
+</script>"""
+
+ld_org = json.dumps({"@context": "https://schema.org", "@type": "Organization", "name": "MCKS Fitness Club", "url": B,
+                     "logo": B + "img/apple-touch-icon.png", "sameAs": [SETTINGS["youtube"], S]})
+
+# ---------------------------------------------------------------- programs
+def item(img, alt, title, text, price, slug, label, tag="", note=""):
+    t = f'<span class="tag">{tag}</span>' if tag else ""
+    return f'<article class="item">{LK()}<img src="img/{img}" alt="{alt}" loading="lazy" width="800" height="600"><div class="body">{t}<h3>{title}</h3><p>{text}</p><p class="price">{price}{note}</p>{buy(slug,label)}</div></article>'
+
+programs = f"""
+<section class="hero"><div class="wrap">
+  <div><h1>Programs</h1><p class="lead">Printable home programs you buy once and keep. Each one has every move explained, an easier and a harder option, and a tracker. No equipment needed.</p></div>
+  <img class="hero-photo" src="img/ph-stairs.webp" alt="A woman in a t-shirt and socks stepping up onto the bottom stair at home" width="1125" height="633">
+</div></section>
+<section class="band" style="padding-top:10px"><div class="wrap">
+  <div class="shop">
+    <article class="item feature"><img src="img/p-kickstart.webp" alt="Animated figures doing a squat and a plank" width="800" height="600"><div class="body"><span class="tag">Free, open now</span><h3>3-Day Home Workout Kickstart</h3><p>Three sessions of about 20 minutes mixing strength, core and walking, with a tracker and day-by-day notes from Coach Max. Every move shown with an animated figure.</p><p class="price">Free</p>{buy('kickstart','Get the free plan')}</div></article></div>
+  <div class="shop row">
+    {item('p-bundle.webp','Animated figures doing a lunge, mountain climber and bridge','Complete Home Training Bundle','The Starter Plan, Core Strength, Home Fat Burn and Healthy Eating Made Simple together.','$39',"bundle",'Buy the bundle','Best value',' <small>$54 if bought separately</small>')}
+    {item('p-starter.webp','Animated figures doing a push-up and a squat','30-Day No-Equipment Starter Plan','Three full-body workouts and 15 exercises, progressing from 30 to 45 seconds of work over four weeks.','$9','starter-plan','Buy the starter plan')}
+    {item('p-core.webp','Animated figures doing a dead bug and a bird dog','4-Week Core Strength Program','Plank, dead bug, bird dog and bridge progressions for a stronger core and better posture.','$14','core-strength','Buy the core program')}
+    {item('p-fatburn.webp','Animated figures doing a mountain climber and a lunge','6-Week Home Fat Burn Program','Cardio and strength circuits for your living room that build week by week.','$19','fat-burn','Buy the fat burn program')}
+    {item('p-eating.webp','A simple drawn plate split into vegetables, grains and protein','Healthy Eating Made Simple','Five simple eating habits, easy meals and a grocery list so your food supports your training.','$12','healthy-eating','Buy the eating guide')}
+  </div>
+  <div class="callout"><strong>Want a new plan every month instead?</strong> The <a href="membership.html">membership</a> adds a fresh 4-week program and challenge each month, from $15.99.</div>
+  <p class="note">You pay securely on Gumroad and get your download straight away by email and in your Gumroad library. For questions about an order, contact us through the Gumroad product page.</p>
+</div></section>
+"""
+
+# ---------------------------------------------------------------- membership
+membership = f"""
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Train with us every month.</h1>
+    <p class="lead">A new 4-week plan and challenge every month, the full guide library, and with All Access the animated MCKS Workout Club. You pay monthly on Gumroad and can cancel any time.</p>
+    <div class="btns">{buy('qexvpe','Join from $15.99 a month')}<a class="btn btn-line" href="members.html">I'm already a member</a></div>
+  </div>
+  <img class="coach-side" src="img/max-flex.webp" alt="Coach Max flexing both arms" width="420" height="520">
+</div></section>
+
+<section class="band band-dark on-dark"><div class="wrap">
+  <h2>Choose your plan</h2>
+  <div class="plans">
+    <div class="plan"><h3>MCKS Member</h3><p class="cost">$15.99 <span>a month</span></p>
+      <ul class="ticks"><li>The Members' Library of guides and programs</li><li>A personal 8-week plan that gets easier or harder with you</li><li>Progress tracking: weekly minutes, measurements, photos and milestones</li><li>Strength log, daily habits and a weekly planner with calendar reminders</li><li>Dinner planner, recipes and a shopping list</li><li>Guided stretch routines</li><li>A new 4-week program every month</li><li>A new 30-day challenge with its own tracker</li><li>Early access to new videos</li><li>Longer follow-along workouts</li><li>A vote on upcoming topics</li></ul>
+      {buy('qexvpe','Join as a Member')}</div>
+    <div class="plan best"><span class="tag">Best value</span><h3>MCKS All Access</h3><p class="cost">$25 <span>a month</span></p>
+      <ul class="ticks"><li>Everything in MCKS Member</li><li>The MCKS Workout Club: an animated figure with see-through muscles for every move</li><li>370+ animated demonstrations with form tips</li><li>49 guided workouts with built-in timers and rest</li><li>A workout builder and progress tracking</li></ul>
+      {buy('qexvpe','Join with All Access')}</div>
+  </div>
+  <details class="fold"><summary>Compare the two plans line by line</summary><table class="compare">
+    <thead><tr><th scope="col">Included</th><th scope="col">Member</th><th scope="col">All Access</th></tr></thead>
+    <tbody>
+      <tr><td>New 4-week program each month</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Monthly 30-day challenge and tracker</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Members' Library of guides</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Early access and topic votes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Personal 8-week plan that adjusts to you</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Progress tracking, photos and milestones</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Planner with calendar reminders, habits, strength log, stretch routines</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Dinner planner, recipes and shopping list</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>MCKS Workout Club (animated demonstrations, guided workouts, see-through muscles)</td><td class="no">No</td><td class="yes">Yes</td></tr>
+    </tbody>
+  </table></details>
+  <p class="note" style="margin-top:16px">On Gumroad, pick the plan you want at checkout. Prices are in US dollars.</p>
+</div></section>
+
+<section class="band band-white" id="my-training"><div class="wrap">
+  <h2>What opens in both plans</h2>
+  <p>Look through it here. It unlocks in My Training, your private page, when you join either plan.</p>
+  <div class="club-rows">
+    <div class="club-row" data-tab="Your plan"><div><h3>A plan built around you</h3><p>Choose your goal, days, time and level, and leave out jumping, kneeling or floor work if you like. You get eight weeks of guided sessions. After each one you say how it felt, and the next sessions adjust.</p></div><img src="img/my-plan.webp" alt="The My plan page showing week 1, session 1 with six moves and a start button" width="1100" height="633" loading="lazy"></div>
+    <div class="club-row" data-tab="This month"><div><h3 id="now-month">4 Weeks Stronger and 30 Days of Ten Minutes</h3><p>This month's program has three guided workouts and two walks a week. The challenge is one short task a day. Press start and the animated figure shows every move, counts the time and tells you when to switch legs. Choose easier or harder moves whenever you like.</p></div><img src="img/challenge.webp" alt="The 30-day challenge page with two days ticked and day 2 open" width="1100" height="633" loading="lazy"></div>
+    <div class="club-row" data-tab="Progress"><div><h3>See what's changing</h3><p>Follow your weekly minutes, measurements and best lifts, and collect milestones as you go. Progress photos stay on your own device and are never sent to us.</p></div><img src="img/my-progress.webp" alt="The Progress page with weekly minutes, a bar chart and an activity form" width="1100" height="633" loading="lazy"></div>
+    <div class="club-row" data-tab="Your week"><div><h3>Plan your week and keep the habit</h3><p>Pick a ready-made week for 2, 3 or 4 days, then change any day. Add reminders to your phone's calendar, tick off your habits and log your lifts.</p></div><img src="img/ph-notebook.webp" alt="An open notebook, a glass of water and an exercise band on a kitchen table" width="1125" height="633" loading="lazy"></div>
+    <div class="club-row" data-tab="Meals"><div><h3>Sort dinner without counting</h3><p>Get seven balanced dinners in one tap, choose vegetarian or vegan if you like, swap the ones you don't fancy, or cook one of the recipes. The shopping list builds itself.</p></div><img src="img/ph-kitchen.webp" alt="Hands slicing carrots and peppers on a wooden board" width="1125" height="633" loading="lazy"></div>
+    <div class="club-row" data-tab="Stretching"><div><h3>Stretch and recover</h3><p>Short follow-along routines for mornings, desk days and after training, with a timer and the animated figure beside it.</p></div><img src="img/ph-stretch.webp" alt="A man reaching toward his foot in a seated stretch on a mat in his living room" width="1125" height="633" loading="lazy"></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap split top-al">
+  <div>
+    <h2>How your membership works</h2>
+    <ol class="ticks light" style="list-style:none">
+      <li>Join on Gumroad. Your receipt email has a license key.</li>
+      <li>Open the <a href="members.html">Members area</a>, create an account with the same email, and paste the key once.</li>
+      <li>Your plans, challenge and Workout Club open on the site. Come back any time and sign in.</li>
+    </ol>
+    <p>Gumroad charges your card once a month and emails you before each renewal. If you cancel, you keep access until the end of the month you paid for. If a payment fails, Gumroad tries again and the site asks you to update your card, so you don't lose your progress over a card problem.</p>
+  </div>
+  <div class="faq" id="questions"><h2>Questions</h2>
+  <details><summary>Do I need equipment or a gym?</summary><p>No. Every program is built for training at home with your body weight. Some moves use a chair, a counter or a towel.</p></details>
+  <details><summary>I'm a beginner. Is this for me?</summary><p>Yes. Each exercise has an easier and a harder option, and the free 3-Day Kickstart is a good way to try it before you join.</p></details>
+  <details><summary>How do I cancel?</summary><p>Open the membership in your Gumroad library or the link in your receipt and choose cancel. You keep access until the end of the period you paid for.</p></details>
+  <details><summary>Can I switch between Member and All Access?</summary><p>Yes, you can change your plan on Gumroad from your library. After a change, sign in to the Members area and press “Check my plan” so the site picks it up straight away.</p></details>
+  <details><summary>Where do I find my license key?</summary><p>In your Gumroad receipt email and on the membership in your Gumroad library.</p></details>
+  <details><summary>Is this medical advice?</summary><p>No. {DISCLAIMER}</p></details></div>
+</div></section>
+"""
+ld_offer = json.dumps({"@context": "https://schema.org", "@type": "Product", "name": "MCKS Fitness Club Membership",
+                       "description": "Monthly home workout membership: a new 4-week plan and challenge every month, guide library, and the animated MCKS Workout Club with All Access.",
+                       "brand": {"@type": "Brand", "name": "MCKS Fitness Club"}, "image": B + "img/og.jpg",
+                       "offers": [{"@type": "Offer", "name": "MCKS Member", "price": "15.99", "priceCurrency": "USD", "url": L("qexvpe")},
+                                  {"@type": "Offer", "name": "MCKS All Access", "price": "25.00", "priceCurrency": "USD", "url": L("qexvpe")}]})
+
+# ---------------------------------------------------------------- members area
+cfg = SETTINGS["firebaseConfig"]
+if cfg and SETTINGS["workerUrl"]:
+    members_mount = f"""<div id="members"><p>Loading the members area…</p></div>
+<script type="module">
+import {{ mountMembers }} from "./js/members.js";
+mountMembers(document.getElementById("members"), {{
+  firebaseConfig: {json.dumps(cfg)},
+  workerUrl: {json.dumps(SETTINGS['workerUrl'])},
+  levels: [ {{ tier: "allaccess", label: "MCKS All Access, $25 a month", buyUrl: {json.dumps(L('qexvpe'))} }},
+            {{ tier: "member", label: "MCKS Member, $15.99 a month", buyUrl: {json.dumps(L('qexvpe'))} }} ],
+  words: {{ title: "Sign in", intro: "Sign in with the email you used on Gumroad. New here? Create an account, then paste the license key from your receipt.",
+           welcome: "Welcome back.", empty: "This month's plan is on its way. Check back soon.", buy: "Join" }},
+}});
+</script>"""
+else:
+    members_mount = """<div class="mbr"><h2 class="mbr-title">Opening soon</h2>
+<p>The members sign-in is being connected to Gumroad and opens soon. If you've already joined, your plans and the Workout Club are in your Gumroad library in the meantime.</p>
+<p><a class="mbr-btn" href="https://app.gumroad.com/library">Open my Gumroad library</a></p></div>"""
+
+members = f"""
+<section class="hero"><div class="wrap">
+  <div><h1>Members area</h1>{members_mount}</div>
+  <div><h2>Members get</h2><ul class="ticks light"><li>A personal 8-week plan that adjusts to you</li><li>My Training: progress, planner, habits, strength log, meals, recipes and stretches</li><li>This month's 4-week program and challenge</li><li>The Members' Library</li><li>The MCKS Workout Club (All Access)</li></ul>
+  <p class="note">Not a member yet? <a href="membership.html">See the plans</a>. Your account details are used only to sign you in and check your membership. See <a href="legal.html">privacy</a>.</p></div>
+</div></section>
+"""
+
+# ---------------------------------------------------------------- legal
+legal = f"""
+<section class="band"><div class="wrap legal-page">
+  <h1>Privacy and health</h1>
+  <details open><summary>Health</summary><p>{DISCLAIMER}</p></details>
+  <details><summary>Payments</summary><p>All purchases and memberships are processed by Gumroad. We never see or store your card details. Gumroad's own terms and privacy policy apply to checkout.</p></details>
+  <details><summary>What this site collects</summary><p>This site does not use advertising trackers. If you create a members account, we store your email address and a sign-in record with Google Firebase, and your Gumroad license key and membership status, so we can let you into the members area and check once a day that your membership is still active. We don't sell or share this information.</p>
+  <p>To delete your members account, contact us through the Gumroad product page and we'll remove it.</p></details>
+  <details><summary>Images</summary><p>Coach Max and the exercise figures are animated illustrations made for MCKS Fitness Club. The photos of people training at home are illustrative images made with Google Flow; they are not photos of our members or their results.</p></details>
+  <details><summary>Your workouts on this device</summary><p>The free workout builder keeps a count of your finished workouts and your streak in your own browser only. It isn't sent to us. Clearing your browser data removes it.</p><p>Ask Max works inside your browser, so what you type isn't sent to us. If you press the microphone, your browser turns your speech into text, and some browsers use their own online service to do that.</p></details>
+  <details><summary>The weekly email</summary><p>If you join the weekly workout email, we store your email address in our own Google Firebase database so we can send it. You can unsubscribe at any time.</p></details>
+  </div></section>
+"""
+
+notfound = """<section class="band"><div class="wrap split"><div><h1>That page isn't here.</h1><p>The link may be old or mistyped.</p>
+<div class="btns"><a class="btn btn-lime" href="index.html">Go to the home page</a><a class="btn btn-line" href="programs.html">See the programs</a></div></div>
+<img class="coach-side" src="img/max-think.webp" alt="Coach Max thinking" width="420" height="420"></div></section>"""
+
+
+# ---------------------------------------------------------------- free workout builder
+workout = f"""
+<section class="hero"><div class="wrap" style="grid-template-columns:1fr">
+  <div>
+    <h1>Build a free workout</h1>
+  <p class="lead">Pick a time, a focus and a level, then press start. The timer shows each move and beeps when it's time to switch.</p></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div id="w-history" class="callout" hidden>On this device: <strong id="h-total">0</strong> workouts done, current streak <strong id="h-streak">0</strong> days. Keep it going.</div>
+  <div id="w-setup" class="w-setup">
+    <form class="w-form" onsubmit="return false">
+      <label>Time<select id="w-min"><option value="10">10 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option></select></label>
+      <label>Focus<select id="w-focus"><option value="full">Full body</option><option value="core">Core</option><option value="legs">Legs and glutes</option><option value="upper">Upper body</option><option value="cardio">Cardio</option></select></label>
+      <label>Level<select id="w-lvl"><option value="easy">Beginner</option><option value="regular" selected>Regular</option><option value="hard">Harder</option></select></label>
+    </form>
+    <div id="w-plan" aria-live="polite"></div>
+  </div>
+  <section id="w-run" class="w-run" hidden aria-label="Workout timer">
+    <div class="t-bar"><b id="t-prog"></b></div>
+    <div class="t-grid">
+      <video id="t-video" muted loop playsinline width="640" height="640"></video>
+      <div class="t-side">
+        <p class="kicker" id="t-label"></p>
+        <h2 id="t-name"></h2>
+        <div class="t-ring" id="t-ring"><span id="t-time">0</span><small>seconds</small></div>
+        <p id="t-cue"></p>
+        <p class="note" id="t-next"></p>
+        <div class="btns"><button class="btn btn-lime" id="t-pause" type="button">Pause</button><button class="btn btn-line" id="t-skip" type="button">Skip</button><button class="btn btn-line" id="t-stop" type="button">End workout</button></div>
+      </div>
+    </div>
+  </section>
+  <section id="w-done" class="w-done" hidden>
+    <img src="img/max-thumbs.webp" alt="Coach Max giving two thumbs up" width="260" height="260">
+    <div><h2>Workout done. Nice work.</h2>
+    <p>Current streak: <strong id="d-streak">1</strong> days. Workouts on this device: <strong id="d-total">1</strong>.</p>
+    <p>Want a plan that builds week by week instead of a new mix each day? The free 3-Day Kickstart is a good start, and members get a new 4-week program every month.</p>
+    <div class="btns">{buy('kickstart','Get the free 3-day plan')}<a class="btn btn-line" href="membership.html">See the membership</a><button class="btn btn-line" id="d-again" type="button">Build another</button></div></div>
+  </section>
+  <div class="lkhead"><div><h2>Guided workouts in the club</h2><p>49 ready-made sessions that count your sets and time your rest.</p></div><a class="btn btn-line" href="workout-club.html#workouts">Browse them all</a></div><div class="w4" data-locked="workouts:4"></div>
+  <p class="note">{DISCLAIMER}</p>
+</div></section>
+"""
+
+# ---------------------------------------------------------------- exercise library
+exercises = f"""
+<section class="hero" id="library"><div class="wrap" style="grid-template-columns:1fr">
+  <div>
+    <h1>Exercise library</h1>
+  <p class="lead">Tap a move to watch it, see the muscles it works and the mistake to avoid. No equipment needed.</p></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <article id="lib-detail" class="lib-detail" hidden></article>
+  <div id="lib-chips" class="lib-chips" role="group" aria-label="Filter by body area"></div>
+  <div id="lib-grid" class="lib-grid"></div>
+  <noscript><ul>{"".join(f'<li>{e["name"]}: {e["cue"]}</li>' for e in EX)}</ul></noscript>
+  <div class="lkhead"><div><h2>375 more in the club</h2><p>Gym, dumbbell, band and stretching moves, each with steps.</p></div><a class="btn btn-line" href="workout-club.html#demos">Browse them all</a></div><div data-locked="demos:6"></div>
+</div></section>
+"""
+ld_ex = json.dumps({"@context": "https://schema.org", "@type": "ItemList", "name": "MCKS Fitness Club exercise library",
+    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": e["name"], "url": B + "exercises.html#" + e["id"]} for i, e in enumerate(EX)]})
+
+# ---------------------------------------------------------------- training tools
+tools_page = f"""
+<section class="hero"><div class="wrap" style="grid-template-columns:1fr"><div>
+  <h1>Training tools</h1>
+  <p class="lead">Four free tools for your next session. Nothing you type leaves this page.</p></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="tt" id="tt" role="tablist" aria-label="Tools"><button role="tab" type="button" data-k="timer" aria-controls="tp-timer">Interval timer</button><button role="tab" type="button" data-k="max" aria-controls="tp-max">One-rep max and plates</button><button role="tab" type="button" data-k="heart" aria-controls="tp-heart">Heart-rate zones</button><button role="tab" type="button" data-k="protein" aria-controls="tp-protein">Daily protein</button></div>
+
+  <div class="tp" id="tp-timer" role="tabpanel" aria-label="Interval timer">
+    <div id="i-set" class="tgrid"><div><h2>Interval timer</h2><p>Pick a set-up or make your own. It beeps for the last three seconds and keeps your screen on.</p>
+      <div class="pres"><button type="button" data-pre="tabata"><b>Tabata</b>20 on, 10 off, 8 rounds</button><button type="button" data-pre="even"><b>Even</b>30 on, 30 off, 10 rounds</button><button type="button" data-pre="minute"><b>Every minute</b>40 on, 20 off, 10 rounds</button><button type="button" data-pre="long"><b>Long</b>60 on, 30 off, 6 rounds</button></div></div>
+      <div><div class="tf"><label>Work (seconds)<input id="i-w" type="number" min="5" max="600" value="30" inputmode="numeric"></label><label>Rest (seconds)<input id="i-r" type="number" min="0" max="600" value="30" inputmode="numeric"></label><label>Rounds<input id="i-n" type="number" min="1" max="60" value="10" inputmode="numeric"></label></div><p id="i-sum" aria-live="polite"></p><button class="btn btn-lime" id="i-go" type="button">Start timer</button><p id="i-fin" class="callout" hidden>Done. Walk around until your breathing settles.</p></div></div>
+    <div id="i-run" class="i-run" hidden><h2 id="i-lab"></h2><p id="i-rd"></p><div class="t-ring" id="i-ring"><span id="i-t">0</span></div><div class="btns"><button class="btn btn-lime" id="i-p" type="button">Pause</button><button class="btn btn-line" id="i-s" type="button">Skip</button><button class="btn btn-line" id="i-x" type="button">Stop</button></div></div>
+    <p class="note">Want the moves shown on screen too? <a href="workout.html">Build a guided workout</a>.</p>
+  </div>
+
+  <div class="tp" id="tp-max" role="tabpanel" aria-label="One-rep max and plates" hidden><div class="tgrid">
+    <div><h2>One-rep max</h2><p>Estimate your best single lift from a set you already did, so you never have to test it.</p><div class="tf"><label>Weight<input id="o-w" type="number" min="1" max="1500" step="0.5" value="100" inputmode="decimal"></label><label>Reps<input id="o-r" type="number" min="1" max="10" value="5" inputmode="numeric"></label><label>Unit<select id="o-u"><option>lb</option><option>kg</option></select></label></div><div id="o-out" aria-live="polite"></div></div>
+    <div><h2>What to put on the bar</h2><p>Type the total. You get the plates for each side.</p><div class="tf"><label>Total<input id="b-t" type="number" min="1" max="1500" step="0.5" value="135" inputmode="decimal"></label><label>Bar<select id="b-b"></select></label><label>Unit<select id="b-u"><option>lb</option><option>kg</option></select></label></div><div id="b-out" aria-live="polite"></div></div></div>
+    <p class="note">The estimate averages the Epley and Brzycki formulas. A <a href="https://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf" target="_blank" rel="noopener">2006 study of 70 adults</a> advises using sets of 10 reps or fewer. Use a spotter or safety bars for heavy lifts.</p>
+  </div>
+
+  <div class="tp" id="tp-heart" role="tabpanel" aria-label="Heart-rate zones" hidden><div class="tgrid">
+    <div><h2>Heart-rate zones</h2><p>See how fast your heart should beat in moderate and hard exercise.</p><div class="tf"><label>Your age<input id="h-a" type="number" min="18" max="100" value="35" inputmode="numeric"></label></div></div>
+    <div id="h-out" aria-live="polite"></div></div>
+    <p class="note">Uses the <a href="https://www.cdc.gov/physicalactivity/basics/measuring/heartrate.htm" target="_blank" rel="noopener">CDC's method</a>: 220 minus your age, then 64 to 76 percent for moderate and 77 to 93 percent for hard. It's an average, so go by how you feel as well. Some heart and blood pressure medicines change your heart rate. If you take one or have a heart condition, ask your doctor what's right for you.</p>
+  </div>
+
+  <div class="tp" id="tp-protein" role="tabpanel" aria-label="Daily protein" hidden><div class="tgrid">
+    <div><h2>Daily protein</h2><p>A sensible range for healthy adults who train.</p><div class="tf"><label>Body weight<input id="p-w" type="number" min="30" max="700" value="160" inputmode="decimal"></label><label>Unit<select id="p-u"><option>lb</option><option>kg</option></select></label></div></div>
+    <div id="p-out" aria-live="polite"></div></div>
+    <p class="note">Based on 1.4 to 2.0 grams per kilogram a day from the <a href="https://pubmed.ncbi.nlm.nih.gov/28642676/" target="_blank" rel="noopener">International Society of Sports Nutrition</a> and a <a href="https://pubmed.ncbi.nlm.nih.gov/28698222/" target="_blank" rel="noopener">review of 49 studies</a>. If you have kidney disease, are pregnant or breastfeeding, or are under 18, ask your doctor or a dietitian instead.</p>
+  </div>
+  <div class="callout"><strong>Keep it all in one place.</strong> Members get a personal 8-week plan, a strength log, progress tracking and calendar reminders in My Training. <a href="membership.html#my-training">Look inside</a>.</div>
+  <p class="note">{DISCLAIMER}</p>
+</div></section>
+"""
+
+# ---------------------------------------------------------------- learn
+cards = "".join(f'<a class="art-card" href="{a["slug"]}.html"><img src="img/{a["img"]}" alt="" loading="lazy" width="1125" height="633"><h2>{a["h1"]}</h2><p>{a["desc"]}</p></a>' for a in ARTICLES)
+learn = f"""
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Plain answers to real training questions.</h1>
+  <p class="lead">Short guides on how and why your body responds to training, written for home workouts. No hype, sources where it matters.</p></div>
+  <img class="hero-photo" src="img/ph-shoes.webp" alt="Worn running shoes on a doormat by an open front door" width="1125" height="633">
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="arts">{cards}</div></div></section>
+"""
+def article(a):
+    moves = "".join(f'<a class="mini-move" href="exercises.html#{m}"><img src="media/{m}.jpg" alt="" width="120" height="120" loading="lazy"><span>{EXN[m]}</span></a>' for m in a["moves"] if m in EXN)
+    src = ("<h2>Sources</h2><ul>" + "".join(f'<li><a href="{u}" rel="noopener">{t}</a></li>' for t, u in a["sources"]) + "</ul>") if a["sources"] else ""
+    more = "".join(f'<li><a href="{b["slug"]}.html">{b["h1"]}</a></li>' for b in ARTICLES if b is not a)[:2000]
+    return f"""
+<article class="band"><div class="wrap art">
+  <p class="kicker"><a href="learn.html">Learn</a></p>
+  <h1>{a["h1"]}</h1>
+  <img class="art-hero" src="img/{a["img"]}" alt="" width="1125" height="633">
+  {a["body"]}
+  <h2>Moves to try</h2><div class="mini-moves">{moves}</div>
+  <div class="callout"><strong>Put it into practice.</strong> <a href="workout.html">Build a free workout</a>, or start the <a href="{L('kickstart')}">free 3-Day Kickstart</a>.</div>
+  {src}
+  <p class="note">{DISCLAIMER}</p>
+  <h2>More guides</h2><ul>{more}</ul>
+</div></article>
+"""
+
+# ---------------------------------------------------------------- find your plan (programs page)
+quiz = f"""
+<section class="band band-white" id="find"><div class="wrap split">
+  <div>
+    <h2>Not sure where to start?</h2><p>Three quick questions and we'll point you to the plan that fits you now.</p>
+  <img class="coach-side" src="img/max-think.webp" alt="Coach Max thinking" width="300" height="300" loading="lazy"></div>
+  <form class="quiz" id="quiz" onsubmit="return false">
+    <fieldset><legend>How active are you right now?</legend>
+      <label><input type="radio" name="a" value="0" required> Hardly at all</label><label><input type="radio" name="a" value="1"> A little, now and then</label><label><input type="radio" name="a" value="2"> I train most weeks</label></fieldset>
+    <fieldset><legend>What do you want most?</legend>
+      <label><input type="radio" name="g" value="habit" required> Build a routine I stick to</label><label><input type="radio" name="g" value="core"> A stronger core and better posture</label><label><input type="radio" name="g" value="fat"> Burn fat and get fitter</label><label><input type="radio" name="g" value="food"> Eat better</label></fieldset>
+    <fieldset><legend>How do you like to train?</legend>
+      <label><input type="radio" name="s" value="once" required> Give me one plan to follow</label><label><input type="radio" name="s" value="all"> I want everything at once</label><label><input type="radio" name="s" value="monthly"> Something new every month</label></fieldset>
+    <button class="btn btn-ink" type="submit" id="quiz-go">Show my plan</button>
+    <div class="quiz-out" id="quiz-out" aria-live="polite"></div>
+  </form>
+</div></section>
+"""
+quiz_js = """<script>
+{
+  const P={kick:['3-Day Home Workout Kickstart','Free','A three-day start: three 20-minute sessions with a tracker.','kickstart'],
+    starter:['30-Day No-Equipment Starter Plan','$9','Four weeks of full-body workouts that build up slowly.','starter-plan'],
+    core:['4-Week Core Strength Program','$14','Plank, dead bug, bird dog and bridge progressions.','core-strength'],
+    fat:['6-Week Home Fat Burn Program','$19','Cardio and strength circuits that build week by week.','fat-burn'],
+    food:['Healthy Eating Made Simple','$12','Five simple habits, easy meals and a grocery list.','healthy-eating'],
+    bundle:['Complete Home Training Bundle','$39','All four programs together, $54 if bought separately.','bundle'],
+    member:['MCKS Fitness Club Membership','From $15.99 a month','A new 4-week program and challenge every month.','qexvpe']};
+  const f=document.getElementById('quiz'),o=document.getElementById('quiz-out');
+  f.addEventListener('submit',()=>{
+    const a=f.a.value,g=f.g.value,s=f.s.value; if(!a||!g||!s){o.textContent='Please answer all three questions.';return;}
+    let k=s==='monthly'?'member':s==='all'?'bundle':g==='core'?'core':g==='fat'?(a==='0'?'starter':'fat'):g==='food'?'food':(a==='2'?'starter':'kick');
+    const p=P[k],u='""" + S + """/l/'+p[3];
+    o.replaceChildren();const h=document.createElement('h3');h.textContent='Your best fit: '+p[0];const t=document.createElement('p');t.textContent=p[2]+' '+p[1]+'.';
+    const b=document.createElement('a');b.className='btn btn-lime gumroad-button';b.href=u;b.target='_blank';b.rel='noopener';b.textContent=k==='kick'?'Get the free plan':(k==='member'?'See the membership':'Get this plan');if(k==='member')b.href='membership.html';
+    o.append(h,t,b);
+  });
+}
+</script>"""
+
+club_page = f"""
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>The MCKS Workout Club</h1>
+    <p class="lead">Every move on an animated figure with see-through muscles, 370+ demonstrations, ready-made workouts and a coach that counts your sets and times your rest. Ask Max for a workout by typing or talking. It runs in your browser on phone, tablet or computer.</p>
+    <div class="btns">{buy('qexvpe','Get All Access, $25 a month')}<a class="btn btn-line" href="members.html">Open it (members)</a></div>
+  </div>
+  <img class="club-shot" src="img/club-sim.webp" alt="The Workout Club simulator in Muscles view, showing a back squat with the quads and glutes glowing and labelled" width="1100" height="608">
+</div></section>
+
+<section class="band band-white"><div class="wrap">
+  <h2>Look around inside</h2>
+  <p>Everything in the club is listed here. A lock means it opens with a paid plan. Tap one to see which.</p>
+  <div id="inside"><p>Inside: a 3D figure with 71 moves, 375 animated demonstrations, 49 guided workouts, five weekly plans and My Training.</p></div>
+</div></section>
+
+<section class="band"><div class="wrap split">
+  <div>
+    <h2>A preview from the 3D Studio</h2>
+    <p>This is one of the MCKS 3D Studio demonstrations, in our own skin tone with the working muscles highlighted. Members get the full library inside the Workout Club.</p>
+    <div class="btns">{buy('qexvpe','Join All Access')}</div>
+  </div>
+  <button type="button" class="lkv" data-lk="x" data-n="3D Studio demonstrations" data-w="Our own 3D demonstrations with the working muscles highlighted." aria-label="3D Studio demonstrations, locked"><img src="img/club-studio.webp" alt="A 3D figure doing an ab wheel rollout" width="960" height="540" loading="lazy">{LK("big")}</button>
+</div></section>
+
+<section class="band band-white"><div class="wrap">
+  <div class="callout">Already paid? Sign in on the <a href="members.html">members page</a> and press <strong>Open the Workout Club</strong>. Member plan? You can upgrade to All Access on Gumroad at any time.</div>
+</div></section>
+"""
+
+PAGES = [
+    ("index.html", "MCKS Fitness Club: Animated Home Workouts with Coach Max",
+     "Home workouts where you see every move before you do it. Free 3-day plan, printable programs and a monthly membership. No gym or equipment needed.",
+     home, dict(scripts=demo_js + signup_js, extra_head=f'<script type="application/ld+json">{ld_org}</script>')),
+    ("programs.html", "Home Workout Programs and Plans | MCKS Fitness Club",
+     "Printable no-equipment home workout programs: free 3-day Kickstart, 30-day starter plan, core, fat burn, healthy eating and the $39 bundle.",
+     programs + quiz, dict(scripts=quiz_js)),
+    ("membership.html", "Home Workout Membership from $15.99 | MCKS Fitness Club",
+     "A new 4-week home workout plan every month, the guide library and the animated MCKS Workout Club. From $15.99 a month, cancel any time.",
+     membership, dict(extra_head=f'<script type="application/ld+json">{ld_offer}</script>')),
+    ("workout-club.html", "Workout Club: Animated Exercise Simulator | MCKS",
+     "See every exercise on an animated figure with see-through muscles: 370+ demonstrations, 49 workouts, weekly plans and a guided trainer. Included with All Access.",
+     club_page, {}),
+    ("workout.html", "Free Home Workout Builder with Timer | MCKS Fitness Club",
+     "Build a free 10, 20 or 30-minute home workout for your goal and level, then follow the guided interval timer with each move shown on screen.",
+     workout, dict(scripts='<script type="module" src="js/workout.js?v=14"></script>')),
+    ("exercises.html", "No-Equipment Exercise Library with Animations | MCKS Fitness Club",
+     "29 bodyweight exercises with animated demonstrations, the muscles each one works and the most common mistake to avoid. Free, no sign-up.",
+     exercises, dict(scripts='<script type="module" src="js/library.js?v=14"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
+    ("tools.html", "Free Interval Timer, One-Rep Max and Heart Rate Tools | MCKS",
+     "Free training tools: an interval and Tabata timer, a one-rep max and plate calculator, heart-rate zones by age and a daily protein guide. No sign-up.",
+     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=14"></script>')),
+    ("learn.html", "Home Workout Guides | MCKS Fitness Club",
+     "Short, plain-English guides on home training: weekly exercise targets, squat form, rest times, planks, burpees and breathing.", learn, {}),
+    ("members.html", "Members Area | MCKS Fitness Club", "Sign in to the MCKS Fitness Club members area to open this month's home workout plan, the Members' Library and the animated MCKS Workout Club.", members, dict(noindex=True)),
+    ("legal.html", "Privacy and Health Information | MCKS Fitness Club",
+     "How MCKS Fitness Club handles your information, payments through Gumroad, and important health information before you exercise.", legal, {}),
+    ("404.html", "Page Not Found | MCKS Fitness Club", "This page could not be found.", notfound, dict(noindex=True)),
+]
+for a in ARTICLES:
+    ld_a = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "image": B + "img/" + a["img"],
+                       "author": {"@type": "Organization", "name": "MCKS Fitness Club"}, "publisher": {"@type": "Organization", "name": "MCKS Fitness Club", "logo": {"@type": "ImageObject", "url": B + "img/apple-touch-icon.png"}}})
+    PAGES.append((a["slug"] + ".html", a["title"], a["desc"], article(a), dict(extra_head=f'<script type="application/ld+json">{ld_a}</script>')))
+for fn, t, d, body, kw in PAGES:
+    out = page(fn, t, d, body, **kw)
+    # store links open in a new tab, so the site stays open and visitors can come straight back
+    out = re.sub(r'<a (?![^>]*target=)([^>]*href="https://[^"]*gumroad\.com[^"]*")', r'<a target="_blank" rel="noopener" \1', out)
+    open(fn, "w").write(out)
+open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{B}{'' if fn=='index.html' else fn[:-5] if CLEAN else fn}</loc></url>\n" for fn in ["index.html", "workout-club.html", "workout.html", "exercises.html", "tools.html", "learn.html", "programs.html", "membership.html", "legal.html"] + [a["slug"] + ".html" for a in ARTICLES]) + "</urlset>\n")
+open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {B}sitemap.xml\n")
+print("built", [p[0] for p in PAGES])

@@ -1,0 +1,29 @@
+// Page behaviour: menu, tabbed feature rows, the plan finder, the moving strip and the runner that jogs as you scroll.
+(function () {
+  const $ = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const mb = $(".menu-btn"), nav = $("#nav");
+  mb.addEventListener("click", () => mb.setAttribute("aria-expanded", nav.classList.toggle("open")));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); mb.focus(); } });
+  /* feature rows become tabs: one at a time instead of a long page */
+  all(".club-rows").forEach((box, bi) => {
+    const rows = all(".club-row", box), bar = document.createElement("div"); bar.className = "ctabs"; bar.setAttribute("role", "tablist");
+    rows.forEach((r, i) => { const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.id = `ct${bi}-${i}`; r.id = `cp${bi}-${i}`; b.setAttribute("aria-controls", r.id); r.setAttribute("role", "tabpanel"); r.setAttribute("aria-labelledby", b.id); b.textContent = r.dataset.tab || $("h3", r).textContent; b.onclick = () => pick(i); bar.append(b); });
+    bar.addEventListener("keydown", (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { const i = (rows.findIndex((r) => !r.hidden) + d + rows.length) % rows.length; pick(i); bar.children[i].focus(); } });
+    function pick(n) { rows.forEach((r, i) => { r.hidden = i !== n; const b = bar.children[i]; b.setAttribute("aria-selected", i === n); b.tabIndex = i === n ? 0 : -1; all("video", r).forEach((v) => (i === n && !still ? v.play().catch(() => {}) : v.pause())); }); const b = bar.children[n]; bar.scrollTo({ left: b.offsetLeft - 40, behavior: still ? "auto" : "smooth" }); }
+    box.before(bar); box.classList.add("tabbed"); pick(0);
+  });
+  /* plan finder: one question at a time */
+  const q = $("#quiz");
+  if (q) { const f = all("fieldset", q), go = $("#quiz-go"), dots = document.createElement("div"); dots.className = "q-dots"; q.prepend(dots); let n = 0;
+    const show = (i) => { n = i; f.forEach((x, k) => (x.hidden = k !== i)); go.hidden = true; dots.innerHTML = `<button type="button" ${i ? "" : "hidden"}>Back</button><span>Question ${i + 1} of ${f.length}</span>`; const b = $("button", dots); b.onclick = () => { $("#quiz-out").replaceChildren(); show(n - 1); }; };
+    f.forEach((x, i) => x.addEventListener("click", (e) => { if (!e.target.matches("input")) return; setTimeout(() => { if (i < f.length - 1) { show(i + 1); $("input", f[i + 1]).focus({ preventScroll: true }); } else go.click(); }, still ? 0 : 220); })); show(0); }
+  /* every looping clip can be paused */
+  const vps = () => all("video[loop]:not([controls])").forEach((v) => { if (v.id === "t-video" || v.closest(".vp")) return; const w = document.createElement("span"); w.className = "vp"; v.before(w); w.append(v); const b = document.createElement("button"); b.type = "button"; b.className = "vp-b"; w.append(b);
+    const draw = () => { b.innerHTML = v.paused ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'; b.setAttribute("aria-label", v.paused ? "Play the animation" : "Pause the animation"); };
+    const flip = () => (v.paused ? v.play().catch(() => {}) : v.pause()); b.onclick = flip; v.addEventListener("click", flip); v.addEventListener("play", draw); v.addEventListener("pause", draw); draw(); }); vps(); window.MCKS_VP = vps;
+  /* moving strip can be paused */
+  const strip = $(".strip"); if (strip && !still) { const b = document.createElement("button"); b.type = "button"; b.className = "strip-p"; b.textContent = "Pause"; b.setAttribute("aria-label", "Pause the moving strip"); b.onclick = () => { const p = strip.classList.toggle("off"); b.textContent = p ? "Play" : "Pause"; b.setAttribute("aria-label", p ? "Play the moving strip" : "Pause the moving strip"); }; strip.append(b); }
+  /* the runner: jogs along the bottom edge as far as you have scrolled, only while you scroll */
+  if (!still) { const r = document.createElement("div"); r.className = "runner"; r.setAttribute("aria-hidden", "true"); r.innerHTML = "<i></i>"; document.body.append(r); const i = r.firstChild; let last = scrollY, acc = 0, t = 0;
+    addEventListener("scroll", () => { const max = document.documentElement.scrollHeight - innerHeight; if (max < innerHeight * 0.6) return; const y = scrollY, d = y - last; last = y; if (Math.abs(d) > innerHeight) return; acc += Math.abs(d); i.style.backgroundPosition = `${-(Math.floor(acc / 22) % 12) * 100 / 1}% 0`; const room = innerWidth - i.offsetWidth - (innerWidth > 820 ? 260 : 220); i.style.backgroundPositionX = `${(Math.floor(acc / 22) % 12) * (100 / 11)}%`; i.style.transform = `translateX(${8 + room * Math.min(1, y / max)}px) scaleX(${d < 0 ? -1 : 1})`; r.classList.add("on"); clearTimeout(t); t = setTimeout(() => r.classList.remove("on"), 900); }, { passive: true }); }
+})();
