@@ -23,7 +23,7 @@ _ic=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 _T=[("index.html","Home",'<path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/>'),("workout.html","Workout",'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5"/>'),("exercises.html","Moves",'<circle cx="14.5" cy="4.5" r="2"/><path d="M5 10l4-2.5 4 1.5-2.5 5 4 2.5-1 5M10.5 14 7 16.5 4.5 21M13 9l2.5 3H19"/>'),("programs.html","Plans",'<path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3"/>'),("membership.html","Join",'<path d="M12 4l2.3 5 5.4.6-4 3.700 1.100 5.400L12 16l-4.800 2.700 1.100-5.400-4-3.700 5.400-.6z"/>')]
 TABS=lambda fn:'<nav class="tabs-b" aria-label="Quick links">'+"".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{_ic(p)}{t}</a>' for h,t,p in _T)+'</nav>'
 LK=lambda c="":f'<span class="lk {c}" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="sh" d="M11 21v-8a9 9 0 0 1 18 0v8" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="5" y="20" width="30" height="22" rx="6"/><circle class="kh" cx="20" cy="29" r="3.4"/><path class="kh" d="M18.4 30h3.2l1 7h-5.2z"/></svg></span>'
-CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=14"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
+CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=15"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
 DISCLAIMER = ("MCKS Fitness Club gives general fitness education for healthy adults. It is not medical, physiotherapy or "
               "nutrition advice. Check with your doctor before you start, especially if you have a health condition or "
               "injury, take medication, or are pregnant. Stop and get medical help if you feel chest pain, dizziness or "
@@ -60,8 +60,8 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/MCKSDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=14">
-<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/max.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=15">
+<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/max.css?v=15">
 {extra_head}
 </head>
 <body>
@@ -84,7 +84,7 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
   <p class="legal">{DISCLAIMER} Payments, receipts and cancellations are handled by Gumroad. Photos on this site are illustrative. Muscle and bone models: BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>, adapted for our figure. &copy; 2026 MCKS Fitness Club.</p>
 </div></footer>
 {TABS(fn)}
-<script src="js/site.js?v=14" defer></script><script src="js/guide.js?v=14" data-img="img/" defer></script><script src="js/facts.js?v=14" defer></script><script src="js/maxbrain.js?v=14" defer></script><script type="module" src="js/max.js?v=14"></script>{CLUBJS(fn)}
+<script src="js/site.js?v=15" defer></script><script src="js/guide.js?v=15" data-img="img/" defer></script><script src="js/facts.js?v=15" defer></script><script src="js/maxbrain.js?v=15" defer></script><script type="module" src="js/max.js?v=15"></script>{CLUBJS(fn)}
 <script src="https://gumroad.com/js/gumroad.js" async></script>
 {scripts}
 </body>
@@ -575,13 +575,13 @@ PAGES = [
      club_page, {}),
     ("workout.html", "Free Home Workout Builder with Timer | MCKS Fitness Club",
      "Build a free 10, 20 or 30-minute home workout for your goal and level, then follow the guided interval timer with each move shown on screen.",
-     workout, dict(scripts='<script type="module" src="js/workout.js?v=14"></script>')),
+     workout, dict(scripts='<script type="module" src="js/workout.js?v=15"></script>')),
     ("exercises.html", "No-Equipment Exercise Library with Animations | MCKS Fitness Club",
      "29 bodyweight exercises with animated demonstrations, the muscles each one works and the most common mistake to avoid. Free, no sign-up.",
-     exercises, dict(scripts='<script type="module" src="js/library.js?v=14"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
+     exercises, dict(scripts='<script type="module" src="js/library.js?v=15"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
     ("tools.html", "Free Interval Timer, One-Rep Max and Heart Rate Tools | MCKS",
      "Free training tools: an interval and Tabata timer, a one-rep max and plate calculator, heart-rate zones by age and a daily protein guide. No sign-up.",
-     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=14"></script>')),
+     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=15"></script>')),
     ("learn.html", "Home Workout Guides | MCKS Fitness Club",
      "Short, plain-English guides on home training: weekly exercise targets, squat form, rest times, planks, burpees and breathing.", learn, {}),
     ("members.html", "Members Area | MCKS Fitness Club", "Sign in to the MCKS Fitness Club members area to open this month's home workout plan, the Members' Library and the animated MCKS Workout Club.", members, dict(noindex=True)),

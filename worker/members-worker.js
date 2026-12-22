@@ -191,7 +191,7 @@ const membership = {
 // the visitor's Firebase sign-in and their Firestore membership (active, with "allaccess").
 const CLUB_LEVEL = "allaccess";
 const COOKIE = "mcks_club";
-const SITE_MEMBERS = "https://sorenmckensie-cmyk.github.io/mcks-fitness-club/members.html";
+const SITE_MEMBERS = "https://mcksfitnessclub.pages.dev/members.html";
 let hmacKey = null;
 async function clubKey(env) {
   if (hmacKey) return hmacKey;
