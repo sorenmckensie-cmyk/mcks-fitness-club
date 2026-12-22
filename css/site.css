@@ -490,3 +490,5 @@ html body .shop.row a.btn.gumroad-button,html body .plan a.btn.gumroad-button{di
 .tp>.note{margin-top:22px}
 @media (max-width:1200px){.stage .coach{right:0}}
 .xst .lkv img,.club-video,.lkv img{width:100%;height:auto;object-fit:contain}.xst .lkv{aspect-ratio:auto}
+/* 2D figure: always show the whole body */
+.stage video,.lib-d-media video{object-fit:contain;background:linear-gradient(#0e1115 0,#1d2228 84%,#12151a 100%)}
