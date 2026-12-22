@@ -3,6 +3,7 @@ import re
 Edit SETTINGS below (or site.json) and run:  python3 build.py
 Every page shares the same header, footer and SEO tags."""
 import json, os, html
+from annotate import annotate
 
 SETTINGS = {
     "base": "https://mcksfitnessclub.github.io/",          # the site's full address, ending with /
@@ -23,7 +24,7 @@ _ic=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 _T=[("index.html","Home",'<path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/>'),("workout.html","Workout",'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5"/>'),("exercises.html","Moves",'<circle cx="14.5" cy="4.5" r="2"/><path d="M5 10l4-2.5 4 1.5-2.5 5 4 2.5-1 5M10.5 14 7 16.5 4.5 21M13 9l2.5 3H19"/>'),("programs.html","Plans",'<path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3"/>'),("membership.html","Join",'<path d="M12 4l2.3 5 5.4.6-4 3.700 1.100 5.400L12 16l-4.800 2.700 1.100-5.400-4-3.700 5.400-.6z"/>')]
 TABS=lambda fn:'<nav class="tabs-b" aria-label="Quick links">'+"".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{_ic(p)}{t}</a>' for h,t,p in _T)+'</nav>'
 LK=lambda c="":f'<span class="lk {c}" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="sh" d="M11 21v-8a9 9 0 0 1 18 0v8" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="5" y="20" width="30" height="22" rx="6"/><circle class="kh" cx="20" cy="29" r="3.4"/><path class="kh" d="M18.4 30h3.2l1 7h-5.2z"/></svg></span>'
-CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=16"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
+CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=18"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
 DISCLAIMER = ("MCKS Fitness Club gives general fitness education for healthy adults. It is not medical, physiotherapy or "
               "nutrition advice. Check with your doctor before you start, especially if you have a health condition or "
               "injury, take medication, or are pregnant. Stop and get medical help if you feel chest pain, dizziness or "
@@ -42,7 +43,7 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
 <html lang="en">
 <head>
 <meta charset="utf-8">
-{MOVED}{'<base href="/">' if fn == "404.html" and CLEAN else ""}
+{MOVED}{'<base href="/">' if fn in ("404.html", "blank.html") and CLEAN else ""}
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 {SEARCH if fn=="index.html" else ""}
@@ -60,8 +61,8 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/MCKSDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=16">
-<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/max.css?v=16">
+<link rel="stylesheet" href="css/site.css?v=18">
+<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/max.css?v=18">
 {extra_head}
 </head>
 <body>
@@ -84,7 +85,7 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
   <p class="legal">{DISCLAIMER} Payments, receipts and cancellations are handled by Gumroad. Photos on this site are illustrative. Muscle and bone models: BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>, adapted for our figure. &copy; 2026 MCKS Fitness Club.</p>
 </div></footer>
 {TABS(fn)}
-<script src="js/site.js?v=16" defer></script><script src="js/guide.js?v=16" data-img="img/" defer></script><script src="js/facts.js?v=16" defer></script><script src="js/maxbrain.js?v=16" defer></script><script type="module" src="js/max.js?v=16"></script>{CLUBJS(fn)}
+<script src="js/site.js?v=18" defer></script><script src="js/guide.js?v=18" data-img="img/" defer></script><script src="js/facts.js?v=18" defer></script><script src="js/maxbrain.js?v=18" defer></script><script type="module" src="js/max.js?v=18"></script>{CLUBJS(fn)}
 <script src="https://gumroad.com/js/gumroad.js" async></script>
 {scripts}
 </body>
@@ -575,18 +576,19 @@ PAGES = [
      club_page, {}),
     ("workout.html", "Free Home Workout Builder with Timer | MCKS Fitness Club",
      "Build a free 10, 20 or 30-minute home workout for your goal and level, then follow the guided interval timer with each move shown on screen.",
-     workout, dict(scripts='<script type="module" src="js/workout.js?v=16"></script>')),
+     workout, dict(scripts='<script type="module" src="js/workout.js?v=18"></script>')),
     ("exercises.html", "No-Equipment Exercise Library with Animations | MCKS Fitness Club",
      "29 bodyweight exercises with animated demonstrations, the muscles each one works and the most common mistake to avoid. Free, no sign-up.",
-     exercises, dict(scripts='<script type="module" src="js/library.js?v=16"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
+     exercises, dict(scripts='<script type="module" src="js/library.js?v=18"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
     ("tools.html", "Free Interval Timer, One-Rep Max and Heart Rate Tools | MCKS",
      "Free training tools: an interval and Tabata timer, a one-rep max and plate calculator, heart-rate zones by age and a daily protein guide. No sign-up.",
-     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=16"></script>')),
+     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=18"></script>')),
     ("learn.html", "Home Workout Guides | MCKS Fitness Club",
      "Short, plain-English guides on home training: weekly exercise targets, squat form, rest times, planks, burpees and breathing.", learn, {}),
     ("members.html", "Members Area | MCKS Fitness Club", "Sign in to the MCKS Fitness Club members area to open this month's home workout plan, the Members' Library and the animated MCKS Workout Club.", members, dict(noindex=True)),
     ("legal.html", "Privacy and Health Information | MCKS Fitness Club",
      "How MCKS Fitness Club handles your information, payments through Gumroad, and important health information before you exercise.", legal, {}),
+    ("blank.html", "MCKS Fitness Club", "MCKS Fitness Club", '<section class="xb-start"></section>', dict(noindex=True)),
     ("404.html", "Page Not Found | MCKS Fitness Club", "This page could not be found.", notfound, dict(noindex=True)),
 ]
 for a in ARTICLES:
@@ -597,8 +599,18 @@ for fn, t, d, body, kw in PAGES:
     out = page(fn, t, d, body, **kw)
     # store links open in a new tab, so the site stays open and visitors can come straight back
     out = re.sub(r'<a (?![^>]*target=)([^>]*href="https://[^"]*gumroad\.com[^"]*")', r'<a target="_blank" rel="noopener" \1', out)
+    if fn not in ("members.html", "404.html"):
+        out, n = annotate(out)  # pieces the owner can change in the website editor
     open(fn, "w").write(out)
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{B}{'' if fn=='index.html' else fn[:-5] if CLEAN else fn}</loc></url>\n" for fn in ["index.html", "workout-club.html", "workout.html", "exercises.html", "tools.html", "learn.html", "programs.html", "membership.html", "legal.html"] + [a["slug"] + ".html" for a in ARTICLES]) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {B}sitemap.xml\n")
 print("built", [p[0] for p in PAGES])
+
+# the owner's website editor (its own page, not in the menu or the site map)
+_n = {"index.html": "Home", "programs.html": "Programs", "membership.html": "Membership", "workout-club.html": "Workout Club", "workout.html": "Free workout", "exercises.html": "Exercises", "tools.html": "Tools", "learn.html": "Learn", "legal.html": "Privacy and health"}
+_pg = [[f[:-5], n] for f, n in _n.items()] + [[a["slug"], "Guide: " + a["h1"]] for a in ARTICLES]
+_ln = [[f if f != "index.html" else "/", n] for f, n in _n.items()] + [["members.html", "Members area"]] + [[a["slug"] + ".html", a["h1"]] for a in ARTICLES] + [[L(x), n + " (Gumroad)"] for x, n in [("kickstart", "Free 3-Day Kickstart"), ("qexvpe", "Membership"), ("starter-plan", "Starter Plan"), ("core-strength", "Core Strength"), ("fat-burn", "Fat Burn"), ("healthy-eating", "Healthy Eating"), ("bundle", "Bundle")]]
+_e = open("editor.src.html").read()
+for a, b in {"__V__": "18", "__FB__": json.dumps(SETTINGS["firebaseConfig"]), "__API__": SETTINGS["workerUrl"].rstrip("/"), "__PAGES__": json.dumps(_pg), "__LINKS__": json.dumps(_ln)}.items(): _e = _e.replace(a, b)
+open("editor.html", "w").write(_e)
