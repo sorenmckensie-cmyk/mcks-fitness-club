@@ -1,7 +1,7 @@
 // Page behaviour: menu, tabbed feature rows, the plan finder, the moving strip and the runner that jogs as you scroll.
 (function () {
   const $ = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  try { if (localStorage.getItem("mcks-free") || localStorage.getItem("mcks-tier")) all(".nav-in").forEach((a) => (a.textContent = "My account")); } catch (e) {}
+  try { if (localStorage.getItem("mcks-free") || localStorage.getItem("mcks-tier")) all(".nav-in").forEach((a) => (a.textContent = "Account")); } catch (e) {}
   const mb = $(".menu-btn"), nav = $("#nav");
   mb.addEventListener("click", () => mb.setAttribute("aria-expanded", nav.classList.toggle("open")));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); mb.focus(); } });
