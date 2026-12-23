@@ -37,6 +37,7 @@ MOVED = '<script>if(/' + (r'github\.io$' if 'pages.dev' in B else r'(github\.io|
 GATED = {f: ' data-gate="tool"' for f in ("workout.html", "exercises.html", "tools.html")}  # posts are added below
 GATEHEAD = '<script>try{document.documentElement.classList.add(localStorage.getItem("mcks-free")||localStorage.getItem("mcks-tier")?"in":"out")}catch(e){document.documentElement.classList.add("out")}</script>'
 GATECFG = f'<script type="application/json" id="gate-cfg">{json.dumps({"fb": SETTINGS["firebaseConfig"], "api": SETTINGS["workerUrl"].rstrip("/")})}</script><script type="module" src="js/gate.js?v=31"></script>'
+PINV = '<meta name="p:domain_verify" content="cca7b3335f997af3a8cefef80c38c603"/>'  # Pinterest website claim
 def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
     canon = B + ("" if fn == "index.html" else fn[:-5] if CLEAN else fn)
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fn else ""}>{t}{LK("inl nl") if h == "workout-club.html" else ""}</a>' for h, t in NAV)
@@ -52,7 +53,7 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
 {SEARCH if fn=="index.html" else ""}
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
-{robots}{verify}
+{robots}{verify}{PINV if fn == "index.html" else ""}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MCKS Fitness Club">
 <meta property="og:title" content="{html.escape(title)}">
