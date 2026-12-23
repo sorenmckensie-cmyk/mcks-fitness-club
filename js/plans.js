@@ -1,0 +1,5 @@
+// Step-by-step plans page: filter, open the one a blog post linked to, and the right button for each plan.
+const $$ = (s) => [...document.querySelectorAll(s)]; let t = ""; try { t = localStorage.getItem("mcks-tier") || ""; } catch (e) {}
+$$("[data-need]").forEach((a) => { if (t === "allaccess" || (t === "member" && a.dataset.need === "member")) { a.href = a.dataset.go; a.textContent = "Open this plan"; a.removeAttribute("target"); a.classList.remove("gumroad-button"); const l = a.closest(".pl")?.querySelector(".lk"); if (l) l.classList.add("open"); } else if (t === "member") { a.href = "https://app.gumroad.com/library"; a.textContent = "Upgrade to All Access, $25 a month"; } });
+const f = $$(".pl-f button"); f.forEach((b) => (b.onclick = () => { f.forEach((x) => x.setAttribute("aria-pressed", x === b)); $$(".pl").forEach((p) => (p.hidden = !!b.dataset.k && !p.dataset.k.split(" ").includes(b.dataset.k))); }));
+const hash = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.matches(".pl")) { d.hidden = false; d.open = true; d.scrollIntoView(); } }; addEventListener("hashchange", hash); hash();

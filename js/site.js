@@ -1,6 +1,7 @@
 // Page behaviour: menu, tabbed feature rows, the plan finder, the moving strip and the runner that jogs as you scroll.
 (function () {
   const $ = (s, r = document) => r.querySelector(s), all = (s, r = document) => [...r.querySelectorAll(s)], still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  try { if (localStorage.getItem("mcks-free") || localStorage.getItem("mcks-tier")) all(".nav-in").forEach((a) => (a.textContent = "My account")); } catch (e) {}
   const mb = $(".menu-btn"), nav = $("#nav");
   mb.addEventListener("click", () => mb.setAttribute("aria-expanded", nav.classList.toggle("open")));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) { nav.classList.remove("open"); mb.setAttribute("aria-expanded", false); mb.focus(); } });
@@ -26,4 +27,17 @@
   /* the runner: jogs along the bottom edge as far as you have scrolled, only while you scroll */
   if (!still) { const r = document.createElement("div"); r.className = "runner"; r.setAttribute("aria-hidden", "true"); r.innerHTML = "<i></i>"; document.body.append(r); const i = r.firstChild; let last = scrollY, acc = 0, t = 0;
     addEventListener("scroll", () => { const max = document.documentElement.scrollHeight - innerHeight; if (max < innerHeight * 0.6) return; const y = scrollY, d = y - last; last = y; if (Math.abs(d) > innerHeight) return; acc += Math.abs(d); i.style.backgroundPosition = `${-(Math.floor(acc / 22) % 12) * 100 / 1}% 0`; const room = innerWidth - i.offsetWidth - (innerWidth > 820 ? 260 : 220); i.style.backgroundPositionX = `${(Math.floor(acc / 22) % 12) * (100 / 11)}%`; i.style.transform = `translateX(${8 + room * Math.min(1, y / max)}px) scaleX(${d < 0 ? -1 : 1})`; r.classList.add("on"); clearTimeout(t); t = setTimeout(() => r.classList.remove("on"), 900); }, { passive: true }); }
+})();
+
+// Visitor counts for the owner's stats page: no cookies, no personal details. Respects "do not track" settings.
+(function () {
+  const api = document.documentElement.dataset.api, get = (s, k) => { try { return window[s].getItem(k); } catch (e) { return null; } };
+  if (!api || navigator.globalPrivacyControl || navigator.doNotTrack === "1" || get("localStorage", "mcks-owner") || /localhost|127\.0\.0\.1/.test(location.hostname) && !window.MCKS_TEST) return;
+  const p = (location.pathname.split("/").pop() || "home").replace(/\.html$/, "").replace(/^index$/, "home").toLowerCase();
+  const hit = window.MCKS_HIT = (e, x) => { try { navigator.sendBeacon(api + "/free/hit", JSON.stringify({ e, p, ...x })); } catch (err) {} };
+  let ref = ""; try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+  if (!get("sessionStorage", "mcks-visit") && ref !== location.hostname) { try { sessionStorage.setItem("mcks-visit", "1"); } catch (e) {} hit("visit", { r: ref, m: matchMedia("(pointer: coarse)").matches ? 1 : 0 }); }
+  hit("view");
+  document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (a && /gumroad\.com\/l\//.test(a.href)) hit(/kickstart/.test(a.href) ? "kick" : "buy"); }, true);
+  document.addEventListener("toggle", (e) => { if (e.target.matches && e.target.matches(".pl[open]")) hit("plan"); }, true);
 })();

@@ -46,7 +46,7 @@ export async function mountMembers(root, { firebaseConfig, workerUrl, levels = [
   const remember = (t) => { try { t ? localStorage.setItem("mcks-tier", t) : localStorage.removeItem("mcks-tier"); } catch (e) {} };
   const padlock = () => { const s = el("span", "lk"); s.setAttribute("aria-hidden", "true"); s.innerHTML = '<svg viewBox="0 0 40 46"><path class="sh" d="M11 21v-8a9 9 0 0 1 18 0v8" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="5" y="20" width="30" height="22" rx="6"/><circle class="kh" cx="20" cy="29" r="3.4"/></svg>'; return s; };
   const locked = (title, text, label, href) => { const a = el("a", "mbr-btn mbr-btn-alt", label); a.href = href; if (/^https/.test(href)) { a.target = "_blank"; a.rel = "noopener"; } return el("article", "mbr-item locked", padlock(), el("h3", "", title), el("p", "", text), a); };
-  const signedOut = () => { remember("");
+  const signedOut = () => { remember(""); try { localStorage.removeItem("mcks-free"); } catch (e) {}
     let up = false;
     const email = el("input", "mbr-input"); email.type = "email"; email.autocomplete = "email"; email.placeholder = W.email;
     const pass = el("input", "mbr-input"); pass.type = "password"; pass.autocomplete = "current-password"; pass.placeholder = W.password;
@@ -63,9 +63,11 @@ export async function mountMembers(root, { firebaseConfig, workerUrl, levels = [
     box.replaceChildren(form);
   };
 
+  const freeBox = () => { const l = (t, h) => { const a = el("a", "mbr-btn mbr-btn-alt", t); a.href = h; return a; }; return el("article", "mbr-item", el("h3", "", "Your free membership"), el("p", "", "All of this is open on your account."), el("div", "btns", l("Blog", "blog.html"), l("Workout builder", "workout.html"), l("Exercises", "exercises.html"), l("Tools", "tools.html"))); };
+
   // ---- signed in: buy / unlock, or show the content
   const signedIn = async (user) => {
-    show("");
+    show(""); try { localStorage.setItem("mcks-free", "1"); } catch (e) {}
     let m = null; try { const s = await F.getDoc(F.doc(db, "members", user.uid)); m = s.exists() ? s.data() : null; } catch (e) {}
     const out = el("button", "mbr-link", W.signOut); out.type = "button"; out.onclick = () => A.signOut(auth);
     remember(m?.active ? ((m.access || []).includes("allaccess") ? "allaccess" : "member") : "");
@@ -81,7 +83,7 @@ export async function mountMembers(root, { firebaseConfig, workerUrl, levels = [
           if (!r.ok) throw new Error(d.error || "That didn't work. Please try again.");
           await signedIn(user); if (d.note) show(d.note, "ok");
         } catch (err) { show(err.message, "bad"); unlock.disabled = false; } });
-      box.replaceChildren(...[el("p", "mbr-who", user.email || "", " · ", out), m ? el("p", "mbr-note", W.inactive + (m.note ? " " + m.note : "")) : null, form, el("div", "mbr-items", locked("My Training", "A personal 8-week plan, this month's program and challenge, progress tracking, dinners and recipes. Opens with either plan.", "See what's inside", "workout-club.html#training"), locked("MCKS Workout Club", "The 3D simulator, 375 demonstrations and 49 guided workouts. Opens with All Access.", "Look around", "workout-club.html"))].filter(Boolean));
+      box.replaceChildren(...[el("p", "mbr-who", user.email || "", " · ", out), m ? el("p", "mbr-note", W.inactive + (m.note ? " " + m.note : "")) : null, freeBox(), el("h3", "", "Open the paid plans"), form, el("div", "mbr-items", locked("Step-by-step plans", "38 day-by-day plans that carry on from the blog. Member opens 27, All Access opens all of them.", "Look inside", "plans.html"), locked("My Training", "A personal 8-week plan, this month's program and challenge, progress tracking, dinners and recipes. Opens with either plan.", "See what's inside", "workout-club.html#training"), locked("MCKS Workout Club", "The 3D simulator, 375 demonstrations and 49 guided workouts. Opens with All Access.", "Look around", "workout-club.html"))].filter(Boolean));
       return;
     }
     const levelsOpen = ["all", ...(m.access || [m.tier])];
@@ -113,10 +115,11 @@ export async function mountMembers(root, { firebaseConfig, workerUrl, levels = [
         catch (e) { show(e.message, "bad"); chk.disabled = false; } };
       club = el("article", "mbr-item mbr-club locked", padlock(), el("h3", "", "MCKS Workout Club"), el("p", "", "Your plan has My Training. All Access adds the 3D simulator, 375 demonstrations and 49 guided workouts. On Gumroad, open your MCKS membership and change the plan, then press Check my plan."), el("div", "btns", up, chk));
     }
+    const free = freeBox();
     const mine = el("button", "mbr-btn", "Open My Training"); mine.type = "button";
     mine.addEventListener("click", async () => { mine.disabled = true; try { const t = await user.getIdToken(true); window.location.href = workerUrl.replace(/\/$/, "") + "/club/enter#to=my&t=" + encodeURIComponent(t); } catch (e) { mine.disabled = false; show("Couldn't open My Training. Please try again.", "bad"); } });
-    const training = el("article", "mbr-item", el("h3", "", "My Training"), el("p", "", "Your personal 8-week plan, this month's program and challenge, progress and photos, strength log, habits, reminders, dinners, recipes and stretches."), mine);
-    box.replaceChildren(...[el("p", "mbr-who", W.welcome, " ", user.email || "", " · ", out), m.note ? el("p", "mbr-note", m.note) : null, training, club, list].filter(Boolean));
+    const training = el("article", "mbr-item", el("h3", "", "My Training"), el("p", "", "Your step-by-step plans, personal 8-week plan, this month's program and challenge, progress and photos, strength log, habits, reminders, dinners, recipes and stretches."), mine);
+    box.replaceChildren(...[el("p", "mbr-who", W.welcome, " ", user.email || "", " · ", out), m.note ? el("p", "mbr-note", m.note) : null, training, club, free, list].filter(Boolean));
   };
   A.onAuthStateChanged(auth, (u) => (u ? signedIn(u) : signedOut()));
 }
