@@ -722,7 +722,7 @@ open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset 
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {B}sitemap.xml\n")
 os.makedirs("../mcks-club-app/public/posts", exist_ok=True); json.dump(BODY, open("../mcks-club-app/public/posts/posts.json", "w"), ensure_ascii=False, separators=(",", ":")); assert len(BODY) == NPOST
 print("built", len(PAGES), "pages,", NPOST, "posts")
-open("feed.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>MCKS Fitness Club blog</title><link>' + B + 'blog</link><description>Free fitness facts, myths and guides</description>' + "".join(f"<item><title>{html.escape(d[1])}</title><link>{B}{d[0]}</link><guid>{B}{d[0]}</guid><description>{html.escape(d[4])}</description><pubDate>Tue, 22 Dec 2026 22:00:00 -0500</pubDate></item>" for d in POSTS[:NOPEN]) + "</channel></rss>\n")
+import feeds; feeds.make(B, POSTS[:NOPEN], BODY, FRESH)  # full-text feed, open posts only
 
 # the owner's website editor (its own page, not in the menu or the site map)
 _n = {"index.html": "Home", "programs.html": "Programs", "membership.html": "Membership", "workout-club.html": "Workout Club", "workout.html": "Free workout", "exercises.html": "Exercises", "tools.html": "Tools", "blog.html": "Blog", "plans.html": "Step-by-step plans", "legal.html": "Privacy and health"}
