@@ -30,3 +30,4 @@ html.out main[data-gate=tool]>section.band{max-height:420px;overflow:hidden;filt
 @media print{.gate,.inside{display:none!important}}
 
 html.out main[data-gate=open] .after{display:flex}.open-l{columns:2;column-gap:36px;padding-left:20px}.open-l li{break-inside:avoid;margin:.35em 0}@media(max-width:640px){.open-l{columns:1}}
+.demos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:18px 0}.demo{margin:0;background:#fff;border:2px solid var(--ink);border-radius:16px;overflow:hidden;max-width:420px}.demo video{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:contain;background:#fff}.demo figcaption{padding:10px 14px;font-weight:700;border-top:2px solid var(--ink)}.try{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}.try p{margin:0}

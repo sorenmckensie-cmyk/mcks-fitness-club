@@ -35,6 +35,16 @@ function track() {
     let l = []; try { l = JSON.parse(store.get("mcks-read") || "[]"); } catch (e) {} if (!l.includes(slug)) { l.push(slug); store.set("mcks-read", JSON.stringify(l.slice(-300))); }
     const h = document.querySelector(".promo .p-n"); if (h && l.length >= 3 && !store.get("mcks-tier")) h.textContent = `That's ${l.length} posts read. Ready to put one to work?`;
 }
+// the moving demonstrations play while they're on screen, unless the visitor prefers less motion
+if (openP) {
+  const V = [...document.querySelectorAll(".demo video")];
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) V.forEach((v) => (v.controls = true));
+  else {
+    const O = new IntersectionObserver((l) => l.forEach(({ target: v, isIntersecting: on }) => (on && !v.dataset.off ? v.play().catch(() => {}) : v.pause())), { threshold: 0.4 });
+    const flip = (v) => { if (v.paused) { delete v.dataset.off; v.play().catch(() => {}); } else { v.dataset.off = 1; v.pause(); } };
+    V.forEach((v) => { v.tabIndex = 0; v.title = "Press to pause or play"; v.onclick = () => flip(v); v.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(v); } }; O.observe(v); });
+  }
+}
 if (openP) { track(); addEventListener("load", () => window.MCKS_HIT && MCKS_HIT("read")); }
 async function post(user) {
   if (body.dataset.done) return; body.innerHTML = '<p class="note">Opening the post…</p>';
