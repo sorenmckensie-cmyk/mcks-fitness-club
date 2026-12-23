@@ -24,7 +24,7 @@ _ic=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 _T=[("index.html","Home",'<path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/>'),("workout.html","Workout",'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5"/>'),("exercises.html","Moves",'<circle cx="14.5" cy="4.5" r="2"/><path d="M5 10l4-2.5 4 1.5-2.5 5 4 2.5-1 5M10.5 14 7 16.5 4.5 21M13 9l2.5 3H19"/>'),("programs.html","Plans",'<path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3"/>'),("membership.html","Join",'<path d="M12 4l2.3 5 5.4.6-4 3.700 1.100 5.400L12 16l-4.800 2.700 1.100-5.400-4-3.700 5.400-.6z"/>')]
 TABS=lambda fn:'<nav class="tabs-b" aria-label="Quick links">'+"".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{_ic(p)}{t}</a>' for h,t,p in _T)+'</nav>'
 LK=lambda c="":f'<span class="lk {c}" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="sh" d="M11 21v-8a9 9 0 0 1 18 0v8" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="5" y="20" width="30" height="22" rx="6"/><circle class="kh" cx="20" cy="29" r="3.4"/><path class="kh" d="M18.4 30h3.2l1 7h-5.2z"/></svg></span>'
-CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=27"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
+CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=29"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
 DISCLAIMER = ("MCKS Fitness Club gives general fitness education for healthy adults. It is not medical, physiotherapy or "
               "nutrition advice. Check with your doctor before you start, especially if you have a health condition or "
               "injury, take medication, or are pregnant. Stop and get medical help if you feel chest pain, dizziness or "
@@ -36,7 +36,7 @@ CLEAN = 'github.io' not in B  # Cloudflare drops .html from page addresses
 MOVED = '<script>if(/' + (r'github\.io$' if 'pages.dev' in B else r'(github\.io|pages\.dev)$') + '/.test(location.hostname))location.replace(' + json.dumps(B) + '+location.pathname.replace(/^\\/mcks-fitness-club\\/?/,"").replace(/(index)?\\.html$/,"")+location.search+location.hash)</script>' if CLEAN else ''
 GATED = {f: ' data-gate="tool"' for f in ("workout.html", "exercises.html", "tools.html")}  # posts are added below
 GATEHEAD = '<script>try{document.documentElement.classList.add(localStorage.getItem("mcks-free")||localStorage.getItem("mcks-tier")?"in":"out")}catch(e){document.documentElement.classList.add("out")}</script>'
-GATECFG = f'<script type="application/json" id="gate-cfg">{json.dumps({"fb": SETTINGS["firebaseConfig"], "api": SETTINGS["workerUrl"].rstrip("/")})}</script><script type="module" src="js/gate.js?v=27"></script>'
+GATECFG = f'<script type="application/json" id="gate-cfg">{json.dumps({"fb": SETTINGS["firebaseConfig"], "api": SETTINGS["workerUrl"].rstrip("/")})}</script><script type="module" src="js/gate.js?v=29"></script>'
 def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
     canon = B + ("" if fn == "index.html" else fn[:-5] if CLEAN else fn)
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fn else ""}>{t}{LK("inl nl") if h == "workout-club.html" else ""}</a>' for h, t in NAV)
@@ -65,8 +65,8 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/MCKSDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="google-site-verification" content="9ssV3IljYmYH65itc-xKQM9SEvxyqoctSYk-54DKWnY">
-<link rel="stylesheet" href="css/site.css?v=27">
-<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/post.css?v=27"><link rel="alternate" type="application/rss+xml" title="MCKS Fitness Club blog" href="feed.xml"><link rel="stylesheet" href="css/max.css?v=27">
+<link rel="stylesheet" href="css/site.css?v=29">
+<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/post.css?v=29"><link rel="alternate" type="application/rss+xml" title="MCKS Fitness Club blog" href="feed.xml"><link rel="stylesheet" href="css/max.css?v=29">
 {GATEHEAD if fn in GATED else ""}{extra_head}
 </head>
 <body>
@@ -89,13 +89,15 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
   <p class="legal">{DISCLAIMER} Payments, receipts and cancellations are handled by Gumroad. Photos on this site are illustrative. Muscle and bone models: BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>, adapted for our figure. &copy; 2026 MCKS Fitness Club.</p>
 </div></footer>
 {TABS(fn)}
-<script src="js/site.js?v=27" defer></script><script src="js/guide.js?v=27" data-img="img/" defer></script><script src="js/facts.js?v=27" defer></script><script src="js/maxbrain.js?v=27" defer></script><script type="module" src="js/max.js?v=27"></script>{CLUBJS(fn)}
+<script src="js/site.js?v=29" defer></script><script src="js/guide.js?v=29" data-img="img/" defer></script><script src="js/facts.js?v=29" defer></script><script src="js/maxbrain.js?v=29" defer></script><script type="module" src="js/max.js?v=29"></script>{CLUBJS(fn)}
 <script src="https://gumroad.com/js/gumroad.js" async></script>
 {GATECFG if fn in GATED else ""}{scripts}
 </body>
 </html>
 """
 
+AAU = S + "/l/qexvpe?variant=MCKS%20All%20Access%20(Best%20value)"  # opens Gumroad with All Access chosen
+def allin(label="Get All Access, $25 a month", cls="btn btn-lime"): return f'<a class="{cls} gumroad-button" href="{AAU}">{label}</a>'
 def buy(slug, label, cls="btn btn-lime"):
     return f'<a class="{cls} gumroad-button" href="{L(slug)}">{label}</a>'
 
@@ -175,7 +177,7 @@ home = f"""
       <li>Early access to new videos and a vote on new topics</li>
       <li>All Access adds the MCKS Workout Club: 370+ animated demonstrations, 49 guided workouts with timers, and see-through muscles</li>
     </ul>
-    <p>From <strong>$15.99 a month</strong>. Cancel any time on Gumroad.</p>
+    <p><strong>All Access, $25 a month</strong>, opens everything. Member is $15.99. Cancel any time on Gumroad.</p>
     <div class="btns">{buy('qexvpe','Join the membership')}<a class="btn btn-line" href="membership.html">Compare plans</a></div>
   </div>
   <img class="coach-side" src="img/max-thumbs.webp" alt="Coach Max giving two thumbs up" width="420" height="420" loading="lazy">
@@ -234,9 +236,19 @@ ld_org = json.dumps({"@context": "https://schema.org", "@type": "Organization", 
                      "logo": B + "img/apple-touch-icon.png", "sameAs": [SETTINGS["youtube"], S]})
 
 # ---------------------------------------------------------------- programs
+INSIDE = {  # what each product page on Gumroad says is inside, plus moves from the program shown moving
+ "starter-plan": (["Three full-body sessions: Strength Base, Cardio Burn, and Core and Control", "15 exercises, each with an easier and a harder option", "Four weeks that climb from 30 to 45 seconds of work", "A 30-day checklist, and a fitness test on day 1 and day 30"], [("pushup", "Push-up"), ("airsquat", "Squat")]),
+ "core-strength": (["Three core sessions: Stability, Strength and Rotation", "15 core exercises with steps and easier or harder options", "How to brace, and the five core mistakes to avoid", "A 28-day checklist, and a core test on day 1 and day 28"], [("deadbug", "Dead bug"), ("birddog", "Bird dog")]),
+ "fat-burn": (["Two circuits and a strength builder, in three phases over six weeks", "18 exercises with easier and harder options", "A low-impact swap for every jump", "A 42-day checklist, and a tracker for waist, weight and fitness"], [("climber", "Mountain climber"), ("bwlunge", "Lunge")]),
+ "healthy-eating": (["Five habits that matter most, and a weekly habit tracker", "Balanced plates by hand size, with no weighing", "A full grocery list, budget tips and a 60-minute meal-prep plan", "A sample week of meals and five simple recipes"], []),
+ "bundle": (["All four programs: Starter, Core Strength, Home Fat Burn and Healthy Eating", "An easier and a harder option for every move", "Checklists, trackers and before-and-after tests", "$39 together, or $54 one by one"], [("pushup", "Push-up"), ("deadbug", "Dead bug")])}
+def inside(slug):
+    if slug not in INSIDE: return ""
+    a, v = INSIDE[slug]; vid = "".join(f'<figure><video src="media/{m}.mp4" poster="media/{m}.jpg" width="640" height="640" muted loop playsinline preload="none" aria-label="{n}"></video><figcaption>{n}</figcaption></figure>' for m, n in v)
+    return f'<details class="ins"><summary>Look inside</summary><ul>{"".join(f"<li>{x}</li>" for x in a)}</ul>{f"<div class=ins-v>{vid}</div>" if vid else ""}</details>'
 def item(img, alt, title, text, price, slug, label, tag="", note=""):
     t = f'<span class="tag">{tag}</span>' if tag else ""
-    return f'<article class="item">{LK()}<img src="img/{img}" alt="{alt}" loading="lazy" width="800" height="600"><div class="body">{t}<h3>{title}</h3><p>{text}</p><p class="price">{price}{note}</p>{buy(slug,label)}</div></article>'
+    return f'<article class="item">{LK()}<img src="img/{img}" alt="{alt}" loading="lazy" width="800" height="600"><div class="body">{t}<h3>{title}</h3><p>{text}</p>{inside(slug)}<p class="price">{price}{note}</p>{buy(slug,label)}</div></article>'
 
 programs = f"""
 <section class="hero"><div class="wrap">
@@ -253,7 +265,7 @@ programs = f"""
     {item('p-fatburn.webp','Animated figures doing a mountain climber and a lunge','6-Week Home Fat Burn Program','Cardio and strength circuits for your living room that build week by week.','$19','fat-burn','Buy the fat burn program')}
     {item('p-eating.webp','A simple drawn plate split into vegetables, grains and protein','Healthy Eating Made Simple','Five simple eating habits, easy meals and a grocery list so your food supports your training.','$12','healthy-eating','Buy the eating guide')}
   </div>
-  <div class="callout"><strong>Want a new plan every month instead?</strong> The <a href="membership.html">membership</a> adds a fresh 4-week program and challenge each month, from $15.99.</div>
+  <div class="callout"><strong>Want a new plan every month instead?</strong> The <a href="membership.html">membership</a> adds a fresh 4-week program and challenge each month, and All Access, $25 a month, opens everything we make.</div>
   <p class="note">You pay securely on Gumroad and get your download straight away by email and in your Gumroad library. For questions about an order, contact us through the Gumroad product page.</p>
 </div></section>
 """
@@ -264,7 +276,7 @@ membership = f"""
   <div>
     <h1>Train with us every month.</h1>
     <p class="lead">A new 4-week plan and challenge every month, the full guide library, and with All Access the animated MCKS Workout Club. You pay monthly on Gumroad and can cancel any time.</p>
-    <div class="btns">{buy('qexvpe','Join from $15.99 a month')}<a class="btn btn-line" href="members.html">I'm already a member</a></div>
+    <div class="btns">{allin()}<a class="btn btn-line" href="members.html">I'm already a member</a></div>
   </div>
   <img class="coach-side" src="img/max-flex.webp" alt="Coach Max flexing both arms" width="420" height="520">
 </div></section>
@@ -272,15 +284,15 @@ membership = f"""
 <section class="band band-dark on-dark"><div class="wrap">
   <h2>Choose your plan</h2>
   <div class="plans three">
+    <div class="plan best"><span class="tag">Best value</span><h3>MCKS All Access</h3><p class="cost">$25 <span>a month</span></p>
+      <ul class="ticks"><li>Everything in MCKS Member, and everything else we make</li><li>All {NA} step-by-step plans, 34 workout plans and 353 printable exercise guides</li><li>The MCKS Workout Club: an animated figure with see-through muscles for every move</li><li>370+ animated demonstrations with form tips</li><li>49 guided workouts with built-in timers and rest</li><li>A workout builder and progress tracking</li></ul>
+      {allin('Get All Access, $25 a month')}</div>
+    <div class="plan"><h3>MCKS Member</h3><p class="cost">$15.99 <span>a month</span></p>
+      <ul class="ticks"><li>{NM} step-by-step plans that carry on from the blog</li><li>24 printable workout plans</li><li>Everything in the free membership</li><li>A personal 8-week plan that gets easier or harder with you</li><li>Progress tracking: weekly minutes, measurements, photos and milestones</li><li>Strength log, daily habits and a weekly planner with calendar reminders</li><li>Dinner planner, recipes and a shopping list</li><li>Guided stretch routines</li><li>A new 4-week program every month</li><li>A new 30-day challenge with its own tracker</li><li>Early access to new videos</li><li>Longer follow-along workouts</li><li>A vote on upcoming topics</li></ul>
+      {buy('qexvpe','Choose Member','btn btn-line')}</div>
     <div class="plan"><h3>Free membership</h3><p class="cost">$0 <span>no card</span></p>
       <ul class="ticks"><li>The whole blog: {NPOST} posts on training, muscles, posture, food and sleep</li><li>Workout builder with a guided timer</li><li>29 animated exercises</li><li>Interval timer, one-rep max, heart-rate and protein tools</li></ul>
       <a class="btn btn-line" href="blog.html">Join free</a></div>
-    <div class="plan"><h3>MCKS Member</h3><p class="cost">$15.99 <span>a month</span></p>
-      <ul class="ticks"><li>{NM} step-by-step plans that carry on from the blog</li><li>24 printable workout plans</li><li>Everything in the free membership</li><li>A personal 8-week plan that gets easier or harder with you</li><li>Progress tracking: weekly minutes, measurements, photos and milestones</li><li>Strength log, daily habits and a weekly planner with calendar reminders</li><li>Dinner planner, recipes and a shopping list</li><li>Guided stretch routines</li><li>A new 4-week program every month</li><li>A new 30-day challenge with its own tracker</li><li>Early access to new videos</li><li>Longer follow-along workouts</li><li>A vote on upcoming topics</li></ul>
-      {buy('qexvpe','Join as a Member')}</div>
-    <div class="plan best"><span class="tag">Best value</span><h3>MCKS All Access</h3><p class="cost">$25 <span>a month</span></p>
-      <ul class="ticks"><li>Everything in MCKS Member, and everything else we make</li><li>All {NA} step-by-step plans, 34 workout plans and 353 printable exercise guides</li><li>The MCKS Workout Club: an animated figure with see-through muscles for every move</li><li>370+ animated demonstrations with form tips</li><li>49 guided workouts with built-in timers and rest</li><li>A workout builder and progress tracking</li></ul>
-      {buy('qexvpe','Join with All Access')}</div>
   </div>
   <details class="fold"><summary>Compare them line by line</summary><table class="compare">
     <thead><tr><th scope="col">Included</th><th scope="col">Free</th><th scope="col">Member</th><th scope="col">All Access</th></tr></thead>
@@ -298,6 +310,13 @@ membership = f"""
   </table></details>
   <p class="note" style="margin-top:16px">On Gumroad, pick the plan you want at checkout. Prices are in US dollars. Each membership is for one person, on one device at a time.</p>
 </div></section>
+
+<section class="band" id="look-in"><div class="wrap"><h2>Look inside All Access</h2><p>Try before you join. Each of these opens a real preview.</p><div class="lk4">
+  <a href="workout-club.html"><img src="img/club-sim.webp" alt="The Workout Club with the animated figure in the middle of a move" loading="lazy" width="1100" height="633"><b>The Workout Club</b><span>Turn the figure, see the muscles work, and follow 49 guided workouts.</span></a>
+  <a href="plans.html"><img src="img/club-library.webp" alt="The library of plans and moves" loading="lazy" width="1100" height="633"><b>{NA} step-by-step plans</b><span>See how each one begins, from better sleep to your first 5K.</span></a>
+  <a href="plans.html#guides"><img src="img/club-workouts.webp" alt="A list of guided workouts" loading="lazy" width="1100" height="633"><b>{DF["nx"]} exercise guides</b><span>Read a whole one free, then find the moves you do.</span></a>
+  <a href="#my-training"><img src="img/my-plan.webp" alt="The My plan page with week 1, session 1" loading="lazy" width="1100" height="633"><b>A plan built around you</b><span>Eight weeks that get easier or harder with you.</span></a></div>
+  <div class="btns">{allin()}</div></div></section>
 
 <section class="band band-white" id="my-training"><div class="wrap">
   <h2>What opens in both plans</h2>
@@ -345,7 +364,7 @@ cfg = SETTINGS["firebaseConfig"]
 if cfg and SETTINGS["workerUrl"]:
     members_mount = f"""<div id="members"><p>Loading the members area…</p></div>
 <script type="module">
-import {{ mountMembers }} from "./js/members.js?v=27";
+import {{ mountMembers }} from "./js/members.js?v=29";
 mountMembers(document.getElementById("members"), {{
   firebaseConfig: {json.dumps(cfg)},
   workerUrl: {json.dumps(SETTINGS['workerUrl'])},
@@ -500,13 +519,13 @@ blog = f"""
 <section class="band band-white"><div class="wrap"><h2>Read these without signing in</h2><ul class="open-l">{"".join(f'<li><a href="{d[0]}.html">{html.escape(d[1])}</a></li>' for d in POSTS if d[0] in OPEN)}</ul></div></section>
 <section class="band band-dark on-dark"><div class="wrap split">
   <div><h2>Ready to put it to work?</h2><p>Every post leads to a step-by-step plan. Members open them, plus a new 4-week program each month and a personal plan that adjusts to them. All Access adds {PAIDN["9"]} exercise guides and the animated Workout Club.</p>
-  <div class="btns">{buy('qexvpe','Join from $15.99 a month')}<a class="btn btn-line" href="plans.html">See the step-by-step plans</a></div></div>
+  <div class="btns">{allin()}<a class="btn btn-line" href="plans.html">See the step-by-step plans</a></div></div>
   <img class="coach-side" src="img/max-thumbs.webp" alt="Coach Max giving two thumbs up" width="420" height="420" loading="lazy">
 </div></section>
 """
 def promo(slug):
-    x = PLANS[DF["link"][slug]]; al = x[2] == "a"; nm = "All Access, $25 a month" if al else "Member, $15.99 a month"
-    return f"""<div class="promo"><div><p class="p-n">Your next step</p><h2>{html.escape(x[1])}</h2><p>{html.escape(x[5])}</p><div class="btns"><a class="btn btn-lime gumroad-button" data-need="{"allaccess" if al else "member"}" data-go="{PLANU}{x[0]}" href="{L("qexvpe")}">Open it with {nm}</a><a class="btn btn-line" href="plans.html#{x[0]}">Look inside</a></div></div><img src="img/lib/{x[4]}.webp" alt="" width="150" height="150" loading="lazy"></div>"""
+    x = PLANS[DF["link"][slug]]; al = x[2] == "a"
+    return f"""<div class="promo"><div><p class="p-n">Your next step</p><h2>{html.escape(x[1])}</h2><p>{html.escape(x[5])}</p><p>All Access opens this and all {len(PLANS)} step-by-step plans, {PAIDN["9"]} exercise guides and the animated Workout Club.</p><div class="btns"><a class="btn btn-lime gumroad-button" data-need="{"allaccess" if al else "member"}" data-go="{PLANU}{x[0]}" href="{AAU}">Get All Access, $25 a month</a><a class="btn btn-line" href="plans.html#{x[0]}">Look inside</a></div>{"" if al else '<p class="p-m">This one also opens with Member, $15.99 a month. <a href="membership.html">Compare plans</a></p>'}</div><img src="img/lib/{x[4]}.webp" alt="" width="150" height="150" loading="lazy"></div>"""
 def post(d):
     slug, t, _, k, s, art, v = d; pool = [x for x in POSTS if x[3] == k]; i = pool.index(d); near = [pool[(i + n) % len(pool)] for n in (1, 2, 3) if len(pool) > n] or POSTS[:3]
     card = lambda x: f'<a class="bc" href="{x[0]}.html"><i><img src="img/lib/{x[5]}.webp" alt="" loading="lazy" width="220" height="150"></i><span><b>{html.escape(x[1])}</b><small>{html.escape(x[4])}</small></span></a>'
@@ -546,12 +565,23 @@ def article(a):
 NM = sum(1 for x in DF["plans"] if x[2] == "m"); NA = len(DF["plans"])
 KIND = {"start": ("Start and habits", "first-30-days steps-ladder progress-kit family-active stress-10-days recovery-week sleep-14-days"), "strong": ("Get stronger", "strength-foundations push-up-6-weeks pull-up-10-weeks bands-6-weeks lift-form build-your-week arms-6-weeks chest-shoulders back-lats legs-6-weeks glutes-6-weeks core-30-days lose-fat-keep-muscle"), "move": ("Posture and mobility", "desk-reset strong-back neck-shoulders hip-mobility mobility-14-days feet-calves strong-knees balance-28-days"), "fit": ("Fat loss and fitness", "fat-loss-12-weeks lose-fat-keep-muscle cardio-4-weeks run-5k steps-ladder"), "food": ("Food", "protein-week meal-prep-4-weeks plants-14-days budget-week sugar-salt-swaps training-food fat-loss-12-weeks"), "older": ("After 60", "after-60 balance-28-days steps-ladder feet-calves")}
 KOF = {x: " ".join(k for k, (_, l) in KIND.items() if x[5:] in l.split()) for x in PLANS}; assert all(KOF.values()), KOF
+def locked(n, what="more lines to follow and tick off"):
+    return f'<div class="lkb" aria-hidden="true">{"".join(f"<i style=--w:{w}%></i>" for w in (88, 64, 77))}</div><p class="lk-n">{LK("inl")} <strong>{n} {what}</strong> open with your plan.</p>' if n else ""
+def work_card(w):
+    al = w[2] == "a"
+    return f"""<details class="pl" id="w-{w[0]}"><summary><img src="img/lib/{w[4]}.webp" alt="" width="92" height="92" loading="lazy"><span><b>{html.escape(w[1])}</b><small>{html.escape(w[3])}</small><em>{"All Access" if al else "Member and All Access"}</em></span>{LK()}</summary><div class="pl-b"><div class="tw" data-locked="">{w[5].replace("%IMG%", "img/lib/")}</div>{locked(w[6], "more parts" if w[6] > 1 else "more part")}<div class="btns"><a class="btn btn-lime gumroad-button" data-need="{"allaccess" if al else "member"}" data-go="{PLANU}{w[0]}" href="{AAU}">Unlock it with All Access, $25 a month</a></div></div></details>"""
 def plan_card(x):
     al = x[2] == "a"; n = sum(1 for v in DF["link"].values() if v == x[0])
-    return f"""<details class="pl" id="{x[0]}" data-k="{KOF[x[0]]}"><summary><img src="img/lib/{x[4]}.webp" alt="" width="92" height="92" loading="lazy"><span><b>{html.escape(x[1])}</b><small>{html.escape(x[3])}</small><em>{"All Access" if al else "Member and All Access"}</em></span>{LK()}</summary><div class="pl-b"><p>{html.escape(x[5])}</p><div class="fade tw" data-locked="">{x[6].replace("%IMG%", "img/lib/")}</div><p class="note">That's the start. The full plan has {x[7] - 1} lines to follow and tick off, prints on paper, and names its sources.</p><div class="btns"><a class="btn btn-lime gumroad-button" data-need="{"allaccess" if al else "member"}" data-go="{PLANU}{x[0]}" href="{L("qexvpe")}">Open it with {"All Access, $25" if al else "Member, $15.99"} a month</a><a class="btn btn-line" href="membership.html">Compare plans</a></div></div></details>"""
+    return f"""<details class="pl" id="{x[0]}" data-k="{KOF[x[0]]}"><summary><img src="img/lib/{x[4]}.webp" alt="" width="92" height="92" loading="lazy"><span><b>{html.escape(x[1])}</b><small>{html.escape(x[3])}</small><em>{"All Access" if al else "Member and All Access"}</em></span>{LK()}</summary><div class="pl-b"><p>{html.escape(x[5])}</p><p class="pk">Here's how it starts:</p><div class="tw" data-locked="">{x[6].replace("%IMG%", "img/lib/")}</div>{locked(x[8])}<p class="note">It remembers what you've ticked, prints on paper and names its sources.</p><div class="btns"><a class="btn btn-lime gumroad-button" data-need="{"allaccess" if al else "member"}" data-go="{PLANU}{x[0]}" href="{AAU}">Get All Access, $25 a month</a><a class="btn btn-line" href="membership.html">Compare plans</a></div>{"" if al else '<p class="note">This one also opens with Member, $15.99 a month.</p>'}</div></details>"""
 plans_page = f"""
-<section class="hero"><div class="wrap"><div><h1>Read it, then do it.</h1><p class="lead">{NA} step-by-step plans that pick up where the blog stops. Each one says what to do, day by day or week by week, and remembers what you've ticked off. Member opens {NM}. All Access opens every one.</p><div class="btns">{buy('qexvpe','Join from $15.99 a month')}<a class="btn btn-line" href="blog.html">Read the blog free</a></div></div><img class="coach-side" src="img/max-point.webp" alt="Coach Max pointing" width="400" height="400"></div></section>
-<section class="band" style="padding-top:0"><div class="wrap"><div class="pl-f" role="group" aria-label="Filter the plans" data-locked=""><button type="button" class="chip-l" data-k="" aria-pressed="true">All {NA}</button>{"".join(f'<button type="button" class="chip-l" data-k="{k}" aria-pressed="false">{n}</button>' for k, (n, _) in KIND.items())}</div><div class="pl-g" data-locked="">{"".join(plan_card(x) for x in DF["plans"])}</div><p class="note" style="margin-top:20px">{DISCLAIMER}</p></div></section>
+<section class="hero"><div class="wrap"><div><h1>Read it, then do it.</h1><p class="lead">{NA} step-by-step plans that pick up where the blog stops. Each one says what to do, day by day or week by week, and remembers what you've ticked off. Member opens {NM}. All Access opens every one.</p><div class="btns">{allin()}<a class="btn btn-line" href="blog.html">Read the blog free</a></div></div><img class="coach-side" src="img/max-point.webp" alt="Coach Max pointing" width="400" height="400"></div></section>
+<section class="band" style="padding-top:0"><div class="wrap"><div class="pl-f" role="group" aria-label="Filter the plans" data-locked=""><button type="button" class="chip-l" data-k="" aria-pressed="true">All {NA}</button>{"".join(f'<button type="button" class="chip-l" data-k="{k}" aria-pressed="false">{n}</button>' for k, (n, _) in KIND.items())}</div><div class="pl-g" data-locked="">{"".join(plan_card(x) for x in DF["plans"])}</div></div></section>
+<section class="band band-white" id="workouts"><div class="wrap"><h2>Workouts ready to print</h2><p>{len(DF["work"])} sessions and programs for the days you don't want to think. Tap one to see how it begins.</p><div class="pl-g" data-locked="">{"".join(work_card(w) for w in DF["work"])}</div></div></section>
+<section class="band" id="guides"><div class="wrap"><h2>{DF["nx"]} exercise guides, one page each</h2><p>Steps, sets, rest, the common mistake and how to get more from it. Here's a whole one, then look for the moves you do.</p>
+  <div class="gd-w" data-locked=""><article class="gd-s"><p class="tag">Free sample</p><img src="img/lib/{DF["sample"][1]}.webp" alt="" width="120" height="120" loading="lazy"><h3>{html.escape(DF["sample"][0])}</h3>{DF["sample"][2].split("<p>Stop if")[0]}</article>
+  <div class="gd-f"><label for="gd-q">Find your exercise</label><input id="gd-q" type="search" placeholder="Try row, glutes, band or beginner"><div class="gd-l" id="gd-l" aria-live="polite"></div><button type="button" class="btn btn-line" id="gd-m">Show more</button></div></div></div></section>
+<section class="band band-dark on-dark"><div class="wrap split"><div><h2>Open the whole lot for $25 a month</h2><ul class="ticks light"><li>All {NA} step-by-step plans, ticked off as you go</li><li>Every workout above, ready to print</li><li>All {DF["nx"]} exercise guides</li><li>The animated Workout Club, with 370+ demonstrations</li></ul><p>That's less than a dollar a day, and you can cancel any time.</p><div class="btns">{allin()}<a class="btn btn-line" href="workout-club.html">Look inside the Workout Club</a></div></div><img class="coach-side" src="img/max-point.webp" alt="Coach Max pointing" width="400" height="400" loading="lazy"></div>
+<div class="wrap"><p class="note" style="margin-top:20px">{DISCLAIMER}</p></div></section>
 """
 
 # ---------------------------------------------------------------- find your plan (programs page)
@@ -580,7 +610,7 @@ quiz_js = """<script>
     fat:['6-Week Home Fat Burn Program','$19','Cardio and strength circuits that build week by week.','fat-burn'],
     food:['Healthy Eating Made Simple','$12','Five simple habits, easy meals and a grocery list.','healthy-eating'],
     bundle:['Complete Home Training Bundle','$39','All four programs together, $54 if bought separately.','bundle'],
-    member:['MCKS Fitness Club Membership','From $15.99 a month','A new 4-week program and challenge every month.','qexvpe']};
+    member:['MCKS All Access','$25 a month','Every plan, every guide, the animated Workout Club and a new program each month.','qexvpe']};
   const f=document.getElementById('quiz'),o=document.getElementById('quiz-out');
   f.addEventListener('submit',()=>{
     const a=f.a.value,g=f.g.value,s=f.s.value; if(!a||!g||!s){o.textContent='Please answer all three questions.';return;}
@@ -630,24 +660,24 @@ PAGES = [
     ("programs.html", "Home Workout Programs and Plans | MCKS Fitness Club",
      "Printable no-equipment home workout programs: free 3-day Kickstart, 30-day starter plan, core, fat burn, healthy eating and the $39 bundle.",
      programs + quiz, dict(scripts=quiz_js)),
-    ("membership.html", "Home Workout Membership from $15.99 | MCKS Fitness Club",
-     "A new 4-week home workout plan every month, the guide library and the animated MCKS Workout Club. From $15.99 a month, cancel any time.",
+    ("membership.html", "All Access Home Workout Membership, $25 a Month | MCKS Fitness Club",
+     "A new 4-week home workout plan every month, every guide and the animated MCKS Workout Club with All Access, $25 a month. Cancel any time.",
      membership, dict(extra_head=f'<script type="application/ld+json">{ld_offer}</script>')),
     ("workout-club.html", "Workout Club: Animated Exercise Simulator | MCKS",
      "See every exercise on an animated figure with see-through muscles: 370+ demonstrations, 49 workouts, weekly plans and a guided trainer. Included with All Access.",
      club_page, {}),
     ("workout.html", "Free Home Workout Builder with Timer | MCKS Fitness Club",
      "Build a free 10, 20 or 30-minute home workout for your goal and level, then follow the guided interval timer with each move shown on screen.",
-     workout, dict(scripts='<script type="module" src="js/workout.js?v=27"></script>')),
+     workout, dict(scripts='<script type="module" src="js/workout.js?v=29"></script>')),
     ("exercises.html", "No-Equipment Exercise Library with Animations | MCKS Fitness Club",
      "29 bodyweight exercises with animated demonstrations, the muscles each one works and the most common mistake to avoid. Open with a free membership.",
-     exercises, dict(scripts='<script type="module" src="js/library.js?v=27"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
+     exercises, dict(scripts='<script type="module" src="js/library.js?v=29"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
     ("tools.html", "Free Interval Timer, One-Rep Max and Heart Rate Tools | MCKS",
      "Free training tools: an interval and Tabata timer, a one-rep max and plate calculator, heart-rate zones by age and a daily protein guide. Open with a free membership.",
-     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=27"></script>')),
+     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=29"></script>')),
     ("blog.html", "Free Fitness Blog: Facts, Myths and Muscles | MCKS Fitness Club",
-     "Posts on muscles, posture, food, sleep and training, with fitness myths checked against research. Read them with a free membership.", blog, dict(scripts='<script type="module" src="js/blog.js?v=27"></script>')),
-    ("plans.html", "Step-by-Step Workout, Posture and Food Plans | MCKS Fitness Club", f"{NA} day-by-day plans for strength, posture, sleep, fat loss, food and training after 60. Look inside each one before you join.", plans_page, dict(scripts='<script type="module" src="js/plans.js?v=27"></script>')),
+     "Posts on muscles, posture, food, sleep and training, with fitness myths checked against research. Read them with a free membership.", blog, dict(scripts='<script type="module" src="js/blog.js?v=29"></script>')),
+    ("plans.html", "Step-by-Step Workout, Posture and Food Plans | MCKS Fitness Club", f"{NA} day-by-day plans for strength, posture, sleep, fat loss, food and training after 60. Look inside each one before you join.", plans_page, dict(scripts='<script type="module" src="js/plans.js?v=29"></script>')),
     ("learn.html", "Blog | MCKS Fitness Club", "The guides have moved to the MCKS Fitness Club blog.", '<section class="band"><div class="wrap"><h1>The guides moved to the blog.</h1><div class="btns"><a class="btn btn-lime" href="blog.html">Open the blog</a></div></div></section>', dict(noindex=True, extra_head='<meta http-equiv="refresh" content="0;url=blog">')),
     ("members.html", "Members Area | MCKS Fitness Club", "Sign in to the MCKS Fitness Club members area to open this month's home workout plan, the Members' Library and the animated MCKS Workout Club.", members, dict(noindex=True)),
     ("legal.html", "Privacy and Health Information | MCKS Fitness Club",
@@ -655,7 +685,8 @@ PAGES = [
     ("blank.html", "MCKS Fitness Club", "MCKS Fitness Club", '<section class="xb-start"></section>', dict(noindex=True)),
     ("404.html", "Page Not Found | MCKS Fitness Club", "This page could not be found.", notfound, dict(noindex=True)),
 ]
-PJS = '<script type="module" src="js/plans.js?v=27"></script>'
+PJS = '<script type="module" src="js/plans.js?v=29"></script>'
+open("js/guides.js", "w").write("// Names of the exercise guides, for the preview on the plans page. The guides themselves are on the members' server.\nexport const G = " + json.dumps(DF["guides"], ensure_ascii=False, separators=(",", ":")) + ";\n")
 PAYW = {"isAccessibleForFree": False, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".gated"}}
 for a in ARTICLES:
     ld_a = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "image": B + "img/" + a["img"],
@@ -684,6 +715,6 @@ _n = {"index.html": "Home", "programs.html": "Programs", "membership.html": "Mem
 _pg = [[f[:-5], n] for f, n in _n.items()] + [[a["slug"], "Post: " + a["h1"]] for a in ARTICLES] + [[d[0], "Post: " + d[1]] for d in POSTS]
 _ln = [[f if f != "index.html" else "/", n] for f, n in _n.items()] + [["members.html", "Members area"]] + [[a["slug"] + ".html", a["h1"]] for a in ARTICLES] + [[d[0] + ".html", d[1]] for d in POSTS] + [[L(x), n + " (Gumroad)"] for x, n in [("kickstart", "Free 3-Day Kickstart"), ("qexvpe", "Membership"), ("starter-plan", "Starter Plan"), ("core-strength", "Core Strength"), ("fat-burn", "Fat Burn"), ("healthy-eating", "Healthy Eating"), ("bundle", "Bundle")]]
 _e = open("editor.src.html").read()
-for a, b in {"__V__": "27", "__FB__": json.dumps(SETTINGS["firebaseConfig"]), "__API__": SETTINGS["workerUrl"].rstrip("/"), "__PAGES__": json.dumps(_pg), "__LINKS__": json.dumps(_ln)}.items(): _e = _e.replace(a, b)
+for a, b in {"__V__": "29", "__FB__": json.dumps(SETTINGS["firebaseConfig"]), "__API__": SETTINGS["workerUrl"].rstrip("/"), "__PAGES__": json.dumps(_pg), "__LINKS__": json.dumps(_ln)}.items(): _e = _e.replace(a, b)
 open("editor.html", "w").write(_e)
 open("stats.html", "w").write(open("stats.src.html").read().replace("__FB__", json.dumps(SETTINGS["firebaseConfig"])).replace("__API__", SETTINGS["workerUrl"].rstrip("/")))
