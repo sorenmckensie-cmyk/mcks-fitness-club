@@ -54,12 +54,12 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
 <meta name="description" content="{html.escape(desc)}">
 <link rel="canonical" href="{canon}">
 {robots}{verify}{PINV if fn == "index.html" else ""}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{"article" if fn[:-5] in OPEN else "website"}">
 <meta property="og:site_name" content="MCKS Fitness Club">
 <meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{B}img/og.jpg">
+<meta property="og:image" content="{B}img/{"feed/" + fn[:-5] + ".jpg" if fn[:-5] in OPEN else "og.jpg"}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0a3b3e">
 <link rel="icon" href="favicon.png" type="image/png">
