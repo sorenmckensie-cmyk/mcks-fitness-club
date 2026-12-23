@@ -28,3 +28,5 @@ html.out main[data-gate=tool]>section.band{max-height:420px;overflow:hidden;filt
 @media(max-width:1000px){.plans.three{grid-template-columns:1fr}}
 @media(max-width:640px){.g-in{grid-template-columns:1fr;padding:18px}.g-in>img{display:none}.pl-g{grid-template-columns:minmax(0,1fr)}.pl summary{grid-template-columns:72px minmax(0,1fr) auto;gap:10px;padding:12px}.pl summary img{width:72px;height:72px}.pl summary b{font-size:1.18rem}}
 @media print{.gate,.inside{display:none!important}}
+
+html.out main[data-gate=open] .after{display:flex}.open-l{columns:2;column-gap:36px;padding-left:20px}.open-l li{break-inside:avoid;margin:.35em 0}@media(max-width:640px){.open-l{columns:1}}

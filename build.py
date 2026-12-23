@@ -24,7 +24,7 @@ _ic=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 _T=[("index.html","Home",'<path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/>'),("workout.html","Workout",'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5"/>'),("exercises.html","Moves",'<circle cx="14.5" cy="4.5" r="2"/><path d="M5 10l4-2.5 4 1.5-2.5 5 4 2.5-1 5M10.5 14 7 16.5 4.5 21M13 9l2.5 3H19"/>'),("programs.html","Plans",'<path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3"/>'),("membership.html","Join",'<path d="M12 4l2.3 5 5.4.6-4 3.700 1.100 5.400L12 16l-4.800 2.700 1.100-5.400-4-3.700 5.400-.6z"/>')]
 TABS=lambda fn:'<nav class="tabs-b" aria-label="Quick links">'+"".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{_ic(p)}{t}</a>' for h,t,p in _T)+'</nav>'
 LK=lambda c="":f'<span class="lk {c}" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="sh" d="M11 21v-8a9 9 0 0 1 18 0v8" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="5" y="20" width="30" height="22" rx="6"/><circle class="kh" cx="20" cy="29" r="3.4"/><path class="kh" d="M18.4 30h3.2l1 7h-5.2z"/></svg></span>'
-CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=24"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
+CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=25"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
 DISCLAIMER = ("MCKS Fitness Club gives general fitness education for healthy adults. It is not medical, physiotherapy or "
               "nutrition advice. Check with your doctor before you start, especially if you have a health condition or "
               "injury, take medication, or are pregnant. Stop and get medical help if you feel chest pain, dizziness or "
@@ -36,7 +36,7 @@ CLEAN = 'github.io' not in B  # Cloudflare drops .html from page addresses
 MOVED = '<script>if(/' + (r'github\.io$' if 'pages.dev' in B else r'(github\.io|pages\.dev)$') + '/.test(location.hostname))location.replace(' + json.dumps(B) + '+location.pathname.replace(/^\\/mcks-fitness-club\\/?/,"").replace(/(index)?\\.html$/,"")+location.search+location.hash)</script>' if CLEAN else ''
 GATED = {f: ' data-gate="tool"' for f in ("workout.html", "exercises.html", "tools.html")}  # posts are added below
 GATEHEAD = '<script>try{document.documentElement.classList.add(localStorage.getItem("mcks-free")||localStorage.getItem("mcks-tier")?"in":"out")}catch(e){document.documentElement.classList.add("out")}</script>'
-GATECFG = f'<script type="application/json" id="gate-cfg">{json.dumps({"fb": SETTINGS["firebaseConfig"], "api": SETTINGS["workerUrl"].rstrip("/")})}</script><script type="module" src="js/gate.js?v=24"></script>'
+GATECFG = f'<script type="application/json" id="gate-cfg">{json.dumps({"fb": SETTINGS["firebaseConfig"], "api": SETTINGS["workerUrl"].rstrip("/")})}</script><script type="module" src="js/gate.js?v=25"></script>'
 def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
     canon = B + ("" if fn == "index.html" else fn[:-5] if CLEAN else fn)
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fn else ""}>{t}{LK("inl nl") if h == "workout-club.html" else ""}</a>' for h, t in NAV)
@@ -65,8 +65,8 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/MCKSDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="google-site-verification" content="9ssV3IljYmYH65itc-xKQM9SEvxyqoctSYk-54DKWnY">
-<link rel="stylesheet" href="css/site.css?v=24">
-<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/post.css?v=24"><link rel="alternate" type="application/rss+xml" title="MCKS Fitness Club blog" href="feed.xml"><link rel="stylesheet" href="css/max.css?v=24">
+<link rel="stylesheet" href="css/site.css?v=25">
+<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/post.css?v=25"><link rel="alternate" type="application/rss+xml" title="MCKS Fitness Club blog" href="feed.xml"><link rel="stylesheet" href="css/max.css?v=25">
 {GATEHEAD if fn in GATED else ""}{extra_head}
 </head>
 <body>
@@ -89,7 +89,7 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
   <p class="legal">{DISCLAIMER} Payments, receipts and cancellations are handled by Gumroad. Photos on this site are illustrative. Muscle and bone models: BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>, adapted for our figure. &copy; 2026 MCKS Fitness Club.</p>
 </div></footer>
 {TABS(fn)}
-<script src="js/site.js?v=24" defer></script><script src="js/guide.js?v=24" data-img="img/" defer></script><script src="js/facts.js?v=24" defer></script><script src="js/maxbrain.js?v=24" defer></script><script type="module" src="js/max.js?v=24"></script>{CLUBJS(fn)}
+<script src="js/site.js?v=25" defer></script><script src="js/guide.js?v=25" data-img="img/" defer></script><script src="js/facts.js?v=25" defer></script><script src="js/maxbrain.js?v=25" defer></script><script type="module" src="js/max.js?v=25"></script>{CLUBJS(fn)}
 <script src="https://gumroad.com/js/gumroad.js" async></script>
 {GATECFG if fn in GATED else ""}{scripts}
 </body>
@@ -106,6 +106,8 @@ POSTS = [d for d in DF["idx"] if d[2] == "f"]; NPOST = len(POSTS) + len(ARTICLES
 BODY = json.load(open("../mcks-club-app/docs/post-bodies.json"))  # full posts: only ever sent to the members' server
 OLDER = json.load(open("../mcks-club-app/docs/older-long.json"))
 GATED.update({d[0] + ".html": ' data-gate="post"' for d in POSTS}); GATED.update({a["slug"] + ".html": ' data-gate="post"' for a in ARTICLES})
+# posts anyone can read without signing in, so search engines can read them in full (owner's choice, 23 December 2026)
+OPEN = "how-to-wall-sit what-is-zone-2 creatine-how-to-take walking-vs-running upper-lower-vs-full-body myth-ten-thousand-steps myth-fasted-cardio five-minute-workout how-to-learn-pull-ups-with-bands spot-reduction why-calf-cramps fall-asleep-faster protein-breakfast-ideas recipe-overnight-oats how-long-should-a-workout-be exercise-snacks how-to-increase-weight-safely desk-setup home-gym-under-small-budget protein-guide".split(); assert len(set(OPEN)) == 20 and set(OPEN) <= {d[0] for d in POSTS}; GATED.update({x + ".html": ' data-gate="open"' for x in OPEN})
 PLANU = SETTINGS["workerUrl"].rstrip("/") + "/club/my/docs/#"
 open("js/blogdata.js", "w").write("// Blog list. Made by build.py.\nexport const TOPS=" + json.dumps([[k, n] for k, n, _ in DF["tops"] if k not in "09"]) + ";\nexport const POSTS=" + json.dumps([[a["slug"], a["h1"], "2", a["desc"], "img/" + a["img"], 1] for a in ARTICLES] + [[d[0], d[1], d[3], d[4], "img/lib/" + d[5] + ".webp", 0] for d in POSTS], ensure_ascii=False, separators=(",", ":")) + ";\nexport const PLANS=" + json.dumps([[x[0], x[1], x[3], x[2]] for x in DF["plans"]], ensure_ascii=False, separators=(",", ":")) + ";\nexport const LINK=" + json.dumps(DF["link"], separators=(",", ":")) + ";\n")
 NM = sum(1 for x in DF["plans"] if x[2] == "m"); NA = len(DF["plans"])
@@ -341,7 +343,7 @@ cfg = SETTINGS["firebaseConfig"]
 if cfg and SETTINGS["workerUrl"]:
     members_mount = f"""<div id="members"><p>Loading the members area…</p></div>
 <script type="module">
-import {{ mountMembers }} from "./js/members.js?v=24";
+import {{ mountMembers }} from "./js/members.js?v=25";
 mountMembers(document.getElementById("members"), {{
   firebaseConfig: {json.dumps(cfg)},
   workerUrl: {json.dumps(SETTINGS['workerUrl'])},
@@ -486,13 +488,14 @@ tools_page = f"""
 blog = f"""
 <section class="hero"><div class="wrap">
   <div><h1>Straight facts about fitness.</h1>
-  <p class="lead">{NPOST} posts on muscles, posture, food, sleep and training, plus the myths worth dropping. Read them all with a free membership. Health claims name their source.</p></div>
+  <p class="lead">{NPOST} posts on muscles, posture, food, sleep and training, plus the myths worth dropping. Twenty are open to everyone, and a free membership opens the rest. Health claims name their source.</p></div>
   <img class="coach-side" src="img/max-think.webp" alt="Coach Max thinking" width="300" height="300">
 </div></section>
 <section class="band" style="padding-top:0"><div class="wrap">
   <div data-locked="" id="blog-app"><div class="bl-bar"><input id="bl-q" type="search" placeholder="Search: sleep, knees, protein" aria-label="Search the blog"><div class="bl-tops" id="bl-t" role="group" aria-label="Topics"></div></div><div class="bl-grid" id="bl-g" aria-live="polite"></div><button class="btn btn-line bl-more" type="button" id="bl-m">Show more posts</button></div>
   <noscript><ul>{"".join(f'<li><a href="{d[0]}.html">{html.escape(d[1])}</a></li>' for d in POSTS)}</ul></noscript>
 </div></section>
+<section class="band band-white"><div class="wrap"><h2>Read these without signing in</h2><ul class="open-l">{"".join(f'<li><a href="{d[0]}.html">{html.escape(d[1])}</a></li>' for d in POSTS if d[0] in OPEN)}</ul></div></section>
 <section class="band band-dark on-dark"><div class="wrap split">
   <div><h2>Ready to put it to work?</h2><p>Every post leads to a step-by-step plan. Members open them, plus a new 4-week program each month and a personal plan that adjusts to them. All Access adds {PAIDN["9"]} exercise guides and the animated Workout Club.</p>
   <div class="btns">{buy('qexvpe','Join from $15.99 a month')}<a class="btn btn-line" href="plans.html">See the step-by-step plans</a></div></div>
@@ -511,9 +514,9 @@ def post(d):
   <p class="kicker"><a href="blog.html">Blog</a>, {TOPN[k]}</p>
   <h1>{html.escape(t)}</h1>
   <div class="post-top"><img class="post-art" src="img/lib/{art}.webp" alt="" width="300" height="300"><div>{f'<p class="verdict">{html.escape(v)}</p>' if v else ""}<p class="post-a">{html.escape(s)}</p></div></div>
-  <p class="rt">{max(2, round(len(re.sub("<[^>]+>", " ", BODY[slug]).split()) / 200))}-minute read{" with sources" if "<a " in BODY[slug].split('class="src"')[-1].split("</ul>")[0] and 'class="src"' in BODY[slug] else ""}</p>{'<ul class="inside">' + "".join(f"<li>{html.escape(h)}</li>" for h in DF["inside"][slug]) + '</ul>' if DF["inside"].get(slug) else ""}
-  <div id="post-body" class="gated" data-slug="{slug}" aria-live="polite"></div>
-  <div class="btns np after" hidden><button class="btn btn-line" type="button" onclick="print()">Print or save as PDF</button></div>
+  <p class="rt">{max(2, round(len(re.sub("<[^>]+>", " ", BODY[slug]).split()) / 200))}-minute read{" with sources" if "<a " in BODY[slug].split('class="src"')[-1].split("</ul>")[0] and 'class="src"' in BODY[slug] else ""}</p>{'<ul class="inside">' + "".join(f"<li>{html.escape(h)}</li>" for h in DF["inside"][slug]) + '</ul>' if DF["inside"].get(slug) and slug not in OPEN else ""}
+  {f'<div id="post-body" data-slug="{slug}">' + BODY[slug].replace("%IMG%", "img/lib/") + "</div>" if slug in OPEN else f'<div id="post-body" class="gated" data-slug="{slug}" aria-live="polite"></div>'}
+  <div class="btns np after"{"" if slug in OPEN else " hidden"}><button class="btn btn-line" type="button" onclick="print()">Print or save as PDF</button></div>
   <p class="po">MCKS Fitness Club, {B.split("//")[1].rstrip("/")}</p>
   {promo(slug)}
   <div class="more-p"><h2>Read next</h2><div class="bl-grid">{"".join(card(x) for x in near)}</div></div>
@@ -633,16 +636,16 @@ PAGES = [
      club_page, {}),
     ("workout.html", "Free Home Workout Builder with Timer | MCKS Fitness Club",
      "Build a free 10, 20 or 30-minute home workout for your goal and level, then follow the guided interval timer with each move shown on screen.",
-     workout, dict(scripts='<script type="module" src="js/workout.js?v=24"></script>')),
+     workout, dict(scripts='<script type="module" src="js/workout.js?v=25"></script>')),
     ("exercises.html", "No-Equipment Exercise Library with Animations | MCKS Fitness Club",
      "29 bodyweight exercises with animated demonstrations, the muscles each one works and the most common mistake to avoid. Open with a free membership.",
-     exercises, dict(scripts='<script type="module" src="js/library.js?v=24"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
+     exercises, dict(scripts='<script type="module" src="js/library.js?v=25"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
     ("tools.html", "Free Interval Timer, One-Rep Max and Heart Rate Tools | MCKS",
      "Free training tools: an interval and Tabata timer, a one-rep max and plate calculator, heart-rate zones by age and a daily protein guide. Open with a free membership.",
-     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=24"></script>')),
+     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=25"></script>')),
     ("blog.html", "Free Fitness Blog: Facts, Myths and Muscles | MCKS Fitness Club",
-     "Posts on muscles, posture, food, sleep and training, with fitness myths checked against research. Read them with a free membership.", blog, dict(scripts='<script type="module" src="js/blog.js?v=24"></script>')),
-    ("plans.html", "Step-by-Step Workout, Posture and Food Plans | MCKS Fitness Club", f"{NA} day-by-day plans for strength, posture, sleep, fat loss, food and training after 60. Look inside each one before you join.", plans_page, dict(scripts='<script type="module" src="js/plans.js?v=24"></script>')),
+     "Posts on muscles, posture, food, sleep and training, with fitness myths checked against research. Read them with a free membership.", blog, dict(scripts='<script type="module" src="js/blog.js?v=25"></script>')),
+    ("plans.html", "Step-by-Step Workout, Posture and Food Plans | MCKS Fitness Club", f"{NA} day-by-day plans for strength, posture, sleep, fat loss, food and training after 60. Look inside each one before you join.", plans_page, dict(scripts='<script type="module" src="js/plans.js?v=25"></script>')),
     ("learn.html", "Blog | MCKS Fitness Club", "The guides have moved to the MCKS Fitness Club blog.", '<section class="band"><div class="wrap"><h1>The guides moved to the blog.</h1><div class="btns"><a class="btn btn-lime" href="blog.html">Open the blog</a></div></div></section>', dict(noindex=True, extra_head='<meta http-equiv="refresh" content="0;url=blog">')),
     ("members.html", "Members Area | MCKS Fitness Club", "Sign in to the MCKS Fitness Club members area to open this month's home workout plan, the Members' Library and the animated MCKS Workout Club.", members, dict(noindex=True)),
     ("legal.html", "Privacy and Health Information | MCKS Fitness Club",
@@ -650,14 +653,14 @@ PAGES = [
     ("blank.html", "MCKS Fitness Club", "MCKS Fitness Club", '<section class="xb-start"></section>', dict(noindex=True)),
     ("404.html", "Page Not Found | MCKS Fitness Club", "This page could not be found.", notfound, dict(noindex=True)),
 ]
-PJS = '<script type="module" src="js/plans.js?v=24"></script>'
+PJS = '<script type="module" src="js/plans.js?v=25"></script>'
 PAYW = {"isAccessibleForFree": False, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".gated"}}
 for a in ARTICLES:
     ld_a = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "image": B + "img/" + a["img"],
                        "author": {"@type": "Organization", "name": "MCKS Fitness Club"}, "publisher": {"@type": "Organization", "name": "MCKS Fitness Club", "logo": {"@type": "ImageObject", "url": B + "img/apple-touch-icon.png"}}, **PAYW})
     PAGES.append((a["slug"] + ".html", a["title"], a["desc"], article(a), dict(extra_head=f'<script type="application/ld+json">{ld_a}</script>', scripts=PJS)))
 for d in POSTS:
-    ld_p = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": d[1], "description": d[4], "datePublished": "2026-12-22", "image": B + "img/lib/" + d[5] + ".webp", "author": {"@type": "Organization", "name": "MCKS Fitness Club"}, "publisher": {"@type": "Organization", "name": "MCKS Fitness Club"}, **PAYW})
+    ld_p = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": d[1], "description": d[4], "datePublished": "2026-12-22", "image": B + "img/lib/" + d[5] + ".webp", "author": {"@type": "Organization", "name": "MCKS Fitness Club"}, "publisher": {"@type": "Organization", "name": "MCKS Fitness Club"}, **({"isAccessibleForFree": True} if d[0] in OPEN else PAYW)})
     PAGES.append((d[0] + ".html", d[1] + " | MCKS Fitness Club", d[4], post(d), dict(extra_head=f'<script type="application/ld+json">{ld_p}</script>', scripts=PJS)))
 assert len({p[0] for p in PAGES}) == len(PAGES)
 for fn, t, d, body, kw in PAGES:
@@ -679,6 +682,6 @@ _n = {"index.html": "Home", "programs.html": "Programs", "membership.html": "Mem
 _pg = [[f[:-5], n] for f, n in _n.items()] + [[a["slug"], "Post: " + a["h1"]] for a in ARTICLES] + [[d[0], "Post: " + d[1]] for d in POSTS]
 _ln = [[f if f != "index.html" else "/", n] for f, n in _n.items()] + [["members.html", "Members area"]] + [[a["slug"] + ".html", a["h1"]] for a in ARTICLES] + [[d[0] + ".html", d[1]] for d in POSTS] + [[L(x), n + " (Gumroad)"] for x, n in [("kickstart", "Free 3-Day Kickstart"), ("qexvpe", "Membership"), ("starter-plan", "Starter Plan"), ("core-strength", "Core Strength"), ("fat-burn", "Fat Burn"), ("healthy-eating", "Healthy Eating"), ("bundle", "Bundle")]]
 _e = open("editor.src.html").read()
-for a, b in {"__V__": "24", "__FB__": json.dumps(SETTINGS["firebaseConfig"]), "__API__": SETTINGS["workerUrl"].rstrip("/"), "__PAGES__": json.dumps(_pg), "__LINKS__": json.dumps(_ln)}.items(): _e = _e.replace(a, b)
+for a, b in {"__V__": "25", "__FB__": json.dumps(SETTINGS["firebaseConfig"]), "__API__": SETTINGS["workerUrl"].rstrip("/"), "__PAGES__": json.dumps(_pg), "__LINKS__": json.dumps(_ln)}.items(): _e = _e.replace(a, b)
 open("editor.html", "w").write(_e)
 open("stats.html", "w").write(open("stats.src.html").read().replace("__FB__", json.dumps(SETTINGS["firebaseConfig"])).replace("__API__", SETTINGS["workerUrl"].rstrip("/")))
