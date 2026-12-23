@@ -40,9 +40,8 @@ if (openP) {
   const V = [...document.querySelectorAll(".demo video")];
   if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion:reduce)").matches) V.forEach((v) => (v.controls = true));
   else {
-    const O = new IntersectionObserver((l) => l.forEach(({ target: v, isIntersecting: on }) => (on && !v.dataset.off ? v.play().catch(() => {}) : v.pause())), { threshold: 0.4 });
-    const flip = (v) => { if (v.paused) { delete v.dataset.off; v.play().catch(() => {}); } else { v.dataset.off = 1; v.pause(); } };
-    V.forEach((v) => { v.tabIndex = 0; v.title = "Press to pause or play"; v.onclick = () => flip(v); v.onkeydown = (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); flip(v); } }; O.observe(v); });
+    const O = new IntersectionObserver((l) => l.forEach(({ target: v, isIntersecting: on }) => (on ? v.play().catch(() => {}) : v.pause())), { threshold: 0.4 });
+    V.forEach((v) => O.observe(v)); // pausing by hand is handled by the site's own pause button (site.js)
   }
 }
 if (openP) { track(); addEventListener("load", () => window.MCKS_HIT && MCKS_HIT("read")); }
