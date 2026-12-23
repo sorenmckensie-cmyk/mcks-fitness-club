@@ -510,3 +510,6 @@ html body .shop.row a.btn.gumroad-button,html body .plan a.btn.gumroad-button{di
 @media (min-width:1191px){.top:has(.nx) .wrap{max-width:1400px;gap:8px}.top:has(.nx) .nav{gap:2px}.top:has(.nx) .nav a{padding:10px 8px;font-size:.96rem}}
 @media (max-width:1560px){.top:has(.nx~.nx) .menu-btn{display:block}.top:has(.nx~.nx) .nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--chalk);flex-direction:column;align-items:stretch;padding:10px 20px 18px;border-bottom:1px solid var(--line)}.top:has(.nx~.nx) .nav.open{display:flex}.top:has(.nx~.nx) .nav a{padding:14px 10px}.top:has(.nx~.nx) .nav .nav-in,.top:has(.nx~.nx) .nav .btn{margin-left:0}}
 .xbs:not(.band-white):not(.band-dark)+.xbs:not(.band-white):not(.band-dark){padding-top:0}
+
+.mbr-code{display:block;font:700 1rem/1.5 ui-monospace,monospace;background:#eef2ea;border:1px solid var(--line);border-radius:10px;padding:10px 12px;overflow-wrap:anywhere;user-select:all;margin:0 0 12px}.mbr-hint{color:var(--mute);margin:0;font-size:1rem}.mbr-paid{border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin:0 0 16px}.mbr-paid summary{font-weight:800;cursor:pointer;min-height:32px}.mbr-paid p{margin:8px 0}.mbr-key{font-size:.95rem}
+.mbr-body>.mbr-item,.mbr-body>.mbr-form,.mbr-body>.mbr-items{margin-top:16px}.mbr-msg:empty{display:none}.mbr-msg{margin:0 0 12px}

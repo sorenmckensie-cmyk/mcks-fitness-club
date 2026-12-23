@@ -28,6 +28,10 @@ const WORDS = {
 
 const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k instanceof Node ? k : document.createTextNode(String(k))); return e; };
 const safeUrl = (u) => { try { const x = new URL(u); return x.protocol === "https:" ? x.href : null; } catch (e) { return null; } };
+// the key is long, so people can paste the whole line from the receipt: this picks the key out of it
+export const tidyKey = (t) => { const m = /[0-9A-F]{8}(?:\s*-\s*[0-9A-F]{8}){3}/i.exec(String(t || "")); return (m ? m[0].replace(/\s+/g, "") : String(t || "").trim()).toUpperCase(); };
+const goodKey = (k) => /^[0-9A-F]{8}(-[0-9A-F]{8}){3}$/.test(k);
+const held = { get: () => { try { return sessionStorage.getItem("mcks-key") || ""; } catch (e) { return ""; } }, set: (k) => { try { k ? sessionStorage.setItem("mcks-key", k) : sessionStorage.removeItem("mcks-key"); } catch (e) {} } };
 let gumroadScript = false;
 const loadGumroad = () => { if (gumroadScript) return; gumroadScript = true; const s = document.createElement("script"); s.src = "https://gumroad.com/js/gumroad.js"; s.async = true; document.head.append(s); };
 
@@ -38,8 +42,8 @@ export async function mountMembers(root, { firebaseConfig, workerUrl, levels = [
   const auth = A.getAuth(app), db = F.getFirestore(app);
   const msg = el("p", "mbr-msg"); msg.setAttribute("aria-live", "polite");
   const show = (text, kind = "") => { msg.textContent = text || ""; msg.className = "mbr-msg " + kind; };
-  const box = el("div", "mbr-body");
-  root.replaceChildren(el("section", "mbr", el("h2", "mbr-title", W.title), box, msg));
+  const box = el("div", "mbr-body"), head = el("h2", "mbr-title", W.title);
+  root.replaceChildren(el("section", "mbr", head, msg, box));
   if (levels.some(l => l.buyUrl)) loadGumroad();
 
   // ---- signed out: email/password and Google
@@ -60,9 +64,18 @@ export async function mountMembers(root, { firebaseConfig, workerUrl, levels = [
     toggle.onclick = () => { up = !up; go.textContent = up ? W.signUp : W.signIn; toggle.textContent = up ? W.switchToIn : W.switchToUp; pass.autocomplete = up ? "new-password" : "current-password"; };
     forgot.onclick = async () => { if (!email.value.trim()) return show("Type your email first.", "bad"); try { await A.sendPasswordResetEmail(auth, email.value.trim()); show(W.resetSent, "ok"); } catch (err) { show(friendly(err), "bad"); } };
     google.onclick = async () => { try { await A.signInWithPopup(auth, new A.GoogleAuthProvider()); } catch (err) { if (err.code !== "auth/popup-closed-by-user") show(friendly(err), "bad"); } };
-    box.replaceChildren(form);
+    const k = keyField(), kh = el("p", "mbr-hint"); k.value = held.get(); const kSay = () => { const t = tidyKey(k.value); held.set(goodKey(t) ? t : ""); kh.textContent = goodKey(t) ? "Got it. Now sign in or create your account, and your plan opens by itself." : k.value.trim() ? "Keep going. The whole key has four groups of eight characters." : ""; }; k.addEventListener("input", kSay); kSay(); kh.setAttribute("aria-live", "polite");
+    const paid = el("details", "mbr-paid", el("summary", "", "Just paid? Start with your license key"), el("p", "", "Copy it from your Gumroad receipt and paste it here. You can paste the whole line."), el("label", "mbr-label", "License key", k), kh); paid.open = location.hash === "#key" || !!k.value;
+    box.replaceChildren(paid, form);
   };
 
+  const keyField = () => { const i = el("input", "mbr-input mbr-key"); i.name = "license-key"; i.placeholder = W.keyPlaceholder; i.autocomplete = "off"; i.spellcheck = false; i.setAttribute("autocapitalize", "characters"); i.addEventListener("paste", (e) => { const t = tidyKey(e.clipboardData?.getData("text")); if (goodKey(t)) { e.preventDefault(); i.value = t; i.dispatchEvent(new Event("input")); } }); return i; };
+  // a paid member can always see and copy their key here
+  const keyBox = (k) => { if (!k) return null;
+    const code = el("code", "mbr-code", "••••••••-••••••••-••••••••-" + k.slice(-8)), see = el("button", "mbr-btn mbr-btn-alt", "Show key"), cp = el("button", "mbr-btn mbr-btn-alt", "Copy key"); see.type = cp.type = "button"; let on = false;
+    see.onclick = () => { on = !on; code.textContent = on ? k : "••••••••-••••••••-••••••••-" + k.slice(-8); see.textContent = on ? "Hide key" : "Show key"; };
+    cp.onclick = async () => { try { await navigator.clipboard.writeText(k); cp.textContent = "Copied"; setTimeout(() => (cp.textContent = "Copy key"), 2000); } catch (e) { on = false; see.onclick(); show("Press and hold the key to copy it."); } };
+    return el("article", "mbr-item", el("h3", "", "Your license key"), el("p", "", "It's saved on your account. If you sign out, just sign in again the same way. You won't need to type the key."), code, el("div", "btns", see, cp), el("p", "", "It's also in your Gumroad receipt email. It works for you only, so please don't share it.")); };
   const freeBox = () => { const l = (t, h) => { const a = el("a", "mbr-btn mbr-btn-alt", t); a.href = h; return a; }; return el("article", "mbr-item", el("h3", "", "Your free membership"), el("p", "", "All of this is open on your account."), el("div", "btns", l("Blog", "blog.html"), l("Workout builder", "workout.html"), l("Exercises", "exercises.html"), l("Tools", "tools.html"))); };
 
   // ---- signed in: buy / unlock, or show the content
@@ -73,19 +86,21 @@ export async function mountMembers(root, { firebaseConfig, workerUrl, levels = [
     remember(m?.active ? ((m.access || []).includes("allaccess") ? "allaccess" : "member") : "");
     if (!m?.active) {
       const buys = levels.filter(l => safeUrl(l.buyUrl)).map(l => { const a = el("a", "mbr-btn gumroad-button", `${W.buy}: ${l.label || l.tier}`); a.href = safeUrl(l.buyUrl); a.rel = "noopener"; return a; });
-      const key = el("input", "mbr-input mbr-key"); key.placeholder = W.keyPlaceholder; key.autocomplete = "off"; key.spellcheck = false;
+      const key = keyField(), was = m?.licenseKey, ended = /has ended|refunded|no longer works/.test(m?.note || ""), failed = /payment failed/.test(m?.note || ""); key.value = held.get() || (failed ? was : "") || "";
       const unlock = el("button", "mbr-btn", W.unlock);
-      const form = el("form", "mbr-form", buys.length ? el("div", "mbr-buy", buys) : null, el("label", "mbr-label", W.haveKey, key), unlock);
+      const form = el("form", "mbr-form", buys.length ? el("div", "mbr-buy", buys) : null, el("label", "mbr-label", ended ? "Joined again? Paste your new license key" : W.haveKey, key), el("p", "mbr-hint", "It's in your Gumroad receipt email. You can paste the whole line, and you only do this once."), unlock);
       form.addEventListener("submit", async (e) => { e.preventDefault(); unlock.disabled = true; show(W.checking);
         try {
-          const r = await fetch(workerUrl, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + await user.getIdToken() }, body: JSON.stringify({ licenseKey: key.value.trim() }) });
+          const r = await fetch(workerUrl, { method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + await user.getIdToken() }, body: JSON.stringify({ licenseKey: tidyKey(key.value) }) });
           const d = await r.json().catch(() => ({}));
           if (!r.ok) throw new Error(d.error || "That didn't work. Please try again.");
-          await signedIn(user); if (d.note) show(d.note, "ok");
-        } catch (err) { show(err.message, "bad"); unlock.disabled = false; } });
-      box.replaceChildren(...[el("p", "mbr-who", user.email || "", " · ", out), m ? el("p", "mbr-note", W.inactive + (m.note ? " " + m.note : "")) : null, freeBox(), el("h3", "", "Open the paid plans"), form, el("div", "mbr-items", locked("Step-by-step plans", "38 day-by-day plans that carry on from the blog. Member opens 27, All Access opens all of them.", "Look inside", "plans.html"), locked("My Training", "A personal 8-week plan, this month's program and challenge, progress tracking, dinners and recipes. Opens with either plan.", "See what's inside", "workout-club.html#training"), locked("MCKS Workout Club", "The 3D simulator, 375 demonstrations and 49 guided workouts. Opens with All Access.", "Look around", "workout-club.html"))].filter(Boolean));
+          held.set(""); await signedIn(user); show(d.note || "Your plan is open. Your key is saved, so next time you only sign in.", "ok");
+        } catch (err) { held.set(""); show(err.message, "bad"); unlock.disabled = false; } });
+      box.replaceChildren(...[el("p", "mbr-who", user.email || "", " · ", out), m ? el("p", "mbr-note", ended ? "Your paid membership has ended, so the old license key no longer opens it. To come back, join again on Gumroad. You'll get a new key by email, and you paste that one below. Your account and free membership are still open." : failed ? "Your last payment didn't go through. Update your card in your Gumroad library, then press Unlock to check again. You keep the same key." : W.inactive + (m.note ? " " + m.note : "")) : null, form, freeBox(), el("h3", "", "What the paid plans open"), el("div", "mbr-items", locked("Step-by-step plans", "38 day-by-day plans that carry on from the blog. Member opens 27, All Access opens all of them.", "Look inside", "plans.html"), locked("My Training", "A personal 8-week plan, this month's program and challenge, progress tracking, dinners and recipes. Opens with either plan.", "See what's inside", "workout-club.html#training"), locked("MCKS Workout Club", "The 3D simulator, 375 demonstrations and 49 guided workouts. Opens with All Access.", "Look around", "workout-club.html"))].filter(Boolean));
+      if (goodKey(held.get())) form.requestSubmit(); else if (location.hash === "#key") key.focus();
       return;
     }
+    held.set("");
     const levelsOpen = ["all", ...(m.access || [m.tier])];
     const items = [];
     for (const t of [...new Set(levelsOpen)]) {
@@ -119,9 +134,9 @@ export async function mountMembers(root, { firebaseConfig, workerUrl, levels = [
     const mine = el("button", "mbr-btn", "Open My Training"); mine.type = "button";
     mine.addEventListener("click", async () => { mine.disabled = true; try { const t = await user.getIdToken(true); window.location.href = workerUrl.replace(/\/$/, "") + "/club/enter#to=my&t=" + encodeURIComponent(t); } catch (e) { mine.disabled = false; show("Couldn't open My Training. Please try again.", "bad"); } });
     const training = el("article", "mbr-item", el("h3", "", "My Training"), el("p", "", "Your step-by-step plans, personal 8-week plan, this month's program and challenge, progress and photos, strength log, habits, reminders, dinners, recipes and stretches."), mine);
-    box.replaceChildren(...[el("p", "mbr-who", W.welcome, " ", user.email || "", " · ", out), m.note ? el("p", "mbr-note", m.note) : null, training, club, free, list].filter(Boolean));
+    box.replaceChildren(...[el("p", "mbr-who", W.welcome, " ", user.email || "", " · ", out), m.note ? el("p", "mbr-note", m.note) : null, training, club, keyBox(m.licenseKey), free, list].filter(Boolean));
   };
-  A.onAuthStateChanged(auth, (u) => (u ? signedIn(u) : signedOut()));
+  A.onAuthStateChanged(auth, (u) => { head.textContent = u ? "Your account" : W.title; u ? signedIn(u) : signedOut(); });
 }
 
 function friendly(err) {

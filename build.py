@@ -24,7 +24,7 @@ _ic=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 _T=[("index.html","Home",'<path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/>'),("workout.html","Workout",'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5"/>'),("exercises.html","Moves",'<circle cx="14.5" cy="4.5" r="2"/><path d="M5 10l4-2.5 4 1.5-2.5 5 4 2.5-1 5M10.5 14 7 16.5 4.5 21M13 9l2.5 3H19"/>'),("programs.html","Plans",'<path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3"/>'),("membership.html","Join",'<path d="M12 4l2.3 5 5.4.6-4 3.700 1.100 5.400L12 16l-4.800 2.700 1.100-5.400-4-3.700 5.400-.6z"/>')]
 TABS=lambda fn:'<nav class="tabs-b" aria-label="Quick links">'+"".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{_ic(p)}{t}</a>' for h,t,p in _T)+'</nav>'
 LK=lambda c="":f'<span class="lk {c}" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="sh" d="M11 21v-8a9 9 0 0 1 18 0v8" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="5" y="20" width="30" height="22" rx="6"/><circle class="kh" cx="20" cy="29" r="3.4"/><path class="kh" d="M18.4 30h3.2l1 7h-5.2z"/></svg></span>'
-CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=20"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
+CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=21"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
 DISCLAIMER = ("MCKS Fitness Club gives general fitness education for healthy adults. It is not medical, physiotherapy or "
               "nutrition advice. Check with your doctor before you start, especially if you have a health condition or "
               "injury, take medication, or are pregnant. Stop and get medical help if you feel chest pain, dizziness or "
@@ -36,7 +36,7 @@ CLEAN = 'github.io' not in B  # Cloudflare drops .html from page addresses
 MOVED = '<script>if(/' + (r'github\.io$' if 'pages.dev' in B else r'(github\.io|pages\.dev)$') + '/.test(location.hostname))location.replace(' + json.dumps(B) + '+location.pathname.replace(/^\\/mcks-fitness-club\\/?/,"").replace(/(index)?\\.html$/,"")+location.search+location.hash)</script>' if CLEAN else ''
 GATED = {f: ' data-gate="tool"' for f in ("workout.html", "exercises.html", "tools.html")}  # posts are added below
 GATEHEAD = '<script>try{document.documentElement.classList.add(localStorage.getItem("mcks-free")||localStorage.getItem("mcks-tier")?"in":"out")}catch(e){document.documentElement.classList.add("out")}</script>'
-GATECFG = f'<script type="application/json" id="gate-cfg">{json.dumps({"fb": SETTINGS["firebaseConfig"], "api": SETTINGS["workerUrl"].rstrip("/")})}</script><script type="module" src="js/gate.js?v=20"></script>'
+GATECFG = f'<script type="application/json" id="gate-cfg">{json.dumps({"fb": SETTINGS["firebaseConfig"], "api": SETTINGS["workerUrl"].rstrip("/")})}</script><script type="module" src="js/gate.js?v=21"></script>'
 def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
     canon = B + ("" if fn == "index.html" else fn[:-5] if CLEAN else fn)
     nav = "".join(f'<a href="{h}"{" aria-current=page" if h == fn else ""}>{t}{LK("inl nl") if h == "workout-club.html" else ""}</a>' for h, t in NAV)
@@ -64,8 +64,8 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/MCKSDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20">
-<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/post.css?v=20"><link rel="alternate" type="application/rss+xml" title="MCKS Fitness Club blog" href="feed.xml"><link rel="stylesheet" href="css/max.css?v=20">
+<link rel="stylesheet" href="css/site.css?v=21">
+<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/post.css?v=21"><link rel="alternate" type="application/rss+xml" title="MCKS Fitness Club blog" href="feed.xml"><link rel="stylesheet" href="css/max.css?v=21">
 {GATEHEAD if fn in GATED else ""}{extra_head}
 </head>
 <body>
@@ -88,7 +88,7 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
   <p class="legal">{DISCLAIMER} Payments, receipts and cancellations are handled by Gumroad. Photos on this site are illustrative. Muscle and bone models: BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>, adapted for our figure. &copy; 2026 MCKS Fitness Club.</p>
 </div></footer>
 {TABS(fn)}
-<script src="js/site.js?v=20" defer></script><script src="js/guide.js?v=20" data-img="img/" defer></script><script src="js/facts.js?v=20" defer></script><script src="js/maxbrain.js?v=20" defer></script><script type="module" src="js/max.js?v=20"></script>{CLUBJS(fn)}
+<script src="js/site.js?v=21" defer></script><script src="js/guide.js?v=21" data-img="img/" defer></script><script src="js/facts.js?v=21" defer></script><script src="js/maxbrain.js?v=21" defer></script><script type="module" src="js/max.js?v=21"></script>{CLUBJS(fn)}
 <script src="https://gumroad.com/js/gumroad.js" async></script>
 {GATECFG if fn in GATED else ""}{scripts}
 </body>
@@ -310,11 +310,11 @@ membership = f"""
   <div>
     <h2>How your membership works</h2>
     <ol class="ticks light" style="list-style:none">
-      <li>Join on Gumroad. Your receipt email has a license key.</li>
-      <li>Open the <a href="members.html">Members area</a>, create an account with the same email, and paste the key once.</li>
-      <li>Your plans, challenge and Workout Club open on the site. Come back any time and sign in.</li>
+      <li>Join on Gumroad. Your receipt has a license key and a button that brings you back here.</li>
+      <li>Open the <a href="members.html#key">Members area</a>, paste the key and sign in with Google or your email. You only paste it once.</li>
+      <li>Your plans, challenge and Workout Club open on the site. Come back any time and just sign in. Your key stays saved on your account.</li>
     </ol>
-    <p>Gumroad charges your card once a month and emails you before each renewal. If you cancel, you keep access until the end of the month you paid for. If a payment fails, Gumroad tries again and the site asks you to update your card, so you don't lose your progress over a card problem.</p>
+    <p>Gumroad charges your card once a month and emails you before each renewal. If you cancel, you keep access until the end of the month you paid for. After that the old key stops working. To come back, you join again and get a new key. If a payment fails, Gumroad tries again and the site asks you to update your card, so you don't lose your progress over a card problem.</p>
   </div>
   <div class="faq" id="questions"><h2>Questions</h2>
   <details><summary>Do I need equipment or a gym?</summary><p>No. Every program is built for training at home with your body weight. Some moves use a chair, a counter or a towel.</p></details>
@@ -323,7 +323,8 @@ membership = f"""
   <details><summary>Can I switch between Member and All Access?</summary><p>Yes, you can change your plan on Gumroad from your library. After a change, sign in to the Members area and press “Check my plan” so the site picks it up straight away.</p></details>
   <details><summary>Can I share my membership?</summary><p>No, each membership is for one person. You can use it on your phone, tablet and computer, up to five devices in 30 days, one at a time. The site checks this by itself. Opening it on a second device stops the first. A license key works on one account. If someone else has used yours, sign in with Google using the email you bought with and paste the key again to take it back.</p></details>
   <details><summary>What do I get for free?</summary><p>A free membership opens the blog, the workout builder, 29 animated exercises and the training tools. It needs an email address or a Google account, and no card.</p></details>
-  <details><summary>Where do I find my license key?</summary><p>In your Gumroad receipt email and on the membership in your Gumroad library.</p></details>
+  <details><summary>Where do I find my license key?</summary><p>In your Gumroad receipt email. Once you've used it, it's also in the <a href="members.html">Members area</a>, where you can show or copy it. You don't need it when you sign out and back in.</p></details>
+  <details><summary>I cancelled. How do I come back?</summary><p>Join again on Gumroad. You'll get a new license key by email. Sign in to the Members area with the same account and paste the new key.</p></details>
   <details><summary>Is this medical advice?</summary><p>No. {DISCLAIMER}</p></details></div>
 </div></section>
 """
@@ -338,13 +339,13 @@ cfg = SETTINGS["firebaseConfig"]
 if cfg and SETTINGS["workerUrl"]:
     members_mount = f"""<div id="members"><p>Loading the members area…</p></div>
 <script type="module">
-import {{ mountMembers }} from "./js/members.js";
+import {{ mountMembers }} from "./js/members.js?v=21";
 mountMembers(document.getElementById("members"), {{
   firebaseConfig: {json.dumps(cfg)},
   workerUrl: {json.dumps(SETTINGS['workerUrl'])},
   levels: [ {{ tier: "allaccess", label: "MCKS All Access, $25 a month", buyUrl: {json.dumps(L('qexvpe'))} }},
             {{ tier: "member", label: "MCKS Member, $15.99 a month", buyUrl: {json.dumps(L('qexvpe'))} }} ],
-  words: {{ title: "Sign in", intro: "Sign in with the email you used on Gumroad. New here? Create an account, then paste the license key from your receipt.",
+  words: {{ title: "Sign in", intro: "Sign in the same way you joined, with Google or your email. New here? Create an account.",
            welcome: "Welcome back.", empty: "This month's plan is on its way. Check back soon.", buy: "Join" }},
 }});
 </script>"""
@@ -629,16 +630,16 @@ PAGES = [
      club_page, {}),
     ("workout.html", "Free Home Workout Builder with Timer | MCKS Fitness Club",
      "Build a free 10, 20 or 30-minute home workout for your goal and level, then follow the guided interval timer with each move shown on screen.",
-     workout, dict(scripts='<script type="module" src="js/workout.js?v=20"></script>')),
+     workout, dict(scripts='<script type="module" src="js/workout.js?v=21"></script>')),
     ("exercises.html", "No-Equipment Exercise Library with Animations | MCKS Fitness Club",
      "29 bodyweight exercises with animated demonstrations, the muscles each one works and the most common mistake to avoid. Open with a free membership.",
-     exercises, dict(scripts='<script type="module" src="js/library.js?v=20"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
+     exercises, dict(scripts='<script type="module" src="js/library.js?v=21"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
     ("tools.html", "Free Interval Timer, One-Rep Max and Heart Rate Tools | MCKS",
      "Free training tools: an interval and Tabata timer, a one-rep max and plate calculator, heart-rate zones by age and a daily protein guide. Open with a free membership.",
-     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=20"></script>')),
+     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=21"></script>')),
     ("blog.html", "Free Fitness Blog: Facts, Myths and Muscles | MCKS Fitness Club",
-     "Free short posts on muscles, posture, food, sleep and training, with fitness myths checked against research. Read them with a free membership.", blog, dict(scripts='<script type="module" src="js/blog.js?v=20"></script>')),
-    ("plans.html", "Step-by-Step Workout, Posture and Food Plans | MCKS Fitness Club", f"{NA} day-by-day plans for strength, posture, sleep, fat loss, food and training after 60. Look inside each one before you join.", plans_page, dict(scripts='<script type="module" src="js/plans.js?v=20"></script>')),
+     "Free short posts on muscles, posture, food, sleep and training, with fitness myths checked against research. Read them with a free membership.", blog, dict(scripts='<script type="module" src="js/blog.js?v=21"></script>')),
+    ("plans.html", "Step-by-Step Workout, Posture and Food Plans | MCKS Fitness Club", f"{NA} day-by-day plans for strength, posture, sleep, fat loss, food and training after 60. Look inside each one before you join.", plans_page, dict(scripts='<script type="module" src="js/plans.js?v=21"></script>')),
     ("learn.html", "Blog | MCKS Fitness Club", "The guides have moved to the MCKS Fitness Club blog.", '<section class="band"><div class="wrap"><h1>The guides moved to the blog.</h1><div class="btns"><a class="btn btn-lime" href="blog.html">Open the blog</a></div></div></section>', dict(noindex=True, extra_head='<meta http-equiv="refresh" content="0;url=blog">')),
     ("members.html", "Members Area | MCKS Fitness Club", "Sign in to the MCKS Fitness Club members area to open this month's home workout plan, the Members' Library and the animated MCKS Workout Club.", members, dict(noindex=True)),
     ("legal.html", "Privacy and Health Information | MCKS Fitness Club",
@@ -646,7 +647,7 @@ PAGES = [
     ("blank.html", "MCKS Fitness Club", "MCKS Fitness Club", '<section class="xb-start"></section>', dict(noindex=True)),
     ("404.html", "Page Not Found | MCKS Fitness Club", "This page could not be found.", notfound, dict(noindex=True)),
 ]
-PJS = '<script type="module" src="js/plans.js?v=20"></script>'
+PJS = '<script type="module" src="js/plans.js?v=21"></script>'
 PAYW = {"isAccessibleForFree": False, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".gated"}}
 for a in ARTICLES:
     ld_a = json.dumps({"@context": "https://schema.org", "@type": "Article", "headline": a["h1"], "description": a["desc"], "image": B + "img/" + a["img"],
@@ -675,6 +676,6 @@ _n = {"index.html": "Home", "programs.html": "Programs", "membership.html": "Mem
 _pg = [[f[:-5], n] for f, n in _n.items()] + [[a["slug"], "Post: " + a["h1"]] for a in ARTICLES] + [[d[0], "Post: " + d[1]] for d in POSTS]
 _ln = [[f if f != "index.html" else "/", n] for f, n in _n.items()] + [["members.html", "Members area"]] + [[a["slug"] + ".html", a["h1"]] for a in ARTICLES] + [[d[0] + ".html", d[1]] for d in POSTS] + [[L(x), n + " (Gumroad)"] for x, n in [("kickstart", "Free 3-Day Kickstart"), ("qexvpe", "Membership"), ("starter-plan", "Starter Plan"), ("core-strength", "Core Strength"), ("fat-burn", "Fat Burn"), ("healthy-eating", "Healthy Eating"), ("bundle", "Bundle")]]
 _e = open("editor.src.html").read()
-for a, b in {"__V__": "20", "__FB__": json.dumps(SETTINGS["firebaseConfig"]), "__API__": SETTINGS["workerUrl"].rstrip("/"), "__PAGES__": json.dumps(_pg), "__LINKS__": json.dumps(_ln)}.items(): _e = _e.replace(a, b)
+for a, b in {"__V__": "21", "__FB__": json.dumps(SETTINGS["firebaseConfig"]), "__API__": SETTINGS["workerUrl"].rstrip("/"), "__PAGES__": json.dumps(_pg), "__LINKS__": json.dumps(_ln)}.items(): _e = _e.replace(a, b)
 open("editor.html", "w").write(_e)
 open("stats.html", "w").write(open("stats.src.html").read().replace("__FB__", json.dumps(SETTINGS["firebaseConfig"])).replace("__API__", SETTINGS["workerUrl"].rstrip("/")))
