@@ -539,6 +539,11 @@ blog = f"""
 def promo(slug):
     x = PLANS[DF["link"][slug]]; al = x[2] == "a"
     return f"""<div class="promo"><div><p class="p-n">Your next step</p><h2>{html.escape(x[1])}</h2><p>{html.escape(x[5])}</p><p>All Access opens this and all {len(PLANS)} step-by-step plans, {PAIDN["9"]} exercise guides and the animated Workout Club.</p><div class="btns"><a class="btn btn-lime gumroad-button" data-need="{"allaccess" if al else "member"}" data-go="{PLANU}{x[0]}" href="{AAU}">Get All Access, $25 a month</a><a class="btn btn-line" href="plans.html#{x[0]}">Look inside</a></div>{"" if al else '<p class="p-m">This one also opens with Member, $15.99 a month. <a href="membership.html">Compare plans</a></p>'}</div><img src="img/lib/{x[4]}.webp" alt="" width="150" height="150" loading="lazy"></div>"""
+def printfoot(slug):
+    # shown only on paper and in saved PDFs: real links back to the website
+    h = B.split("//")[1].rstrip("/"); x = PLANS[DF["link"][slug]] if slug in DF["link"] else None
+    nxt = f'<br>Next step, {html.escape(x[1])}: <a href="{B}plans.html#{x[0]}">{h}/plans</a>' if x else ""
+    return f'<p class="po"><b>MCKS Fitness Club</b><br>Read this online: <a href="{B}{slug}">{h}/{slug}</a><br>Free 3-day plan and animated exercises: <a href="{B}">{h}</a>{nxt}</p>'
 def post(d):
     slug, t, _, k, s, art, v = d; pool = [x for x in POSTS if x[3] == k]; i = pool.index(d); near = [pool[(i + n) % len(pool)] for n in (1, 2, 3) if len(pool) > n] or POSTS[:3]
     card = lambda x: f'<a class="bc" href="{x[0]}.html"><i><img src="img/lib/{x[5]}.webp" alt="" loading="lazy" width="220" height="150"></i><span><b>{html.escape(x[1])}</b><small>{html.escape(x[4])}</small></span></a>'
@@ -551,7 +556,7 @@ def post(d):
   <p class="rt">{max(2, round(len(re.sub("<[^>]+>", " ", BODY[slug]).split()) / 200))}-minute read{" with sources" if "<a " in BODY[slug].split('class="src"')[-1].split("</ul>")[0] and 'class="src"' in BODY[slug] else ""}</p>{'<ul class="inside">' + "".join(f"<li>{html.escape(h)}</li>" for h in DF["inside"][slug]) + '</ul>' if DF["inside"].get(slug) and slug not in OPEN else ""}
   {f'<div id="post-body" data-slug="{slug}">' + BODY[slug].replace("%IMG%", "img/lib/") + "</div>" if slug in OPEN else f'<div id="post-body" class="gated" data-slug="{slug}" aria-live="polite"></div>'}
   <div class="btns np after"{"" if slug in OPEN else " hidden"}><button class="btn btn-line" type="button" onclick="print()">Print or save as PDF</button></div>
-  <p class="po">MCKS Fitness Club, {B.split("//")[1].rstrip("/")}</p>
+  {printfoot(slug)}
   {promo(slug)}
   <div class="more-p"><h2>Read next</h2><div class="bl-grid">{"".join(card(x) for x in near)}</div></div>
 </div></article>
@@ -569,6 +574,7 @@ def article(a):
   <img class="art-hero" src="img/{a["img"]}" alt="" width="1125" height="633">
   {first}
   <div id="post-body" class="gated" data-slug="{a["slug"]}" aria-live="polite"></div>
+  {printfoot(a["slug"])}
   {promo(a["slug"])}
   <h2>More posts</h2><ul>{more}</ul>
 </div></article>
