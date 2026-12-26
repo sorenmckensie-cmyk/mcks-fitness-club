@@ -1,3 +1,4 @@
+import showpages as SV
 # The Kit preview page and the "what's holding you back" quiz.
 def kit(LK, allin, buy):
     pic = lambda n, a, w=700, h=700: f'<img src="img/kit/{n}.webp" alt="{a}" width="{w}" height="{h}" loading="lazy">'
@@ -13,14 +14,14 @@ def kit(LK, allin, buy):
   {lock("Swap finder", "Pick a move and see three that train the same muscles with the kit that's free.", pic("swap", "The swap finder showing three moves to do instead of a barbell bench press", 1000, 443))}
 </div></section>
 <section class="band"><div class="wrap split flip">
-  <div><h2>Audio workouts for your pocket</h2><p>Twelve tracks. Some count your lifts out loud at a steady speed. Others run your intervals, or take you through 20, 30 or 40 minutes on any cardio machine. There's a calm one for bedtime too.</p>
+  <div><h2>Audio workouts for your pocket</h2><p>Twelve tracks. Some count your lifts out loud at a steady speed. Others run your intervals, or take you through 20, 30 or 40 minutes on any cardio machine. There's a calm one for bedtime too.</p><p>{SV.pill('audio-pack','Watch and listen')}</p>
   <p><strong>Try a minute of one:</strong></p><audio controls preload="none" src="media/kit-sample.mp3" style="width:100%"></audio></div>
   <img class="kitp" src="img/kit/audio.webp" alt="Black earbuds and their case on a folded grey towel" width="700" height="700" loading="lazy">
 </div></section>
-<section class="band band-white"><div class="wrap"><h2>A deck of 52 workouts, more or less</h2><p>Print it, cut it, shuffle it and draw five. Every card shows the start and finish of the move, an easier version, and easy, steady and hard numbers. No equipment.</p>
+<section class="band band-white"><div class="wrap"><h2>A deck of 52 workouts, more or less</h2><p>Print it, cut it, shuffle it and draw five. Every card shows the start and finish of the move, an easier version, and easy, steady and hard numbers. No equipment.</p><p>{SV.pill('card-deck','See how it works')}</p>
   <div class="kit3">{pic("card1", "Squat card", 500, 700)}{pic("card2", "Dead bug card", 500, 700)}{pic("card3", "March card", 500, 700)}</div></div></section>
 <section class="band"><div class="wrap split">
-  <div><h2>Lock-screen cards</h2><p>Warm-ups, an effort scale, plate math in pounds and kilos, reps and rest, a desk reset and a workout with no kit. You see them without unlocking your phone.</p><p><strong>This one's free.</strong> Save it and set it as your lock screen before leg day.</p><div class="btns"><a class="btn btn-line" href="img/kit/free-lock-screen-leg-warm-up.jpg" download>Save the free one</a></div></div>
+  <div><h2>Lock-screen cards</h2><p>Warm-ups, an effort scale, plate math in pounds and kilos, reps and rest, a desk reset and a workout with no kit. You see them without unlocking your phone.</p><p>{SV.pill('lock-screen','See all eight')}</p><p><strong>This one's free.</strong> Save it and set it as your lock screen before leg day.</p><div class="btns"><a class="btn btn-line" href="img/kit/free-lock-screen-leg-warm-up.jpg" download>Save the free one</a></div></div>
   <img class="kitp" src="img/kit/lock.webp" alt="A hand holding a phone with a leg day warm-up on the lock screen, in a home gym" width="700" height="700" loading="lazy">
 </div></section>
 <section class="band band-white"><div class="wrap split flip">
