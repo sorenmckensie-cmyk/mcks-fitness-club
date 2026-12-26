@@ -21,12 +21,14 @@ let plan = [];
 // a workout from Ask Max or the library arrives as ?moves=a,b,c&min=20
 const Q = new URLSearchParams(location.search); let own = (Q.get("moves") || "").split(",").filter((id) => byId[id]).slice(0, 8);
 if (own.length && /^(10|20|30)$/.test(Q.get("min") || "")) $("#w-min").value = Q.get("min");
+if (own.length && /^(easy|regular|hard)$/.test(Q.get("lvl") || "")) $("#w-lvl").value = Q.get("lvl"); // from the free plan builder
+const warmQ = (Q.get("warm") || "").split(",").filter((id) => byId[id]).slice(0, 3);
 function build() {
   const mins = +$("#w-min").value, focus = $("#w-focus").value, lv = LEVEL[$("#w-lvl").value];
   let pool = FOCUS[focus].filter((id) => byId[id] && byId[id].lvl <= lv.max);
   pool = pool.sort(() => Math.random() - 0.5);
   if (own.length) pool = own.length < 4 ? [...own, ...pool.filter((x) => !own.includes(x))].slice(0, 5) : own; else pool = pool.slice(0, mins <= 10 ? 4 : 5);
-  const warm = WARM.map((id) => ({ id, secs: 30, label: "Warm-up" }));
+  const warm = (own.length && warmQ.length ? warmQ : WARM).map((id) => ({ id, secs: 30, label: "Warm-up" }));
   const round = (lv.work + lv.rest) * pool.length;
   const rounds = Math.max(1, Math.round((mins * 60 - 90) / round));
   plan = [...warm];
@@ -34,7 +36,7 @@ function build() {
   plan.pop();
   const total = plan.reduce((a, s) => a + s.secs, 0);
   $("#w-plan").innerHTML = `
-    <p class="w-sum"><strong>${Math.round(total / 60)} minutes</strong>: a 90-second warm-up, then ${rounds} round${rounds > 1 ? "s" : ""} of ${pool.length} moves. ${lv.work} seconds on, ${lv.rest} seconds rest.</p>
+    <p class="w-sum"><strong>${Math.round(total / 60)} minutes</strong>: a ${warm.length * 30}-second warm-up, then ${rounds} round${rounds > 1 ? "s" : ""} of ${pool.length} moves. ${lv.work} seconds on, ${lv.rest} seconds rest.</p>
     <ol class="w-list">${pool.map((id) => `<li><img src="media/${id}.jpg" alt="" width="64" height="64" loading="lazy"><span><b>${esc(byId[id].name)}</b><br>${esc(byId[id].cue)}</span></li>`).join("")}</ol>
     <div class="btns"><button class="btn btn-lime" id="w-go" type="button">Start workout</button><button class="btn btn-line" id="w-again" type="button">Shuffle moves</button></div>`;
   $("#w-go").onclick = start; $("#w-again").onclick = () => { own = []; build(); };
