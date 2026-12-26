@@ -614,3 +614,4 @@ dialog.find{width:min(720px,calc(100vw - 24px));max-width:none;max-height:min(80
 .lcur{font:600 .95rem/1.35 "MCKS Text",sans-serif!important;letter-spacing:0}.stack caption{padding-left:4px}
 .ng>button{white-space:nowrap}@media(min-width:1181px){.top .wrap{max-width:1290px}.top .wrap .nav{gap:0}.top .nav>a:not(.btn),.top .ng>button,.top .nav-s{padding-left:9px;padding-right:9px}}@media(min-width:1181px) and (max-width:1300px){.top .nav>a[href="try.html"]{display:none}}
 [dir=rtl] .ticks li{padding:8px 34px 8px 0}[dir=rtl] .ticks li:before{left:auto;right:4px}
+.tr .top .nav>a[href*="try"]:not(.btn),.tr .top .nav-s{display:none}@media(min-width:1181px){.tr .top .wrap .nav{font-size:.8em}.tr .top .nav>a:not(.btn),.tr .top .ng>button{padding-left:6px;padding-right:6px;font-size:.95rem}}

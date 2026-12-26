@@ -23,8 +23,8 @@
     box.returnValue = ""; box.showModal(); };
   document.addEventListener("click", (e) => { if (e.target.closest("[data-world]")) { e.preventDefault(); open(); return; }
     /* on the translated copy, signing in and paying always happen on the real sites */
-    const a = tr && e.target.closest("a[href]"); if (!a) return; const h = a.getAttribute("href") || "", n = /gumroad[-.]com/.exec(h);
-    if (n) { e.preventDefault(); e.stopImmediatePropagation(); const u = new URL(a.href); u.hostname = u.hostname.replace(/\.translate\.goog$/, "").replace(/--/g, "\u0000").replace(/-/g, ".").replace(/\u0000/g, "-"); [...u.searchParams.keys()].filter((k) => k.startsWith("_x_tr")).forEach((k) => u.searchParams.delete(k)); window.open(u.href, "_blank", "noopener"); }
+    const a = tr && e.target.closest("a[href]"); if (!a) return; const h = a.getAttribute("href") || "", n = /gumroad(-|\.|%2E)com/i.exec(h);
+    if (n) { e.preventDefault(); e.stopImmediatePropagation(); let u = new URL(a.href); if (/^translate\.google\./.test(u.hostname) && u.searchParams.get("u")) u = new URL(u.searchParams.get("u")); if (/\.translate\.goog$/.test(u.hostname)) u.hostname = u.hostname.replace(/\.translate\.goog$/, "").replace(/--/g, "\u0000").replace(/-/g, ".").replace(/\u0000/g, "-"); [...u.searchParams.keys()].filter((k) => k.startsWith("_x_tr")).forEach((k) => u.searchParams.delete(k)); window.open(u.href, "_blank", "noopener"); }
     else if (/(^|\/)(members|workout|exercises|tools)(\.html)?([?#]|$)/.test(h)) { e.preventDefault(); location.href = HOME + /(members|workout|exercises|tools)/.exec(h)[1]; } }, true);
   /* offer the visitor's own language once */
   const nl = (navigator.language || "en").toLowerCase(), b = nl.split("-")[0], lang = b === "zh" ? (/tw|hk|mo|hant/.test(nl) ? "zh-TW" : "zh-CN") : b === "nb" || b === "nn" ? "no" : b === "tl" ? "fil" : b;
