@@ -25,7 +25,7 @@ _ic=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 _T=[("index.html","Home",'<path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/>'),("workout.html","Workout",'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5"/>'),("exercises.html","Moves",'<circle cx="14.5" cy="4.5" r="2"/><path d="M5 10l4-2.5 4 1.5-2.5 5 4 2.5-1 5M10.5 14 7 16.5 4.5 21M13 9l2.5 3H19"/>'),("explore.html","Find",'<path d="M10.500 4a6.500 6.500 0 1 1 0 13 6.500 6.500 0 0 1 0-13zM15.500 15.500 21 21"/>'),("membership.html","Join",'<path d="M12 4l2.3 5 5.4.6-4 3.700 1.100 5.400L12 16l-4.800 2.700 1.100-5.400-4-3.700 5.400-.6z"/>')]
 TABS=lambda fn:'<nav class="tabs-b" aria-label="Quick links">'+"".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{_ic(p)}{t}</a>' for h,t,p in _T)+'</nav>'
 LK=lambda c="":f'<span class="lk {c}" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="sh" d="M11 21v-8a9 9 0 0 1 18 0v8" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="5" y="20" width="30" height="22" rx="6"/><circle class="kh" cx="20" cy="29" r="3.4"/><path class="kh" d="M18.4 30h3.2l1 7h-5.2z"/></svg></span>'
-CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=47"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html","kit.html","templates.html","try.html") else ""
+CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=48"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html","kit.html","templates.html","try.html") else ""
 DISCLAIMER = ("MCKS Fitness Club gives general fitness education for healthy adults. It is not medical, physiotherapy or "
               "nutrition advice. Check with your doctor before you start, especially if you have a health condition or "
               "injury, take medication, or are pregnant. Stop and get medical help if you feel chest pain, dizziness or "
@@ -37,7 +37,7 @@ CLEAN = 'github.io' not in B  # Cloudflare drops .html from page addresses
 MOVED = '<script>if(/' + (r'github\.io$' if 'pages.dev' in B else r'(github\.io|pages\.dev)$') + '/.test(location.hostname))location.replace(' + json.dumps(B) + '+location.pathname.replace(/^\\/mcks-fitness-club\\/?/,"").replace(/(index)?\\.html$/,"")+location.search+location.hash)</script>' if CLEAN else ''
 GATED = {f: ' data-gate="tool"' for f in ("workout.html", "exercises.html", "tools.html")}  # posts are added below
 GATEHEAD = '<script>try{document.documentElement.classList.add(localStorage.getItem("mcks-free")||localStorage.getItem("mcks-tier")?"in":"out")}catch(e){document.documentElement.classList.add("out")}</script>'
-GATECFG = f'<script type="application/json" id="gate-cfg">{json.dumps({"fb": SETTINGS["firebaseConfig"], "api": SETTINGS["workerUrl"].rstrip("/")})}</script><script type="module" src="js/gate.js?v=47"></script>'
+GATECFG = f'<script type="application/json" id="gate-cfg">{json.dumps({"fb": SETTINGS["firebaseConfig"], "api": SETTINGS["workerUrl"].rstrip("/")})}</script><script type="module" src="js/gate.js?v=48"></script>'
 PINV = '<meta name="p:domain_verify" content="cca7b3335f997af3a8cefef80c38c603"/>'  # Pinterest website claim
 import showpages as SV; SV.copy()
 import world as WD, units; WD.write()
@@ -69,8 +69,8 @@ def page(fn, title, desc, body, *, lang="en", noindex=False, extra_head="", scri
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <link rel="preload" href="fonts/MCKSDisplay-Black.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="google-site-verification" content="9ssV3IljYmYH65itc-xKQM9SEvxyqoctSYk-54DKWnY">
-<link rel="stylesheet" href="css/site.css?v=47">
-<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/post.css?v=47"><link rel="alternate" type="application/rss+xml" title="MCKS Fitness Club blog" href="feed.xml"><link rel="stylesheet" href="css/max.css?v=47">
+<link rel="stylesheet" href="css/site.css?v=48">
+<link rel="stylesheet" href="css/guide.css"><link rel="stylesheet" href="css/post.css?v=48"><link rel="alternate" type="application/rss+xml" title="MCKS Fitness Club blog" href="feed.xml"><link rel="stylesheet" href="css/max.css?v=48">
 {GATEHEAD if fn in GATED else ""}{extra_head}
 </head>
 <body>
@@ -94,9 +94,9 @@ def page(fn, title, desc, body, *, lang="en", noindex=False, extra_head="", scri
   <p class="legal">{DISCLAIMER} Payments, receipts and cancellations are handled by Gumroad. Photos on this site are illustrative. Exercise animations © 2026 MCKS Fitness Club, not for copying or re-use. Muscle and bone models: BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>, adapted for our figure. &copy; 2026 MCKS Fitness Club.</p>
 </div></footer>
 {TABS(fn)}
-<script src="js/world.js?v=47" defer></script><script src="js/site.js?v=47" defer></script><script src="js/motion.js?v=47" defer></script><script src="js/find.js?v=47" defer></script><script src="js/guide.js?v=47" data-img="img/" defer></script><script src="js/facts.js?v=47" defer></script><script src="js/maxbrain.js?v=47" defer></script><script type="module" src="js/max.js?v=47"></script>{CLUBJS(fn)}
+<script src="js/world.js?v=48" defer></script><script src="js/site.js?v=48" defer></script><script src="js/motion.js?v=48" defer></script><script src="js/find.js?v=48" defer></script><script src="js/guide.js?v=48" data-img="img/" defer></script><script src="js/facts.js?v=48" defer></script><script src="js/maxbrain.js?v=48" defer></script><script type="module" src="js/max.js?v=48"></script>{CLUBJS(fn)}
 <script src="https://gumroad.com/js/gumroad.js" async></script>
-{GATECFG if fn in GATED else ""}{SV.data(allin,buy)+'<script type="module" src="js/show.js?v=47"></script>' if 'data-sv=' in body else ''}{scripts}
+{GATECFG if fn in GATED else ""}{SV.data(allin,buy)+'<script type="module" src="js/show.js?v=48"></script>' if 'data-sv=' in body else ''}{scripts}
 </body>
 </html>
 """
@@ -129,6 +129,7 @@ def CL(k, alt, cls="real"): return f'<video class="{cls}" data-loop src="media/r
 import shutil
 if os.path.isdir("../workout-sim/ui"):
     for a, b in [("guide.css","css"),("guide.js","js"),("maxbrain.js","js"),("facts.js","js")]: shutil.copy(f"../workout-sim/ui/{a}", b)
+    import subprocess as _sp; _sp.run(["node","safety_check.mjs"],check=True)
 EX = json.loads(open("js/exercises.js").read().split("= ", 1)[1].rstrip().rstrip(";"))
 EXN = {e["id"]: e["name"] for e in EX}
 strip_items = "".join(f'<a class="strip-item" href="exercises.html#{e["id"]}"><img src="media/{e["id"]}.jpg" alt="" width="200" height="200" loading="lazy"><span>{e["name"]}</span></a>' for e in EX[:14]) * 2
@@ -420,7 +421,7 @@ cfg = SETTINGS["firebaseConfig"]
 if cfg and SETTINGS["workerUrl"]:
     members_mount = f"""<div id="members"><p>Loading the members area…</p></div>
 <script type="module">
-import {{ mountMembers }} from "./js/members.js?v=47";
+import {{ mountMembers }} from "./js/members.js?v=48";
 mountMembers(document.getElementById("members"), {{
   firebaseConfig: {json.dumps(cfg)},
   workerUrl: {json.dumps(SETTINGS['workerUrl'])},
@@ -739,13 +740,13 @@ import kitpages as KP
 import whopages as WP; WP.check({d[0] for d in POSTS}, PLANS)
 PAGES = [
     ("kit.html", "The Kit: Swap Finder, Audio Workouts and Card Deck | MCKS", "Look inside the Kit: a gym swap finder, audio workouts, a printable workout card deck, lock-screen cards, a travel guide and a fitness game. Part of All Access.", KP.kit(LK, allin, buy), {}),
-    ("calculators.html", "Free BMI, TDEE and Macro Calculators | MCKS Fitness Club", "Work out your BMI, the calories a day that keep your weight steady, and what your macros look like in grams. Free, private and no sign-up.", TP.calculators(allin, DISCLAIMER), dict(scripts='<script src="js/calc.js?v=47" defer></script>')),
-    ("food.html", "Food Finder: Protein, Fibre and Iron in Everyday Foods | MCKS", f"See how much protein, fibre, iron, calcium and more is in {len(TP.F)} everyday foods, in normal portions. Free, with figures from the US Department of Agriculture.", TP.food(allin, DISCLAIMER), dict(scripts='<script src="js/food.js?v=47" defer></script>')),
-    ("muscles.html", "Muscle Map: Tap a Muscle, Get Exercises | MCKS Fitness Club", "An interactive map of the front and back of the body. Tap a muscle to see what it does and the home exercises that train it. Free.", TP.muscles(allin, DISCLAIMER), dict(scripts='<script type="module" src="js/musclemap.js?v=47"></script>')),
-    ("music.html", "Free Workout Music: No Lyrics, No Ads, No Sign-Up | MCKS", "Free workout music sorted by pace: electronic, rock, hip hop, drum and bass, epic, and calm tracks for stretching. Play it here or download it.", TP.music(allin, DISCLAIMER, *MUS), dict(scripts='<script src="js/music.js?v=47" defer></script>')),
+    ("calculators.html", "Free BMI, TDEE and Macro Calculators | MCKS Fitness Club", "Work out your BMI, the calories a day that keep your weight steady, and what your macros look like in grams. Free, private and no sign-up.", TP.calculators(allin, DISCLAIMER), dict(scripts='<script src="js/calc.js?v=48" defer></script>')),
+    ("food.html", "Food Finder: Protein, Fibre and Iron in Everyday Foods | MCKS", f"See how much protein, fibre, iron, calcium and more is in {len(TP.F)} everyday foods, in normal portions. Free, with figures from the US Department of Agriculture.", TP.food(allin, DISCLAIMER), dict(scripts='<script src="js/food.js?v=48" defer></script>')),
+    ("muscles.html", "Muscle Map: Tap a Muscle, Get Exercises | MCKS Fitness Club", "An interactive map of the front and back of the body. Tap a muscle to see what it does and the home exercises that train it. Free.", TP.muscles(allin, DISCLAIMER), dict(scripts='<script type="module" src="js/musclemap.js?v=48"></script>')),
+    ("music.html", "Free Workout Music: No Lyrics, No Ads, No Sign-Up | MCKS", "Free workout music sorted by pace: electronic, rock, hip hop, drum and bass, epic, and calm tracks for stretching. Play it here or download it.", TP.music(allin, DISCLAIMER, *MUS), dict(scripts='<script src="js/music.js?v=48" defer></script>')),
     ("templates.html", "Free Printable Workout Log, Meal Planner and Trackers | MCKS", "Printable, fillable fitness templates: a workout log, a 7-day starter checklist, a meal planner with shopping list, habit trackers and more.", TP.templates(allin, LK), {}),
     ("explore.html", "Find Anything: Exercises, Plans, Tools and Posts | MCKS", "Search every exercise, plan, tool, food and post on MCKS Fitness Club, or browse by category.", TP.explore(), {}),
-    ("try.html", "Try All Access Free: Samples and Quick Guides | MCKS", "Try a working sample of every part of MCKS All Access, with a one-minute guide to using each one. No card and no sign-up.", TP.tryit(allin, LK), dict(scripts='<script src="js/try.js?v=47" defer></script>')),
+    ("try.html", "Try All Access Free: Samples and Quick Guides | MCKS", "Try a working sample of every part of MCKS All Access, with a one-minute guide to using each one. No card and no sign-up.", TP.tryit(allin, LK), dict(scripts='<script src="js/try.js?v=48" defer></script>')),
     ("about.html", "About MCKS Fitness Club and How We Check Facts", "Who we are, how our animated exercises are made, how we check health claims, and what you won't find here.", TP.about(allin, NPOST, SETTINGS["youtube"]), {}),
     ("quiz.html", "What's Holding You Back? Free Fitness Quiz | MCKS Fitness Club", "Seven quick questions to find the one thing most worth fixing in your training first, with three steps for this week. Free, no email needed.", KP.quiz(), dict(scripts=KP.QJS)),
     ("index.html", "MCKS Fitness Club: Animated Home Workouts with Coach Max",
@@ -766,23 +767,23 @@ PAGES = [
      club_page, {}),
     ("for-you.html", "Workouts by Age, for Women and Men | MCKS Fitness Club",
      "Pick women or men and your age group, and get the workouts, facts and reading that fit. Free, no sign-up.",
-     WP.hub(PH, POSTS, allin, TP.upsell, DISCLAIMER), dict(scripts='<script type="module" src="js/foryou.js?v=47"></script>')),
+     WP.hub(PH, POSTS, allin, TP.upsell, DISCLAIMER), dict(scripts='<script type="module" src="js/foryou.js?v=48"></script>')),
     *[(k + ".html", g["title"] + " | MCKS", g["desc"], WP.page(k, PH, LK, allin, TP.upsell, POSTS, PLANS, DISCLAIMER, OPEN), {}) for k, g in WP.G.items()],
     ("start.html", "Free Workout Plan Builder: Your First Week | MCKS Fitness Club",
      "Answer seven questions about your goal, age, time and anything sore, and get a free 7-day home workout plan with every move shown.",
-     TP.start(allin, DISCLAIMER, LK), dict(scripts='<script type="module" src="js/start.js?v=47"></script>')),
+     TP.start(allin, DISCLAIMER, LK), dict(scripts='<script type="module" src="js/start.js?v=48"></script>')),
     ("workout.html", "Free Home Workout Builder with Timer | MCKS Fitness Club",
      "Build a free 10, 20 or 30-minute home workout for your goal and level, then follow the guided interval timer with each move shown on screen.",
-     workout, dict(scripts='<script type="module" src="js/workout.js?v=47"></script>')),
+     workout, dict(scripts='<script type="module" src="js/workout.js?v=48"></script>')),
     ("exercises.html", "No-Equipment Exercise Library with Animations | MCKS Fitness Club",
      "29 bodyweight exercises with animated demonstrations, the muscles each one works and the most common mistake to avoid. Open with a free membership.",
-     exercises, dict(scripts='<script type="module" src="js/library.js?v=47"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
+     exercises, dict(scripts='<script type="module" src="js/library.js?v=48"></script>', extra_head=f'<script type="application/ld+json">{ld_ex}</script>')),
     ("tools.html", "Free Interval Timer, One-Rep Max and Heart Rate Tools | MCKS",
      "Free training tools: an interval and Tabata timer, a one-rep max and plate calculator, heart-rate zones by age and a daily protein guide. Open with a free membership.",
-     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=47"></script>')),
+     tools_page, dict(scripts='<script type="module" src="js/tools.js?v=48"></script>')),
     ("blog.html", "Free Fitness Blog: Facts, Myths and Muscles | MCKS Fitness Club",
-     "Posts on muscles, posture, food, sleep and training, with fitness myths checked against research. Read them with a free membership.", blog, dict(scripts='<script type="module" src="js/blog.js?v=47"></script>')),
-    ("plans.html", "Step-by-Step Workout, Posture and Food Plans | MCKS Fitness Club", f"{NA} day-by-day plans for strength, posture, sleep, fat loss, food and training after 60. Look inside each one before you join.", plans_page, dict(scripts='<script type="module" src="js/plans.js?v=47"></script>')),
+     "Posts on muscles, posture, food, sleep and training, with fitness myths checked against research. Read them with a free membership.", blog, dict(scripts='<script type="module" src="js/blog.js?v=48"></script>')),
+    ("plans.html", "Step-by-Step Workout, Posture and Food Plans | MCKS Fitness Club", f"{NA} day-by-day plans for strength, posture, sleep, fat loss, food and training after 60. Look inside each one before you join.", plans_page, dict(scripts='<script type="module" src="js/plans.js?v=48"></script>')),
     ("learn.html", "Blog | MCKS Fitness Club", "The guides have moved to the MCKS Fitness Club blog.", '<section class="band"><div class="wrap"><h1>The guides moved to the blog.</h1><div class="btns"><a class="btn btn-lime" href="blog.html">Open the blog</a></div></div></section>', dict(noindex=True, extra_head='<meta http-equiv="refresh" content="0;url=blog">')),
     ("members.html", "Members Area | MCKS Fitness Club", "Sign in to the MCKS Fitness Club members area to open this month's home workout plan, the Members' Library and the animated MCKS Workout Club.", members, dict(noindex=True)),
     ("legal.html", "Privacy and Health Information | MCKS Fitness Club",
@@ -791,7 +792,7 @@ PAGES = [
     ("thanks.html", "Thank You | MCKS Fitness Club", "Your MCKS Fitness Club plan, and what to do next.", thanks, dict(noindex=True)),
     ("404.html", "Page Not Found | MCKS Fitness Club", "This page could not be found.", notfound, dict(noindex=True)),
 ]
-PJS = '<script type="module" src="js/plans.js?v=47"></script>'
+PJS = '<script type="module" src="js/plans.js?v=48"></script>'
 open("js/guides.js", "w").write("// Names of the exercise guides, for the preview on the plans page. The guides themselves are on the members' server.\nexport const G = " + json.dumps(DF["guides"], ensure_ascii=False, separators=(",", ":")) + ";\n")
 PAYW = {"isAccessibleForFree": False, "hasPart": {"@type": "WebPageElement", "isAccessibleForFree": False, "cssSelector": ".gated"}}
 for a in ARTICLES:
