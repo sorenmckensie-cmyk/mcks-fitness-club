@@ -184,8 +184,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "On hands and knees, reach one arm forward and the opposite leg back until both are level, hips square.",
-"mistake": "",
-"fix": "",
+"mistake": "Hips tipping to one side",
+"fix": "Reach only as far as you can keep both hips facing the floor",
 "xray": true
 },
 {
@@ -204,8 +204,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Arms up, knees over hips, slowly reach one arm overhead and the opposite leg long, keeping the back flat.",
-"mistake": "",
-"fix": "",
+"mistake": "Lower back lifting off the floor",
+"fix": "Press it down first, and reach the leg only as low as it stays there",
 "xray": true
 },
 {
@@ -296,8 +296,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Lie flat with knees bent at 90 degrees, curl the hips off the floor toward your chest, lower slowly.",
-"mistake": "",
-"fix": "",
+"mistake": "Swinging the legs to get up",
+"fix": "Go slowly and curl the hips up with your abs",
 "xray": false
 },
 {
@@ -368,8 +368,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Lie face down, lift the chest, arms and legs off the floor together, hold a second, lower with control.",
-"mistake": "",
-"fix": "",
+"mistake": "Throwing the head back",
+"fix": "Look at the floor so the neck stays in line with the back",
 "xray": false
 },
 {
@@ -420,8 +420,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Lie face down with chest, arms and legs lifted, flutter opposite arm and leg up and down like swimming.",
-"mistake": "",
-"fix": "",
+"mistake": "Going too fast and rocking",
+"fix": "Make the kicks smaller and keep the hips still",
 "xray": false
 },
 {
@@ -448,8 +448,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "One foot flat, the other leg straight, drive through the heel and lift the hips level.",
-"mistake": "",
-"fix": "",
+"mistake": "One hip dropping",
+"fix": "Keep both hips level, or put the other foot down and do a normal bridge",
 "xray": false
 },
 {
@@ -472,8 +472,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "On hands and knees, keep the knee bent and press the foot up toward the ceiling, squeeze the glute, lower.",
-"mistake": "",
-"fix": "",
+"mistake": "Lower back sagging as the leg lifts",
+"fix": "Brace your abs and stop when the thigh is level with your back",
 "xray": false
 },
 {
@@ -496,8 +496,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Hands on hips, stand tall on one leg and press the other leg straight back, squeeze the glute, return without arching.",
-"mistake": "",
-"fix": "",
+"mistake": "Leaning forward to kick higher",
+"fix": "Stay tall and use a smaller kick",
 "xray": false
 },
 {
@@ -520,8 +520,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Hands behind the head, soft knees, push the hips back until you feel the hamstrings, then stand tall.",
-"mistake": "",
-"fix": "",
+"mistake": "Rounding the back",
+"fix": "Push the hips back and stop as soon as you feel the hamstrings",
 "xray": true
 },
 {
@@ -540,8 +540,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Stand on one foot, hold a wall for balance if you need it, rise as high as you can, lower slowly.",
-"mistake": "",
-"fix": "",
+"mistake": "Bouncing up and down",
+"fix": "Pause at the top, then take two seconds to lower",
 "xray": true
 },
 {
@@ -572,8 +572,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Hang under a low bar with the body straight, pull your chest to the bar, lower until the arms are straight.",
-"mistake": "",
-"fix": "",
+"mistake": "Hips sagging",
+"fix": "Squeeze the glutes so your body stays straight as a board",
 "xray": true
 },
 {
@@ -604,8 +604,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Hips high in an upside-down V, bend the elbows to lower the top of the head toward the floor, press back up.",
-"mistake": "",
-"fix": "",
+"mistake": "Hips dropping into a push-up",
+"fix": "Walk the feet closer to the hands and keep the hips high",
 "xray": true
 },
 {
@@ -636,8 +636,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "On hands and toes with knees just off the floor, step one hand and the opposite foot together, then the other pair. Small steps forward, then back, hips level.",
-"mistake": "",
-"fix": "",
+"mistake": "Hips climbing up",
+"fix": "Keep the knees just off the floor and take smaller steps",
 "xray": true
 },
 {
@@ -656,8 +656,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Arms long, draw big slow circles forward, then switch direction. Keep the ribs down.",
-"mistake": "",
-"fix": "",
+"mistake": "Shrugging the shoulders",
+"fix": "Keep them down and make the circles smaller if you need to",
 "xray": false
 },
 {
@@ -684,8 +684,8 @@ export const EXERCISES = [
 ]
 ],
 "cue": "Light, quick steps, one foot then the other, landing on the balls of the feet. The arm swings with the opposite leg, shoulders relaxed.",
-"mistake": "",
-"fix": "",
+"mistake": "Landing hard on the heels",
+"fix": "Take lighter, quicker steps on the balls of the feet",
 "xray": false
 },
 {

@@ -6,7 +6,7 @@ from datetime import datetime, timedelta, timezone
 def make(B, posts, body, fresh):
     os.makedirs("img/feed", exist_ok=True); cols = ["#b9f23a", "#bfe3df", "#f3d9c4", "#f3f6f1"]; out = []; tz = timezone(timedelta(hours=-5))
     for i, d in enumerate(posts):
-        f = f"img/feed/{d[0]}.jpg"; src = f"/home/claude/clip/lib/{d[5].replace('--', '/', 1)}.png"
+        f = f"img/feed/{d[0]}.jpg"; src = f"/home/claude/mcks-media/library/clipart/{d[5].replace('--', '/', 1)}.png"
         if not os.path.exists(f):
             a = Image.open(src if os.path.exists(src) else f"img/lib/{d[5]}.webp").convert("RGBA"); k = min(1080 / a.width, 560 / a.height); a = a.resize((int(a.width * k), int(a.height * k)), Image.LANCZOS)
             g = Image.new("RGB", (1200, 675), cols[i % 4]); g.paste(a, ((1200 - a.width) // 2, (675 - a.height) // 2), a); g.save(f, quality=86)

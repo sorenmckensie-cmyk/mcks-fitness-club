@@ -48,6 +48,7 @@ function show(id) {
       <h3 class="small">How to do it</h3><p>${esc(e.cue)}</p>
       ${e.mistake ? `<h3 class="small">Common mistake</h3><p><strong>${esc(e.mistake)}.</strong> ${esc(e.fix)}.</p>` : ""}
       <h3 class="small">Muscles it works most</h3><ul class="mus">${bars}</ul>
+      <div class="up3d"><img src="img/up3d.webp" alt="" width="92" height="92" loading="lazy"><div><b>This is the free drawing. Members get the 3D version.</b><span>Turn it to any side, slow it down and see the real muscles work, on 370+ moves. <a href="membership.html">All Access, $25 a month</a> or <a href="try.html">try a sample</a>.</span></div></div>
       <div class="btns"><a class="btn btn-lime" href="workout.html?moves=${e.id}">Build a workout with it</a><a class="btn btn-line" href="#library">Back to all moves</a></div>
     </div>`;
   const x = $("#lib-x"), v = $("#lib-v");

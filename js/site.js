@@ -41,3 +41,7 @@
   document.addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (a && /gumroad\.com\/l\//.test(a.href)) hit(/kickstart/.test(a.href) ? "kick" : "buy"); }, true);
   document.addEventListener("toggle", (e) => { if (e.target.matches && e.target.matches(".pl[open]")) hit("plan"); }, true);
 })();
+
+/* real clips play only while they are on screen */
+(() => { const L = [...document.querySelectorAll("video[data-loop]")]; if (!L.length || matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection || {}).saveData || !("IntersectionObserver" in window)) return;
+  const io = new IntersectionObserver((E) => E.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .25 }); L.forEach((v) => io.observe(v)); })();
