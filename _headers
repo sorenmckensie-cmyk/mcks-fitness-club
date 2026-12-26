@@ -1,0 +1,7 @@
+/media/*.mp4
+  Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex
+  Content-Disposition: inline
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff

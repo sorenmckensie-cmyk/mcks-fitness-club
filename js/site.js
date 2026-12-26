@@ -45,3 +45,8 @@
 /* real clips play only while they are on screen */
 (() => { const L = [...document.querySelectorAll("video[data-loop]")]; if (!L.length || matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection || {}).saveData || !("IntersectionObserver" in window)) return;
   const io = new IntersectionObserver((E) => E.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .25 }); L.forEach((v) => io.observe(v)); })();
+
+/* our animations: no right-click save, no dragging off the page, no download button */
+(() => { const own = (t) => t && t.matches && (t.matches("video, canvas") || (t.matches("img") && /media\/|img\/club/.test(t.src)) || (t.closest && t.closest(".lib-media,.stage,.vs-m,.strip-item,.mx")));
+  for (const k of ["contextmenu", "dragstart"]) addEventListener(k, (e) => { if (own(e.target)) e.preventDefault(); }, true);
+  addEventListener("play", (e) => { const v = e.target; if (v.matches && v.matches("video")) { v.setAttribute("controlslist", "nodownload noremoteplayback"); v.disablePictureInPicture = true; } }, true); })();
