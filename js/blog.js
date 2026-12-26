@@ -1,7 +1,7 @@
 // Blog list: search, topics, show more.
 import { TOPS, POSTS } from "./blogdata.js";
 const $ = (s) => document.querySelector(s), esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-let q = "", n = 12, top = new URLSearchParams(location.search).get("topic") || "";
+let q = "", n = 12, top = new URLSearchParams(location.search).get("topic") || (/^#[1-8]$/.test(location.hash) ? location.hash[1] : "");
 // the front page mixes topics so it isn't one long run of the same thing
 const mix = () => { const g = TOPS.map(([k]) => POSTS.filter((p) => p[2] === k)), o = []; for (let i = 0; o.length < POSTS.length; i++) for (const l of g) if (l[i]) o.push(l[i]); return o; }, MIX = mix();
 function draw() {
@@ -11,3 +11,5 @@ function draw() {
 }
 $("#bl-t").onclick = (e) => { const b = e.target.closest("[data-k]"); if (!b) return; top = b.dataset.k; q = $("#bl-q").value = ""; n = 12; draw(); };
 $("#bl-q").oninput = (e) => { q = e.target.value; n = 12; draw(); }; $("#bl-m").onclick = () => { n += 24; draw(); }; draw();
+
+addEventListener("hashchange", () => { if (/^#[1-8]$/.test(location.hash)) { top = location.hash[1]; q = $("#bl-q").value = ""; n = 12; draw(); } });
