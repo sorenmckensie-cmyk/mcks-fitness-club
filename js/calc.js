@@ -23,4 +23,5 @@ $$("[data-u]").forEach((b) => (b.onclick = () => { const { h, w } = body(); U = 
 $$("[data-m]").forEach((b) => (b.onclick = () => { m = b.dataset.m.split(",").map(Number); $$("[data-m]").forEach((x) => x.setAttribute("aria-pressed", x === b)); draw(); }));
 $("#m-cal").addEventListener("input", () => (own = true));
 $$(".cgrid input,.cgrid select").forEach((e) => e.addEventListener("input", draw)); draw();
+if (window.MCKS_UNITS === "metric") $('[data-u="m"]').click();
 }

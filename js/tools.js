@@ -27,6 +27,7 @@ function stop() { on = false; held = false; clearInterval(tk); awake(false); $("
 $("#i-go").onclick = () => { const [w, r, n] = vals(); seq = [{ k: "ready", s: 10, n: 1 }]; for (let k = 1; k <= n; k++) { seq.push({ k: "work", s: w, n: k }); if (r && k < n) seq.push({ k: "rest", s: r, n: k + 1 }); } i = 0; on = true; held = false; $("#i-p").textContent = "Pause"; $("#i-fin").hidden = true; $("#i-set").hidden = true; $("#i-run").hidden = false; awake(true); stage(); clearInterval(tk); tk = setInterval(tick, 100); $("#i-p").focus({ preventScroll: true }); };
 $("#i-p").onclick = () => hold(!held); $("#i-s").onclick = () => { if (held) hold(false); i++; stage(); }; $("#i-x").onclick = stop;
 
+if (window.MCKS_UNITS === "metric") { ["#o-u", "#b-u", "#p-u"].forEach((x) => { if ($(x)) $(x).value = "kg"; }); $("#o-w").value = 45; $("#p-w").value = 72; }
 /* ---------- one-rep max and plates ---------- */
 const step = (u) => (u === "kg" ? 2.5 : 5), rnd = (v, s) => Math.round(v / s) * s, f1 = (v) => String(Math.round(v * 100) / 100);
 function rm() {
