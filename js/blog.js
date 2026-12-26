@@ -7,9 +7,9 @@ const WHO = [["", "Everyone"], ["women", "Women"], ["men", "Men"], ["age-18-39",
 // the front page mixes topics so it isn't one long run of the same thing
 const mix = () => { const g = TOPS.map(([k]) => POSTS.filter((p) => p[2] === k)), o = []; for (let i = 0; o.length < POSTS.length; i++) for (const l of g) if (l[i]) o.push(l[i]); return o; }, MIX = mix();
 function draw() {
-  $("#bl-t").innerHTML = [["", "All"], ...TOPS].map(([k, t]) => `<button type="button" class="chip" data-k="${k}" aria-pressed="${!q && k === top}">${t}</button>`).join("");
+  $("#bl-t").innerHTML = [["", "All"], ...TOPS].map(([k, t]) => `<button type="button" class="chip-l" data-k="${k}" aria-pressed="${!q && k === top}">${t}</button>`).join("");
   const w = q.toLowerCase().split(/\s+/).filter(Boolean); let l = w.length ? POSTS.filter((p) => w.every((x) => (p[1] + " " + p[3]).toLowerCase().includes(x))) : top ? POSTS.filter((p) => p[2] === top) : MIX;
-  $("#bl-w").innerHTML = WHO.map(([k, t]) => `<button type="button" class="chip" data-w="${k}" aria-pressed="${k === who}">${t}</button>`).join(""); if (who) { const o = FOR[who]; l = POSTS.filter((p) => o.includes(p[0]) && (!top || p[2] === top) && w.every((x) => (p[1] + " " + p[3]).toLowerCase().includes(x))).sort((a, b) => o.indexOf(a[0]) - o.indexOf(b[0])); }
+  $("#bl-w").innerHTML = WHO.map(([k, t]) => `<button type="button" class="chip-l" data-w="${k}" aria-pressed="${k === who}">${t}</button>`).join(""); if (who) { const o = FOR[who]; l = POSTS.filter((p) => o.includes(p[0]) && (!top || p[2] === top) && w.every((x) => (p[1] + " " + p[3]).toLowerCase().includes(x))).sort((a, b) => o.indexOf(a[0]) - o.indexOf(b[0])); }
   $("#bl-g").innerHTML = l.slice(0, n).map((p) => `<a class="bc" href="${p[0]}.html"><i${p[5] ? ' class="ph"' : ""}><img src="${p[4]}" alt="" loading="lazy" width="240" height="150"></i><span><b>${esc(p[1])}</b><small>${esc(p[3])}</small></span></a>`).join("") || "<p>No post on that yet. Try one simple word, such as knees or sleep.</p>"; $("#bl-m").hidden = l.length <= n;
 }
 $("#bl-t").onclick = (e) => { const b = e.target.closest("[data-k]"); if (!b) return; top = b.dataset.k; q = $("#bl-q").value = ""; n = 12; draw(); };
