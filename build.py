@@ -24,7 +24,7 @@ _ic=lambda p:f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 _T=[("index.html","Home",'<path d="M4 11.5 12 5l8 6.5V20h-5v-5H9v5H4z"/>'),("workout.html","Workout",'<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5V9.5M9.5 3h5"/>'),("exercises.html","Moves",'<circle cx="14.5" cy="4.5" r="2"/><path d="M5 10l4-2.5 4 1.5-2.5 5 4 2.5-1 5M10.5 14 7 16.5 4.5 21M13 9l2.5 3H19"/>'),("programs.html","Plans",'<path d="M6 3h12v18H6zM9.5 8h5M9.5 12h5M9.5 16h3"/>'),("membership.html","Join",'<path d="M12 4l2.3 5 5.4.6-4 3.700 1.100 5.400L12 16l-4.800 2.700 1.100-5.400-4-3.700 5.400-.6z"/>')]
 TABS=lambda fn:'<nav class="tabs-b" aria-label="Quick links">'+"".join(f'<a href="{h}"{" aria-current=page" if h==fn else ""}>{_ic(p)}{t}</a>' for h,t,p in _T)+'</nav>'
 LK=lambda c="":f'<span class="lk {c}" aria-hidden="true"><svg viewBox="0 0 40 46"><path class="sh" d="M11 21v-8a9 9 0 0 1 18 0v8" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="5" y="20" width="30" height="22" rx="6"/><circle class="kh" cx="20" cy="29" r="3.4"/><path class="kh" d="M18.4 30h3.2l1 7h-5.2z"/></svg></span>'
-CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=31"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html") else ""
+CLUBJS=lambda fn:'<script type="module" src="js/club.js?v=31"></script>' if fn in ("index.html","programs.html","membership.html","workout-club.html","exercises.html","workout.html","kit.html") else ""
 DISCLAIMER = ("MCKS Fitness Club gives general fitness education for healthy adults. It is not medical, physiotherapy or "
               "nutrition advice. Check with your doctor before you start, especially if you have a health condition or "
               "injury, take medication, or are pregnant. Stop and get medical help if you feel chest pain, dizziness or "
@@ -84,7 +84,7 @@ def page(fn, title, desc, body, *, noindex=False, extra_head="", scripts=""):
   <div class="cols">
     <div><h2>MCKS Fitness Club</h2><p>Home workouts you can see before you do them, taught by Coach Max. No gym and no equipment needed.</p>
       <p>Open with a free membership: <a href="workout.html">workout builder</a>, <a href="exercises.html">exercise library</a>, <a href="tools.html">training tools</a>, <a href="blog.html">blog</a>. Also on <a href="{SETTINGS['youtube']}" rel="noopener">YouTube</a>.</p></div>
-    <div><h2>Train</h2><ul><li><a href="workout.html">Build a free workout</a></li><li><a href="exercises.html">Exercise library</a></li><li><a href="tools.html">Training tools</a></li><li><a href="{L('kickstart')}">Free 3-Day Kickstart</a></li><li><a href="plans.html">Step-by-step plans</a></li><li><a href="programs.html">Programs</a></li><li><a href="workout-club.html">Workout Club</a></li><li><a href="membership.html">Membership</a></li><li><a href="members.html">Members area</a></li></ul></div>
+    <div><h2>Train</h2><ul><li><a href="workout.html">Build a free workout</a></li><li><a href="exercises.html">Exercise library</a></li><li><a href="tools.html">Training tools</a></li><li><a href="quiz.html">Free quiz</a></li><li><a href="{L('kickstart')}">Free 3-Day Kickstart</a></li><li><a href="plans.html">Step-by-step plans</a></li><li><a href="programs.html">Programs</a></li><li><a href="workout-club.html">Workout Club</a></li><li><a href="kit.html">The Kit</a></li><li><a href="membership.html">Membership</a></li><li><a href="members.html">Members area</a></li></ul></div>
     <div><h2>Help</h2><ul><li><a href="blog.html">Blog</a></li><li><a href="#" data-guide>How to use this page</a></li><li><a href="membership.html#questions">Questions</a></li><li><a href="legal.html">Privacy and health</a></li><li><a href="{S}">Gumroad store</a></li></ul></div>
   </div>
   <p class="legal">{DISCLAIMER} Payments, receipts and cancellations are handled by Gumroad. Photos on this site are illustrative. Muscle and bone models: BodyParts3D, &copy; The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC Attribution 4.0 International</a>, adapted for our figure. &copy; 2026 MCKS Fitness Club.</p>
@@ -159,12 +159,13 @@ home = f"""
 <section class="strip" aria-label="Moves in the library"><div class="strip-track">{strip_items}</div></section>
 <section class="band"><div class="wrap">
     <h2>Start with a free membership</h2>
-  <div class="tools four">
+  <div class="tools">
     <a class="tool" href="workout.html"><span class="tool-ring" aria-hidden="true"><span>40</span></span><h3>Workout builder</h3><p>Choose 10, 20 or 30 minutes and a focus. Get a circuit with a guided timer and the move playing on screen.</p></a>
     <a class="tool" href="exercises.html"><img src="media/bwlunge_xray.jpg" alt="" width="160" height="160" loading="lazy"><h3>Exercise library</h3><p>29 moves, each with the animated demonstration, the muscles it works and the most common mistake.</p></a>
     <a class="tool" href="programs.html#find"><img src="img/max-think.webp" alt="" width="160" height="160" loading="lazy"><h3>Find your plan</h3><p>Answer three quick questions and we'll point you to the plan that fits where you are now.</p></a>
     <a class="tool" href="blog.html"><img src="img/lib/meals--balanced-plate.webp" alt="" width="160" height="160" loading="lazy"><h3>Fitness blog</h3><p>Myths, muscles, posture, food and sleep in posts you can trust. Open with a free membership.</p></a>
     <a class="tool" href="tools.html"><img src="img/ph-dumbbells.webp" alt="" width="160" height="160" loading="lazy" style="object-fit:cover"><h3>Training tools</h3><p>An interval timer, one-rep max and plate loader, heart-rate zones and a protein guide.</p></a>
+    <a class="tool" href="quiz.html"><img src="img/max-explain.webp" alt="" width="160" height="160" loading="lazy"><h3>What's holding you back?</h3><p>Seven quick questions, one thing to fix first, and three steps for this week.</p></a>
   </div>
 </div></section>
 <section class="band band-dark on-dark"><div class="wrap split">
@@ -286,7 +287,7 @@ membership = f"""
   <h2>Choose your plan</h2>
   <div class="plans three">
     <div class="plan best"><span class="tag">Best value</span><h3>MCKS All Access</h3><p class="cost">$25 <span>a month</span></p>
-      <ul class="ticks"><li>Everything in MCKS Member, and everything else we make</li><li>All {NA} step-by-step plans, 34 workout plans and 353 printable exercise guides</li><li>The MCKS Workout Club: an animated figure with see-through muscles for every move</li><li>370+ animated demonstrations with form tips</li><li>49 guided workouts with built-in timers and rest</li><li>A workout builder and progress tracking</li></ul>
+      <ul class="ticks"><li>Everything in MCKS Member, and everything else we make</li><li>All {NA} step-by-step plans, 34 workout plans and 353 printable exercise guides</li><li>The MCKS Workout Club: an animated figure with see-through muscles for every move</li><li>370+ animated demonstrations with form tips</li><li>49 guided workouts with built-in timers and rest</li><li>A workout builder and progress tracking</li><li><a href="kit.html">The Kit</a>: swap finder, 12 audio workouts, a card deck, a travel guide and the Level Up game</li></ul>
       {allin('Get All Access, $25 a month')}</div>
     <div class="plan"><h3>MCKS Member</h3><p class="cost">$15.99 <span>a month</span></p>
       <ul class="ticks"><li>{NM} step-by-step plans that carry on from the blog</li><li>24 printable workout plans</li><li>Everything in the free membership</li><li>A personal 8-week plan that gets easier or harder with you</li><li>Progress tracking: weekly minutes, measurements, photos and milestones</li><li>Strength log, daily habits and a weekly planner with calendar reminders</li><li>Dinner planner, recipes and a shopping list</li><li>Guided stretch routines</li><li>A new 4-week program every month</li><li>A new 30-day challenge with its own tracker</li><li>Early access to new videos</li><li>Longer follow-along workouts</li><li>A vote on upcoming topics</li></ul>
@@ -306,17 +307,19 @@ membership = f"""
       <tr><td>Progress tracking, photos and milestones</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
       <tr><td>Planner with calendar reminders, habits, strength log, stretch routines</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
       <tr><td>Dinner planner, recipes and shopping list</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>The Kit: swap finder, audio workouts, card deck, travel guide and Level Up</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
       <tr><td>MCKS Workout Club (animated demonstrations, guided workouts, see-through muscles)</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
     </tbody>
   </table></details>
   <p class="note" style="margin-top:16px">On Gumroad, pick the plan you want at checkout. Prices are in US dollars. Each membership is for one person, on one device at a time.</p>
 </div></section>
 
-<section class="band" id="look-in"><div class="wrap"><h2>Look inside All Access</h2><p>Try before you join. Each of these opens a real preview.</p><div class="lk4">
+<section class="band" id="look-in"><div class="wrap"><h2>Look inside All Access</h2><p>Try before you join. Each of these opens a real preview.</p><div class="lk4 five">
   <a href="workout-club.html"><img src="img/club-sim.webp" alt="The Workout Club with the animated figure in the middle of a move" loading="lazy" width="1100" height="633"><b>The Workout Club</b><span>Turn the figure, see the muscles work, and follow 49 guided workouts.</span></a>
   <a href="plans.html"><img src="img/club-library.webp" alt="The library of plans and moves" loading="lazy" width="1100" height="633"><b>{NA} step-by-step plans</b><span>See how each one begins, from better sleep to your first 5K.</span></a>
   <a href="plans.html#guides"><img src="img/club-workouts.webp" alt="A list of guided workouts" loading="lazy" width="1100" height="633"><b>{DF["nx"]} exercise guides</b><span>Read a whole one free, then find the moves you do.</span></a>
-  <a href="#my-training"><img src="img/my-plan.webp" alt="The My plan page with week 1, session 1" loading="lazy" width="1100" height="633"><b>A plan built around you</b><span>Eight weeks that get easier or harder with you.</span></a></div>
+  <a href="#my-training"><img src="img/my-plan.webp" alt="The My plan page with week 1, session 1" loading="lazy" width="1100" height="633"><b>A plan built around you</b><span>Eight weeks that get easier or harder with you.</span></a>
+  <a href="kit.html"><img src="img/kit/swap-wide.webp" alt="The swap finder showing three moves to do instead of a bench press" loading="lazy" width="1100" height="633"><b>The Kit</b><span>Swap a busy machine, train by ear, or shuffle a card deck.</span></a></div>
   <div class="btns">{allin()}</div></div></section>
 
 <section class="band band-white" id="my-training"><div class="wrap">
@@ -672,7 +675,10 @@ club_page = f"""
 </div></section>
 """
 
+import kitpages as KP
 PAGES = [
+    ("kit.html", "The Kit: Swap Finder, Audio Workouts and Card Deck | MCKS", "Look inside the Kit: a gym swap finder, audio workouts, a printable workout card deck, lock-screen cards, a travel guide and a fitness game. Part of All Access.", KP.kit(LK, allin, buy), {}),
+    ("quiz.html", "What's Holding You Back? Free Fitness Quiz | MCKS Fitness Club", "Seven quick questions to find the one thing most worth fixing in your training first, with three steps for this week. Free, no email needed.", KP.quiz(), dict(scripts=KP.QJS)),
     ("index.html", "MCKS Fitness Club: Animated Home Workouts with Coach Max",
      "Home workouts where you see every move before you do it. Free 3-day plan, printable programs and a monthly membership. No gym or equipment needed.",
      home, dict(scripts=demo_js + signup_js, extra_head=f'<script type="application/ld+json">{ld_org}</script>')),
@@ -724,14 +730,14 @@ for fn, t, d, body, kw in PAGES:
         out, n = annotate(out)  # pieces the owner can change in the website editor
     open(fn, "w").write(out)
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"  <url><loc>{B}{'' if fn=='index.html' else fn[:-5] if CLEAN else fn}</loc></url>\n" for fn in ["index.html", "workout-club.html", "workout.html", "exercises.html", "tools.html", "blog.html", "plans.html", "programs.html", "membership.html", "legal.html"] + [x + ".html" for x in OPEN]) + "</urlset>\n")
+    + "".join(f"  <url><loc>{B}{'' if fn=='index.html' else fn[:-5] if CLEAN else fn}</loc></url>\n" for fn in ["index.html", "workout-club.html", "workout.html", "exercises.html", "tools.html", "blog.html", "plans.html", "programs.html", "membership.html", "kit.html", "quiz.html", "legal.html"] + [x + ".html" for x in OPEN]) + "</urlset>\n")
 open("robots.txt", "w").write(f"User-agent: *\nAllow: /\nSitemap: {B}sitemap.xml\n")
 os.makedirs("../mcks-club-app/public/posts", exist_ok=True); json.dump(BODY, open("../mcks-club-app/public/posts/posts.json", "w"), ensure_ascii=False, separators=(",", ":")); assert len(BODY) == NPOST
 print("built", len(PAGES), "pages,", NPOST, "posts")
 import feeds; feeds.make(B, POSTS[:NOPEN], BODY, FRESH)  # full-text feed, open posts only
 
 # the owner's website editor (its own page, not in the menu or the site map)
-_n = {"index.html": "Home", "programs.html": "Programs", "membership.html": "Membership", "workout-club.html": "Workout Club", "workout.html": "Free workout", "exercises.html": "Exercises", "tools.html": "Tools", "blog.html": "Blog", "plans.html": "Step-by-step plans", "legal.html": "Privacy and health"}
+_n = {"index.html": "Home", "programs.html": "Programs", "membership.html": "Membership", "workout-club.html": "Workout Club", "workout.html": "Free workout", "exercises.html": "Exercises", "tools.html": "Tools", "blog.html": "Blog", "plans.html": "Step-by-step plans", "kit.html": "The Kit", "quiz.html": "Quiz", "legal.html": "Privacy and health"}
 _pg = [[f[:-5], n] for f, n in _n.items()] + [[a["slug"], "Post: " + a["h1"]] for a in ARTICLES] + [[d[0], "Post: " + d[1]] for d in POSTS]
 _ln = [[f if f != "index.html" else "/", n] for f, n in _n.items()] + [["members.html", "Members area"]] + [[a["slug"] + ".html", a["h1"]] for a in ARTICLES] + [[d[0] + ".html", d[1]] for d in POSTS] + [[L(x), n + " (Gumroad)"] for x, n in [("kickstart", "Free 3-Day Kickstart"), ("qexvpe", "Membership"), ("starter-plan", "Starter Plan"), ("core-strength", "Core Strength"), ("fat-burn", "Fat Burn"), ("healthy-eating", "Healthy Eating"), ("bundle", "Bundle")]]
 _e = open("editor.src.html").read()

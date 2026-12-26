@@ -515,3 +515,8 @@ html body .shop.row a.btn.gumroad-button,html body .plan a.btn.gumroad-button{di
 .mbr-body>.mbr-item,.mbr-body>.mbr-form,.mbr-body>.mbr-items{margin-top:16px}.mbr-msg:empty{display:none}.mbr-msg{margin:0 0 12px}
 @media(min-width:1181px) and (max-width:1420px){.top .nav a:not(.btn){padding-left:8px;padding-right:8px}.top .nav{gap:0}.top .nav .btn{margin-left:8px}}
 .band-dark .btns>.btn-line{color:#fff;border-color:#fff;background:none}.band-dark .btns>.btn-line:hover{background:#fff;color:#10201c}.band-dark .plan .btns>.btn-line,.band-dark .item .btns>.btn-line{color:inherit;border-color:currentColor}.ty{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:22px}
+/* the Kit and the quiz */
+.kitp,.kitlk img{width:100%;height:auto;border-radius:18px}.kitp{max-width:520px;justify-self:center}.kitlk{width:100%}
+.kit3{display:grid;grid-template-columns:repeat(3,minmax(0,250px));gap:22px;margin-top:22px}.kit3 img{width:100%;height:auto;border-radius:14px;border:2px solid var(--ink)}@media(max-width:620px){.kit3{gap:10px}.kit3 img{border-radius:8px}}
+.bq-out{max-width:760px;scroll-margin-top:90px;outline:none}.bq-out ol{padding-left:1.2em}.bq-aa{margin:26px 0;padding:20px 22px;background:var(--mint,#dff0ea);border-radius:16px}.bq-aa p:last-child{margin-bottom:0}
+@media(min-width:901px){.lk4.five{grid-template-columns:repeat(5,minmax(0,1fr))}}
