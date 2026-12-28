@@ -41,3 +41,8 @@ html.out main[data-gate=open] .after{display:flex}.open-l{columns:2;column-gap:3
 @media(max-width:900px){.gd-w{grid-template-columns:minmax(0,1fr)}.lk4{grid-template-columns:1fr 1fr}}@media(max-width:480px){.lk4{gap:14px 12px}.lk4 span{font-size:.95rem}}
 .gd-w>*,.gd,.gd>div{min-width:0}.gd-l{grid-template-columns:minmax(0,1fr)}.gd .btn,.pl-b .btn{white-space:normal;max-width:100%}
 @media print{.po{border-top:2px solid #0b6b4f;padding-top:8px;line-height:1.7;break-inside:avoid}.po a{color:#0b6b4f!important;text-decoration:underline}}
+
+.of{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center;margin:30px 0;padding:18px 20px;background:#fff;border:2px solid var(--ink);border-radius:18px}.of>img{width:120px;height:120px;object-fit:contain;border-radius:12px;margin:0}.of p{margin:0 0 10px}.of .of-t{font:900 1.5rem/1.1 "MCKS Display",Impact,sans-serif;margin:0 0 6px}.of-p{grid-template-columns:minmax(0,1fr) 260px;background:#14191c;color:#eaf1ed}.of-p>img{order:2;width:100%;height:auto;aspect-ratio:14/9;object-fit:cover;object-position:top left}.of-p .btn-line{color:#fff;border-color:#fff;background:transparent}.of-p .btns{margin:12px 0 0}
+@media(max-width:640px){.of{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px}.of>img{width:84px;height:84px}.of-p{grid-template-columns:1fr}.of-p>img{order:0;width:100%;height:auto}}
+html.out main[data-gate=post] .promo{display:none}
+@media print{.of{display:none!important}}

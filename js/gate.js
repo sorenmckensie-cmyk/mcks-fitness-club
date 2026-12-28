@@ -3,7 +3,7 @@
 const SDK = "https://www.gstatic.com/firebasejs/10.12.2/", C = JSON.parse(document.getElementById("gate-cfg").textContent), H = document.documentElement;
 const main = document.getElementById("main"), body = document.getElementById("post-body"), slug = body && body.dataset.slug, page = main.dataset.gate, openP = page === "open"; // "open" posts are readable by anyone
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} } };
-const TXT = { post: ["Read the whole post, free", "Make a free account to open this post and the rest of the blog."], tool: ["Open it with a free account", "The workout builder, exercise library, training tools and blog all open with one free account."] , drop: ["Join free and download it", "The four files open as soon as you're in. Your account also opens the blog, the workout builder and the training tools."], open: ["Liked this one? Read the rest free", "A free account opens the whole blog, the workout builder and the training tools."] }[openP ? "open" : slug ? "post" : page === "drop" ? "drop" : "tool"];
+const TXT = { post: ["Read the whole post, free", "One free account opens this post and every other post on the blog."], tool: ["Open it with a free account", "The workout builder, exercise library, training tools and blog all open with one free account."] , drop: ["Join free and download it", "The four files open as soon as you're in. Your account also opens the blog, the workout builder and the training tools."], open: ["Liked this one? Read the rest free", "A free account opens the whole blog, the workout builder and the training tools."] }[openP ? "open" : slug ? "post" : page === "drop" ? "drop" : "tool"];
 const G = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.500 0 6.600 1.200 9.100 3.600l6.800-6.800C35.800 2.400 30.300 0 24 0 14.600 0 6.500 5.400 2.600 13.200l7.900 6.200C12.400 13.700 17.700 9.500 24 9.500z"/><path fill="#4285F4" d="M47 24.600c0-1.600-.1-3.100-.4-4.600H24v9h12.900c-.6 3-2.200 5.500-4.800 7.200l7.700 6C44.400 38 47 31.900 47 24.600z"/><path fill="#FBBC05" d="M10.500 28.600a14.500 14.500 0 0 1 0-9.200l-7.900-6.200a24 24 0 0 0 0 21.600z"/><path fill="#34A853" d="M24 48c6.500 0 11.900-2.100 15.900-5.800l-7.700-6c-2.200 1.500-4.900 2.300-8.200 2.300-6.300 0-11.600-4.200-13.500-9.900l-7.900 6.200C6.500 42.600 14.600 48 24 48z"/></svg>';
 let up = true, A, auth, box, fresh = false;
 const msg = (t, bad) => { const m = box.querySelector(".g-msg"); m.textContent = t || ""; m.className = "g-msg" + (bad ? " bad" : ""); };
@@ -45,11 +45,18 @@ if (openP) {
   }
 }
 if (openP) { track(); addEventListener("load", () => window.MCKS_HIT && MCKS_HIT("read")); }
+// one free thing and one All Access feature, placed between sections of an open post (postoffers.py chooses them). Paying members don't see them.
+function offers() {
+  if (!body || store.get("mcks-tier") || body.querySelector(".of")) return;
+  const h = [...body.querySelectorAll("h2")].filter((x) => !/^(sources|quick questions|moves to try)$/i.test(x.textContent.trim())), put = (id, i) => { const t = document.getElementById(id); if (t && h[i]) h[i].before(t.content.cloneNode(true)); };
+  if (h.length > 3) { if (!body.querySelector(".try")) put("of-f", 2); put("of-p", Math.max(4, Math.min(5, h.length - 1))); }
+}
+if (openP) offers();
 async function post(user) {
   if (body.dataset.done) return; body.innerHTML = '<p class="note">Opening the post…</p>';
   try { const r = await fetch(C.api + "/free/post?slug=" + encodeURIComponent(slug), { headers: { Authorization: "Bearer " + (await user.getIdToken()) } }), d = await r.json(); if (!r.ok) throw new Error(d.error);
     body.innerHTML = d.html.replaceAll("%IMG%", "img/lib/"); body.dataset.done = 1; if (window.MCKS_HIT) MCKS_HIT("read"); document.querySelectorAll(".after").forEach((x) => (x.hidden = false));
-    track();
+    offers(); track();
   } catch (e) { body.innerHTML = `<div class="callout">The post didn't load. <button type="button" class="btn btn-line">Try again</button></div>`; body.querySelector("button").onclick = () => post(user); }
 }
 if (!H.classList.contains("in")) draw();
