@@ -17,3 +17,6 @@ $("#bl-w").onclick = (e) => { const b = e.target.closest("[data-w]"); if (!b) re
 $("#bl-q").oninput = (e) => { q = e.target.value; n = 12; draw(); }; $("#bl-m").onclick = () => { n += 24; draw(); }; draw();
 
 addEventListener("hashchange", () => { if (/^#[1-8]$/.test(location.hash)) { top = location.hash[1]; q = $("#bl-q").value = ""; n = 12; draw(); } });
+
+// posts behind the newest videos: the last six that are out
+{ const el = $(".vp-l"); if (el) { const V = JSON.parse(el.dataset.v), t = new Date().toLocaleDateString("en-CA"), out = V.filter((v) => v[0] <= t); el.innerHTML = (out.length ? out.slice(-6).reverse() : V.slice(0, 3)).map((v) => `<a href="${v[1]}.html">${esc(v[2])}</a>`).join(""); } }

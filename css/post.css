@@ -46,3 +46,5 @@ html.out main[data-gate=open] .after{display:flex}.open-l{columns:2;column-gap:3
 @media(max-width:640px){.of{grid-template-columns:84px minmax(0,1fr);gap:14px;padding:16px}.of>img{width:84px;height:84px}.of-p{grid-template-columns:1fr}.of-p>img{order:0;width:100%;height:auto}}
 html.out main[data-gate=post] .promo{display:none}
 @media print{.of{display:none!important}}
+
+html.in .only-out{display:none!important}#blog-join{scroll-margin-top:90px}.g-ul{margin:0 0 14px}.gate .g-ul li{padding:3px 0 3px 30px;border:0;font-weight:700}.gate .g-ul li::before{top:4px}.vp h2{margin-bottom:4px}.vp p{margin:0 0 14px}.vp-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}.vp-l a{display:flex;align-items:center;min-height:56px;padding:10px 16px;background:#fff;border:2px solid var(--ink);border-radius:14px;color:var(--ink);font-weight:800;text-decoration:none}.vp-l a:hover,.vp-l a:focus-visible{background:var(--lime)}
